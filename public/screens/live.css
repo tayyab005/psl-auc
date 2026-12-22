@@ -163,3 +163,7 @@ html body.s5.pro-auction .s5-tabs button{min-height:38px;padding:2px}
 }
 html body.s5.pro-auction .s5-fold{min-height:36px;margin-bottom:6px;padding:0 12px;border-radius:11px;font-size:11.5px}
 .s5-fold i::after{font-size:18px}
+/* nothing animates behind the room */
+body.s5 #pro-fx{display:none}
+.s5-stage.loading .s5-view::after{content:'Setting up the auction room…';position:absolute;left:0;right:0;top:45%;text-align:center;font:700 13px var(--head);color:#d6aa5a}
+.s5-stage.loading .s5-cams,.s5-stage.loading .s5-view-btn{visibility:hidden}

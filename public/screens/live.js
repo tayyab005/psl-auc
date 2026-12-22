@@ -9,6 +9,11 @@ let arena,stageEl,panel='',view='tv',soldCount=null,lastMe=null,watcher;
 
 // the game's own 3D hall is replaced by this one, so keep it closed and idle
 hallSync=function(){const w=document.getElementById('hall');if(w)w.hidden=true};
+// after a reload the old hall has already started, hidden: give its graphics memory back
+const oldHall=document.querySelector('#hv canvas');
+if(oldHall){(oldHall.getContext('webgl2')||oldHall.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext();oldHall.remove()}
+// you can switch the 3D room off on a phone that struggles
+let flat=false;try{flat=localStorage.getItem('psl12-3d')==='off'}catch(e){}
 
 /* ---------- the stage is built once and moved into each redraw, so the 3D view never restarts ---------- */
 function makeStage(){
@@ -20,17 +25,28 @@ function makeStage(){
     <div class="s5-clock" aria-hidden="true"><small>Bid time</small><b></b><div><i></i></div></div>
         <div class="s5-lower"><div class="s5-who"><span class="s5-star"></span><div><b></b><small></small></div></div><div class="s5-price"><small></small><b></b><em></em></div></div>
   </div>`);
-  arena=window.createArena?.()||null;
-  if(arena){s.querySelector('.s5-view').append(arena.canvas);
+  const attach=()=>{
+    s.classList.remove('flat','loading');s.querySelector('.s5-view').append(arena.canvas);arena.view('tv');
     arena.vrReady.then(ok=>{s.querySelector('[data-vr]').hidden=!ok});
     s.querySelector('[data-gyro]').hidden=!(window.DeviceOrientationEvent&&matchMedia('(pointer: coarse)').matches);
-  }else{s.classList.add('flat');s.querySelector('.s5-cams').remove();s.querySelector('.s5-view-btn').remove();s.querySelector('.s5-hint').remove()}
+  };
+  const noRoom=()=>{s.classList.add('flat');s.querySelector('.s5-cams')?.remove();s.querySelector('.s5-view-btn')?.remove();s.querySelector('.s5-hint')?.remove()};
+  if(flat)noRoom();
+  else if(arena)attach(); // one room, reused: never a second 3D context
+  else{ // show the auction first, then build the room, so starting does not freeze
+    s.classList.add('flat','loading');
+    setTimeout(()=>{arena=arena||window.createArena?.()||null;
+      if(!arena){noRoom();s.classList.remove('loading');return}
+      attach();if(stageEl===s){paintCams();if(document.body.classList.contains('s5'))paint()}},60);
+  }
   s.addEventListener('click',async e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.classList.contains('s5-view-btn')){const on=s.classList.toggle('cam-open');b.setAttribute('aria-expanded',on)}
     else if(b.dataset.view){view=b.dataset.view;arena.view(view);paintCams();s.classList.remove('cam-open')}
     else if('gyro' in b.dataset){b.classList.toggle('on',await arena.gyro())}
     else if('vr' in b.dataset)arena.enterVR();
+    else if('flat' in b.dataset){flat=!flat;try{localStorage.setItem('psl12-3d',flat?'off':'')}catch(e){}
+      stageEl=null;document.querySelector('.s5-wrap')?.closest('.pro-lot')?.removeAttribute('data-s5');document.querySelector('.s5-wrap')?.remove();build()}
     else if(b.classList.contains('full')){const on=document.body.classList.toggle('s5-full');b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Leave full screen':'Full screen')}
     else if(b.classList.contains('more')){const m=s.querySelector('.s5-menu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)}
   });
@@ -106,8 +122,8 @@ const folds={'.s8':['Player pool, sold and watchlist',false],'.s9':['All squads'
 function fold(){
   if(!document.body.classList.contains('s5'))return;
   Object.entries(folds).forEach(([sel,f])=>{const box=app.querySelector(sel);if(!box||box.dataset.fold)return;box.dataset.fold=1;
-    const bar=el(`<button type="button" class="s5-fold" aria-expanded="${f[1]}"><span>${f[0]}</span><i></i></button>`);box.hidden=!f[1];box.before(bar);
-    bar.addEventListener('click',()=>{f[1]=!f[1];box.hidden=!f[1];bar.setAttribute('aria-expanded',f[1])})});
+    const bar=el(`<button type="button" class="s5-fold" aria-expanded="${f[1]}"><span>${f[0]}</span><i></i></button>`);box.hidden=!f[1];box.before(bar);if(f[1])box.paintNow?.();
+    bar.addEventListener('click',()=>{f[1]=!f[1];box.hidden=!f[1];if(f[1])box.paintNow?.();bar.setAttribute('aria-expanded',f[1])})});
 }
 // bid timer: visual only, it restarts with each bid and never sells anyone
 let clockKey='',clockAt=0;
@@ -159,6 +175,7 @@ function build(){
   const menu=stageEl.querySelector('.s5-menu');menu.replaceChildren();menu.hidden=true;
   const over=app.querySelector('button[onclick="ask=1;draw()"]');
   if(over){over.textContent='Start over';menu.append(over)}
+  menu.append(el(`<button type="button" data-flat>${flat?'Turn 3D on':'Turn 3D off'}</button>`));
   paint();
   planner=app.querySelector('#sp');planner?.remove();
   paintTiles();paintProgress();show();

@@ -47,7 +47,9 @@ function build(){
     if(b.dataset.all){const i=+b.dataset.all;open.has(i)?open.delete(i):open.add(i);paint(box)}
     else if(b.dataset.compare){rival=+b.dataset.compare;paint(box);box.querySelector('.s9-compare').scrollIntoView({behavior:'smooth',block:'start'})}
     else if(b.classList.contains('close')){rival=null;paint(box)}});
-  cols.before(box);paint(box);
+  cols.before(box);
+  box.paintNow=()=>paint(box);
+  if(!document.body.classList.contains('s5'))paint(box); // during the auction it is drawn only when opened
 }
 new MutationObserver(build).observe(app,{childList:true});
 build();
