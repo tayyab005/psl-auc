@@ -35,13 +35,16 @@ document.body.prepend(el(`<div id="pro-fx" aria-hidden="true"><div class="rig l"
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('pro-paused',document.hidden));
 
 /* ---- fixed bottom dock and squad sheet ---- */
-const dock=el('<div id="pro-dock" hidden><div class="pro-line"><div class="pro-handle"></div><button type="button" class="pro-xi" aria-expanded="false">My XI</button></div><div class="pro-bids"></div><div class="pro-adslot"></div></div>');
+const dock=el('<div id="pro-dock" hidden><div class="pro-line"><div class="pro-handle"></div><button type="button" class="pro-xi" aria-expanded="false">My XI</button><button type="button" class="pro-min" aria-label="Close the bid buttons">✕</button></div><button type="button" class="pro-reopen">Bid ▲</button><div class="pro-bids"></div><div class="pro-adslot"></div></div>');
 const sheet=el('<div id="pro-sheet" hidden><div class="pro-shade"></div><section role="dialog" aria-label="Purse and squad"><button type="button" class="pro-grab" aria-label="Close">▼</button><div class="pro-sheetbody"></div></section></div>');
 document.body.append(dock,sheet);
 const handle=dock.querySelector('.pro-handle'),xi=dock.querySelector('.pro-xi');
 const openSheet=v=>{if(v)fillSheet();sheet.hidden=!v;xi.setAttribute('aria-expanded',v)};
 function swipe(node,dir,fn){let y=null;node.addEventListener('touchstart',e=>y=e.touches[0].clientY,{passive:true});node.addEventListener('touchend',e=>{if(y!=null&&(e.changedTouches[0].clientY-y)*dir>40)fn();y=null},{passive:true})}
 xi.addEventListener('click',()=>openSheet(sheet.hidden));
+const setMin=v=>{dock.classList.toggle('min',v);try{localStorage.setItem('psl12-dock',v?'min':'')}catch(e){}};
+dock.querySelector('.pro-min').addEventListener('click',()=>setMin(true));dock.querySelector('.pro-reopen').addEventListener('click',()=>setMin(false));
+try{if(localStorage.getItem('psl12-dock')==='min')dock.classList.add('min')}catch(e){}
 sheet.querySelector('.pro-shade').addEventListener('click',()=>openSheet(false));
 sheet.querySelector('.pro-grab').addEventListener('click',()=>openSheet(false));swipe(sheet.querySelector('.pro-grab'),1,()=>openSheet(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')openSheet(false)});

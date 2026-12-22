@@ -456,3 +456,25 @@ html body.pro-auction #pro-dock button.pro-xi{flex:none;min-height:34px;height:3
 .hx-shelf.hx-roll li:nth-child(even) .cup{animation-delay:-2s}
 @keyframes hx-glint{50%{transform:translateY(-5px);filter:drop-shadow(0 14px 10px rgba(0,0,0,.7)) brightness(1.18)}}
 @media(prefers-reduced-motion:reduce){.hx-shelf.hx-roll .cup{animation:none}}
+
+/* compact bid panel that can be closed */
+html body.pro-auction #pro-dock .pro-handle{min-height:30px;font-size:12px}
+html body.pro-auction #pro-dock button.pro-xi{height:28px;min-height:28px}
+html body.pro-auction #pro-dock button.pro-min,html body.pro-auction #pro-dock button.pro-reopen{flex:none;min-width:0;border-radius:99px;font:700 12px var(--head);color:#fff;background:#12241b;border:1px solid rgba(255,255,255,.2);box-shadow:none}
+html body.pro-auction #pro-dock button.pro-min{width:32px;height:28px;min-height:28px;padding:0}
+html body.pro-auction #pro-dock button.pro-reopen{display:none}
+html body.pro-auction #pro-dock.min{background:none;border:0;box-shadow:none;display:flex;justify-content:flex-end;pointer-events:none}
+#pro-dock.min .pro-line,#pro-dock.min .pro-bids,#pro-dock.min .pro-adslot{display:none}
+html body.pro-auction #pro-dock.min button.pro-reopen{display:block;pointer-events:auto;height:44px;min-height:44px;padding:0 26px;font-size:15px;color:#03120C;background:linear-gradient(180deg,#7DFFC0,#22E584 45%,#13B866);border:0;box-shadow:0 4px 0 #07663a}
+html body.pro-auction #pro-dock .pro-bids{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+html body.pro-auction #pro-dock .pro-bids button.k-bid{grid-column:1/span 5;order:1;min-height:42px;font-size:1rem}
+html body.pro-auction #pro-dock .pro-bids button.k-pass{grid-column:6/span 3;order:2;min-height:42px;font-size:13px}
+html body.pro-auction #pro-dock .pro-bids button.k-jump{grid-column:span 2;order:3;min-height:34px;font-size:12px}
+html body.pro-auction #pro-dock .pro-bids button.k-sold{grid-column:span 2;order:4;min-height:34px;font-size:12px}
+@media(min-width:701px){
+ html body.pro-auction #pro-dock .pro-bids{grid-template-columns:2fr repeat(3,1fr) 1fr 1fr}
+ html body.pro-auction #pro-dock .pro-bids button{grid-column:auto!important;min-height:40px!important}
+}
+/* the game's auto-finish buttons stay small */
+html body.s5.pro-auction .pro-lot>.row button{min-width:0;min-height:30px;padding:0 10px;border-radius:99px;font-size:11px;box-shadow:none}
+body.s5.pro-auction .pro-lot>.row{gap:6px}

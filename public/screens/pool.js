@@ -4,7 +4,7 @@
 const app=document.getElementById('app');if(!app)return;
 const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 const ICON={B:'bat',K:'gloves',A:'allrounder',F:'ball',S:'spin'};
-let tab='pool',term='',role='',origin='',limit=12;
+let tab='pool',term='',role='',origin='',price=0,limit=12;
 const initials=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
 const star=n=>`<button type="button" class="s8-star" data-watch="${n.replace(/"/g,'&quot;')}" aria-label="Watch ${n}" aria-pressed="${wl.includes(n)}"></button>`;
 function card(p,extra,cls=''){
@@ -13,7 +13,7 @@ function card(p,extra,cls=''){
 function list(){
   if(tab==='pool'){
     const q=term.trim().toLowerCase();
-    const all=queue.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!role||p.role===role)&&(!origin||(origin==='o')===!!p.o));
+    const all=queue.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!role||p.role===role)&&(!origin||(origin==='o')===!!p.o)&&(!price||base(p.p)===price));
     return (all.slice(0,limit).map((p,i)=>card(p,`<span class="price"><small>${cat(p.p)}</small><b>${$(base(p.p))}</b></span>`)).join('')||'<p class="s8-empty">No player matches.</p>')+(all.length>limit?`<button type="button" class="s8-more">Show more (${all.length-limit})</button>`:'');
   }
   if(tab==='sold'){
@@ -29,6 +29,9 @@ function paint(box){
   box.querySelector('.s8-filters').hidden=tab!=='pool';
   box.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
   box.querySelectorAll('[data-origin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.origin===origin));
+  // one chip for each base price still in the pool
+  const prices=[...new Set(queue.map(p=>base(p.p)))].sort((a,b)=>b-a);if(price&&!prices.includes(price))price=0;
+  box.querySelector('.s8-prices').innerHTML=`<span>Base price</span>${[0,...prices].map(v=>`<button type="button" data-price="${v}" aria-pressed="${v===price}">${v?$(v):'All'}</button>`).join('')}`;
   box.querySelector('.s8-list').innerHTML=list();
   box.querySelector('[data-tab="sold"] i').textContent=sold.length;box.querySelector('[data-tab="watch"] i').textContent=wl.length;box.querySelector('[data-tab="pool"] i').textContent=queue.length;
 }
@@ -37,11 +40,11 @@ function build(){
   if(!old||typeof me==='undefined'||me==null||!teams)return;
   const box=el(`<section class="s8"><nav role="tablist">${[['pool','Player pool'],['sold','Sold'],['watch','Watchlist']].map(([k,l])=>`<button type="button" role="tab" data-tab="${k}">${l} <i></i></button>`).join('')}</nav>
     <div class="s8-filters"><input type="search" placeholder="Search a player" aria-label="Search a player" value="${term.replace(/"/g,'&quot;')}">
-      <div>${[['','All'],['B','Bat'],['K','Keeper'],['A','All-round'],['F','Pace'],['S','Spin']].map(([k,l])=>`<button type="button" data-role="${k}">${k?`<span class="ico" data-i="${ICON[k]}"></span>`:''}${l}</button>`).join('')}</div>
-      <div>${[['','Everyone'],['o','Overseas ✈'],['l','Local']].map(([k,l])=>`<button type="button" data-origin="${k}">${l}</button>`).join('')}</div></div>
+      <div>${[['','All'],['B','Bat'],['K','Keeper'],['A','All-round'],['F','Pace'],['S','Spin']].map(([k,l])=>`<button type="button" data-role="${k}">${k?`<span class="ico" data-i="${ICON[k]}"></span>`:''}${l}</button>`).join('')}${[['','Everyone'],['o','Overseas ✈'],['l','Local']].map(([k,l])=>`<button type="button" data-origin="${k}">${l}</button>`).join('')}</div>
+      <div class="s8-prices"></div></div>
     <div class="s8-list"></div></section>`);
   box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.tab){tab=b.dataset.tab;limit=12}else if('role' in b.dataset){role=b.dataset.role;limit=12}else if('origin' in b.dataset){origin=b.dataset.origin;limit=12}
+    if(b.dataset.tab){tab=b.dataset.tab;limit=12}else if('role' in b.dataset){role=b.dataset.role;limit=12}else if('origin' in b.dataset){origin=b.dataset.origin;limit=12}else if('price' in b.dataset){price=+b.dataset.price;limit=12}
     else if(b.classList.contains('s8-more'))limit+=12;else if(b.dataset.watch){const y=scrollY;wlt(b.dataset.watch);scrollTo(0,y);return}
     paint(box)});
   box.querySelector('input').addEventListener('input',e=>{term=e.target.value;limit=12;box.querySelector('.s8-list').innerHTML=list()});

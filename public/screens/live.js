@@ -17,6 +17,7 @@ function makeStage(){
     <div class="s5-top"><span class="live">LIVE</span><span class="left"></span><button type="button" class="s5-icon full" aria-label="Full screen">⛶</button><button type="button" class="s5-icon more" aria-label="Menu" aria-expanded="false">⋯</button><div class="s5-menu" hidden></div></div>
     <button type="button" class="s5-view-btn" aria-expanded="false">Camera</button><div class="s5-cams" role="group" aria-label="Camera">${[['tv','Auto'],['seat','My seat'],['stage','Stage'],['top','Top']].map(([k,l])=>`<button type="button" data-view="${k}">${l}</button>`).join('')}<button type="button" data-gyro hidden>Tilt to look</button><button type="button" data-vr hidden>Enter VR</button></div>
     <p class="s5-hint">Drag to look around</p>
+    <div class="s5-clock" aria-hidden="true"><small>Bid time</small><b></b><div><i></i></div></div>
         <div class="s5-lower"><div class="s5-who"><span class="s5-star"></span><div><b></b><small></small></div></div><div class="s5-price"><small></small><b></b><em></em></div></div>
   </div>`);
   arena=window.createArena?.()||null;
@@ -64,9 +65,6 @@ function statsBox(){
       ${tile('Overseas',os+' / 7',os<5?(5-os)+' more to reach 5':'minimum met',os>=7?'bad':'')}
     </div>
     <div class="s5-roles">${PR.map(([r,name])=>`<div><span class="ico" data-i="${ICON[r]}" aria-hidden="true"></span><b>${mine.sq.filter(p=>(p.role||X[p.n])===r).length}</b><small>${name}</small></div>`).join('')}</div>
-    <h3>Auction progress</h3>
-    <div class="s5-progress" aria-label="${sold.length} of ${total} lots done"><i style="width:${hammered.length/total*100}%"></i><u style="width:${unsoldN/total*100}%"></u></div>
-    <div class="s5-tiles three">${tile('Sold',hammered.length,$(spent)+' spent')}${tile('Unsold',unsoldN,'so far')}${tile('To go',left,'lots')}</div>
     <h3>Purse race</h3>
     <ol class="s5-race">${teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.purse-a.t.purse).map(({t,i})=>`<li class="${i===me?'me':''}" style="--team:${T[i][1]}"><span>${code(T[i][0])}</span><div><i style="width:${t.purse/top*100}%"></i></div><b>${$(t.purse)}</b><small>${t.sq.length}/20 · ✈ ${t.sq.filter(p=>p.o).length}</small></li>`).join('')}</ol>
     <h3>Biggest buys</h3>
@@ -111,6 +109,19 @@ function fold(){
     const bar=el(`<button type="button" class="s5-fold" aria-expanded="${f[1]}"><span>${f[0]}</span><i></i></button>`);box.hidden=!f[1];box.before(bar);
     bar.addEventListener('click',()=>{f[1]=!f[1];box.hidden=!f[1];bar.setAttribute('aria-expanded',f[1])})});
 }
+// bid timer: visual only, it restarts with each bid and never sells anyone
+let clockKey='',clockAt=0;
+const aprog=el('<div class="s5-aprog"><div><i></i><u></u></div><p></p></div>');
+setInterval(()=>{
+  if(!stageEl?.isConnected||!document.body.classList.contains('s5'))return;
+  const left=Math.max(0,10000-(Date.now()-clockAt)),c=stageEl.querySelector('.s5-clock');
+  c.querySelector('i').style.width=left/100+'%';c.querySelector('b').textContent=left?Math.ceil(left/1000)+'s':'Time up';c.classList.toggle('hot',left<=5000);
+},100);
+function paintProgress(){
+  const n=sold.filter(x=>x[1]!=null).length,u=sold.length-n,left=queue.length+1,total=sold.length+left;
+  aprog.querySelector('i').style.width=n/total*100+'%';aprog.querySelector('u').style.width=u/total*100+'%';
+  aprog.querySelector('p').textContent=`Sold ${n} · Unsold ${u} · To go ${left}`;
+}
 function paint(){
   const s=snapshot(),lead=lot.who!=null?T[lot.who]:null;
   stageEl.style.setProperty('--team',lead?lead[1]:'#22E584');
@@ -123,6 +134,7 @@ function paint(){
   p.querySelector('b').textContent=s.price;
   p.querySelector('em').textContent=lead?(lot.who===me?'You are leading':lead[0]):'No bids yet';
   arena?.update(s);
+  const key=`${lot.n}|${round}|${lot.hist.length}`;if(key!==clockKey){clockKey=key;clockAt=Date.now()}
   if(soldCount!==null&&sold.length===soldCount+1){
     const [name,team,amount]=sold[sold.length-1],none=team==null;
     arena?.result({team,soldTitle:none?'UNSOLD':team===me?'YOURS!':'SOLD!',soldText:none?name:`${name} · ${$(amount)}`,soldSub:none?'':T[team][0],soldColor:none?'#475569':T[team][1],soldSubColor:'#fff'});
@@ -139,7 +151,7 @@ function build(){
   if(box.dataset.s5)return;
   box.dataset.s5=1;
   if(!stageEl||lastMe!==me){stageEl=makeStage();lastMe=me;view='tv';panel='';paintCams()}
-  const wrap=el('<div class="s5-wrap"></div>');wrap.append(stageEl,tiles);box.prepend(wrap);
+  const wrap=el('<div class="s5-wrap"></div>');wrap.append(stageEl,aprog,tiles);box.prepend(wrap);
 
   // the watchlist star and the reset button keep their own handlers
   const star=box.querySelector('.pcard button.st');
@@ -149,7 +161,7 @@ function build(){
   if(over){over.textContent='Start over';menu.append(over)}
   paint();
   planner=app.querySelector('#sp');planner?.remove();
-  paintTiles();show();
+  paintTiles();paintProgress();show();
   queueMicrotask(fold); // after the pool and squads screens have drawn
   watcher?.disconnect();
   watcher=new IntersectionObserver(([e])=>document.body.classList.toggle('s5-scrolled',!e.isIntersecting&&e.boundingClientRect.top<0));
