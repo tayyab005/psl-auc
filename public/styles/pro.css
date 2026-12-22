@@ -1,0 +1,93 @@
+/* Broadcast theme. Visual only. Tokens first, then shared navbar, site pages and the auction room. */
+:root:root:root{
+ --navy-900:#060A1A;--navy-800:#0B1226;--lime:#C6FF00;--money:#FFC700;--white:#FFFFFF;--slate:#94A3B8;
+ --glass:rgba(255,255,255,.05);--edge:rgba(255,255,255,.10);--radius:20px;--shadow:0 16px 40px rgba(0,0,0,.45);
+ --font-head:'Space Grotesk',Inter,system-ui,sans-serif;--font-body:Inter,system-ui,sans-serif;
+ /* map the pages' existing variables onto the tokens */
+ --bg:var(--navy-900);--card:var(--navy-800);--line:var(--edge);--ink:#E2E8F0;--dim:var(--slate);--go:var(--lime);--on:var(--navy-900);--neon:var(--lime);--gold:var(--money);
+ color-scheme:dark;background:var(--navy-900)}
+html body{font-family:var(--font-body);color:var(--ink);background:var(--navy-900)}
+html body h1,html body h2,html body h3,html body .big{font-family:var(--font-head);font-weight:700;color:var(--white);letter-spacing:-.01em;text-transform:none}
+html body a{color:var(--lime)}
+:focus-visible{outline:3px solid var(--money);outline-offset:2px}
+
+/* ---------- navbar ---------- */
+html body .pro-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:60px;box-sizing:border-box;padding:8px 16px;background:rgba(6,10,26,.88);border-bottom:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html body .pro-nav a{color:var(--slate);text-decoration:none;font:600 14px var(--font-body);padding:8px 10px;border-radius:12px}
+html body .pro-nav a:hover{color:var(--white);background:var(--glass)}
+html body .pro-nav a[aria-current=page]{color:var(--lime)}
+html body .pro-nav .pro-logo{margin-right:auto;font:700 20px var(--font-head);color:var(--white)}
+html body .pro-nav .pro-logo b{color:var(--lime)}
+@media(max-width:600px){html body .pro-nav{padding:6px 8px;gap:2px}html body .pro-nav .pro-logo{font-size:17px}html body .pro-nav a{padding:6px 8px;font-size:13px}}
+
+/* ---------- glass cards ---------- */
+html body .card,html body .box,html body .col,html body .cell,html body .hero,html body .pcard{background:linear-gradient(var(--glass),var(--glass)),var(--navy-800);border:1px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html body .hero{color:var(--white)}
+html body .btn{background:var(--lime);color:var(--navy-900);border-radius:14px;box-shadow:0 0 24px rgba(198,255,0,.3)}
+html body .big{color:var(--money)}
+
+/* ---------- auction room ---------- */
+body.pro-auction main{position:relative}
+body.pro-auction .box{padding:18px}
+body.pro-auction .col{border-top:5px solid var(--c)}
+body.pro-auction button,body.pro-auction select,body.pro-auction input,body.pro-auction .lnk{font-family:var(--font-body);background:var(--glass);color:var(--ink);border:1px solid var(--edge);border-radius:14px}
+body.pro-auction select option{background:var(--navy-800)}
+body.pro-auction button.go,body.pro-auction button.start,body.pro-auction button.bidb{background:var(--lime);border-color:var(--lime);color:var(--navy-900);font-weight:700}
+body.pro-auction button.passb{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.55);color:#FECACA}
+body.pro-auction button[onclick="hammer()"]{background:var(--money);border-color:var(--money);color:var(--navy-900);font-weight:700}
+body.pro-auction button[onclick="hammer()"]:disabled{background:var(--glass);color:var(--slate);border-color:var(--edge)}
+body.pro-auction .teams button{border-top:5px solid var(--c)}
+body.pro-auction .side button{border-left:6px solid var(--c)}
+body.pro-auction .sel,body.pro-auction .me{outline:2px solid var(--lime)}
+body.pro-auction .st{background:none;border:0;color:var(--money)}
+body.pro-auction .topbar{top:var(--navh,60px);background:rgba(11,18,38,.92);backdrop-filter:blur(12px);border-radius:0 0 var(--radius) var(--radius)}
+body.pro-auction .topbar .bar i{background:var(--lime);box-shadow:0 0 10px rgba(198,255,0,.6)}
+body.pro-auction .pl b,body.pro-auction .cell b,body.pro-auction td:last-child,body.pro-auction .topbar span b{color:var(--money);font-variant-numeric:tabular-nums}
+body.pro-auction .hero .eyebrow,body.pro-auction .cdn b{color:var(--money)}
+body.pro-auction .ad{border-radius:14px}
+.pro-crumbs{max-width:980px;margin:0 auto;padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--slate)}
+html body .pro-crumbs a{text-decoration:none}
+html body .pro-crumbs .pro-back{padding:8px 14px;border:1px solid var(--edge);border-radius:14px;background:var(--glass);color:var(--white);font-weight:600}
+
+/* ---------- player card, price, buttons ---------- */
+.pcard{position:relative;padding:18px 20px;margin:10px 0;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .2s;overflow:hidden}
+.pcard:hover{box-shadow:var(--shadow),0 0 36px rgba(198,255,0,.28)!important}
+.pcard::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.12),transparent 45%)}
+.pcard .big{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05}
+.pcard p{margin:6px 0}
+html body .pro-price{color:var(--money);font-size:clamp(1.6rem,5vw,2.4rem);font-variant-numeric:tabular-nums}
+body.pro-auction button.bidb:not(:disabled){animation:pro-pulse 1.8s infinite}
+body.pro-auction button.bidb:not(:disabled):hover{transform:translateY(-2px)}
+body.pro-auction button.pro-clicked{animation:pro-click .35s ease-out!important}
+@keyframes pro-pulse{0%{box-shadow:0 0 0 0 rgba(198,255,0,.55)}70%{box-shadow:0 0 0 10px rgba(198,255,0,0)}100%{box-shadow:0 0 0 0 rgba(198,255,0,0)}}
+@keyframes pro-click{40%{transform:scale(1.12);box-shadow:0 0 30px rgba(198,255,0,.8)}}
+
+/* ---------- auction room backdrop ---------- */
+#pro-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#pro-fx .beam{position:absolute;top:-10vh;width:28vw;height:110vh;transform-origin:50% 0;background:linear-gradient(180deg,rgba(198,255,0,.13),transparent 75%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(6px);animation:pro-sweep 11s ease-in-out infinite alternate}
+#pro-fx .beam:nth-child(1){left:2vw}
+#pro-fx .beam:nth-child(2){left:36vw;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 70%);animation-delay:-4s}
+#pro-fx .beam:nth-child(3){right:2vw;background:linear-gradient(180deg,rgba(255,199,0,.11),transparent 75%);animation-delay:-7s}
+@keyframes pro-sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+#pro-fx i{position:absolute;bottom:-10px;border-radius:50%;background:rgba(255,255,255,.55);animation:pro-rise linear infinite}
+@keyframes pro-rise{to{transform:translateY(-110vh) translateX(40px);opacity:0}}
+
+/* ---------- SOLD stamp and gavel ---------- */
+#pro-sold{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;background:rgba(6,10,26,.93);animation:pro-out .4s 1.3s forwards}
+#pro-sold .wrap{text-align:center}
+#pro-sold .stamp{display:inline-block;font:700 clamp(3.5rem,16vw,8rem)/1 var(--font-head);color:var(--money);border:8px solid var(--money);border-radius:var(--radius);padding:4px 28px;transform:rotate(-9deg);animation:pro-stamp .45s .2s cubic-bezier(.2,1.5,.4,1) both;text-shadow:0 0 30px rgba(255,199,0,.6)}
+#pro-sold .gavel{width:110px;height:110px;display:block;margin:0 auto 4px;transform-origin:85% 85%;animation:pro-gavel .45s ease-in both}
+#pro-sold .who{margin-top:18px;font:700 clamp(1.3rem,5vw,2rem) var(--font-head);color:var(--white)}
+#pro-sold .amt{color:var(--money)}
+@keyframes pro-gavel{0%{transform:rotate(-55deg)}60%{transform:rotate(-65deg)}100%{transform:rotate(8deg)}}
+@keyframes pro-stamp{from{transform:scale(2.6) rotate(-20deg);opacity:0}}
+@keyframes pro-out{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#pro-fx{display:none}.pcard{transform:none}body *{animation-duration:.01ms!important;animation-iteration-count:1!important}#pro-sold{animation:pro-out 0s 1.5s forwards!important}}
+@media(max-width:700px){body.pro-auction .topbar{margin:0 -10px 8px}}
+
+/* ---------- final overrides ---------- */
+html body a.card{color:var(--white);text-decoration:none;font-weight:600}
+html body .pcard .big{color:var(--white)}
+body.pro-auction .ad.stk{border-radius:0}
+/* let the backdrop (z-index -1) show: the navy base comes from <html> */
+html body.pro-auction{background:transparent}
