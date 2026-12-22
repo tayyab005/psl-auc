@@ -1,69 +1,139 @@
-/* Visual effects only. Reads the page the game draws; never writes game state.
-   Does not use Math.random, which the auction AI depends on. */
+/* Auction room presentation. Reads the game's state and the page it draws; never writes game state.
+   Buttons are moved, not copied, so they keep the game's own handlers. No Math.random: the AI depends on it. */
 (()=>{
 const app=document.getElementById('app');if(!app)return;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lite=matchMedia('(pointer: coarse), (max-width: 700px)').matches;
 const rnd=i=>{const v=Math.sin(i*127.1)*43758.5453;return v-Math.floor(v)};
+const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const snd=(n,d)=>window.proSound?.play(n,d);
+const root=document.documentElement;
+document.body.classList.toggle('pro-lite',lite);
 
-// backdrop: light beams and particles
-const fx=document.createElement('div');fx.id='pro-fx';fx.setAttribute('aria-hidden','true');
-fx.innerHTML='<div class="beam"></div>'.repeat(3)+Array.from({length:36},(_,i)=>{const s=(1.5+rnd(i)*3).toFixed(1);return `<i style="left:${(rnd(i+40)*100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${(.2+rnd(i+80)*.5).toFixed(2)};animation-duration:${(12+rnd(i+120)*18).toFixed(1)}s;animation-delay:-${(rnd(i+160)*30).toFixed(1)}s"></i>`}).join('');
-document.body.prepend(fx);
+/* ---- stadium stage ---- */
+document.body.prepend(el(`<div id="pro-fx" aria-hidden="true"><div class="rig l"></div><div class="rig r"></div>${'<div class="beam"></div>'.repeat(lite?2:4)}<div class="floor"></div>${Array.from({length:lite?10:40},(_,i)=>{const s=(1.5+rnd(i)*3).toFixed(1);return `<i style="left:${(rnd(i+40)*100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${(.2+rnd(i+80)*.5).toFixed(2)};animation-duration:${(12+rnd(i+120)*18).toFixed(1)}s;animation-delay:-${(rnd(i+160)*30).toFixed(1)}s"></i>`}).join('')}</div>`));
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('pro-paused',document.hidden));
 
-// keep the game's sticky bar below the navbar
-const nav=document.querySelector('.pro-nav');
-const setNav=()=>nav&&document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');
-setNav();addEventListener('resize',setNav);
+/* ---- fixed bottom dock and squad sheet ---- */
+const dock=el('<div id="pro-dock" hidden><button type="button" class="pro-handle" aria-expanded="false"></button><div class="pro-bids"></div><div class="pro-adslot"></div></div>');
+const sheet=el('<div id="pro-sheet" hidden><div class="pro-shade"></div><section role="dialog" aria-label="Purse and squad"><button type="button" class="pro-grab" aria-label="Close">▼</button><div class="pro-sheetbody"></div></section></div>');
+document.body.append(dock,sheet);
+const handle=dock.querySelector('.pro-handle');
+const openSheet=v=>{if(v)fillSheet();sheet.hidden=!v;handle.setAttribute('aria-expanded',v)};
+function swipe(node,dir,fn){let y=null;node.addEventListener('touchstart',e=>y=e.touches[0].clientY,{passive:true});node.addEventListener('touchend',e=>{if(y!=null&&(e.changedTouches[0].clientY-y)*dir>40)fn();y=null},{passive:true})}
+handle.addEventListener('click',()=>openSheet(sheet.hidden));swipe(handle,-1,()=>openSheet(true));
+sheet.querySelector('.pro-shade').addEventListener('click',()=>openSheet(false));
+sheet.querySelector('.pro-grab').addEventListener('click',()=>openSheet(false));swipe(sheet.querySelector('.pro-grab'),1,()=>openSheet(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')openSheet(false)});
 
-let lotName='',shown=0,soldCount=null,raf=0;
-const money=t=>{const m=t.match(/Rs ([\d.]+) (cr|lakh)/);return m?+m[1]*(m[2]=='cr'?100:1):null};
-const fmt=v=>v>=100?'Rs '+(v/100).toFixed(2).replace(/\.?0+$/,'')+' cr':'Rs '+Math.round(v)+' lakh';
+const ovs=t=>t.sq.filter(p=>p.o).length;
+const live=()=>typeof stage!=='undefined'&&stage==='auction'&&!!lot&&me!=null;
+function fillSheet(){if(!teams||me==null)return;const t=teams[me],role=p=>p.role||X[p.n];
+ const counts=[['B','Bat'],['K','Keeper'],['A','All-round'],['F','Pace'],['S','Spin']].map(([k,l])=>`<div><b>${t.sq.filter(p=>role(p)===k).length}</b><small>${l}</small></div>`).join('');
+ sheet.querySelector('.pro-sheetbody').innerHTML=`<h2>${T[me][0]}</h2><div class="pro-stats"><div><b class="gold">${$(t.purse)}</b><small>Purse left</small></div><div><b>${t.sq.length}/20</b><small>Players</small></div><div><b>${ovs(t)}/7</b><small>Overseas</small></div></div><div class="pro-stats five">${counts}</div>${[...t.sq].sort((a,b)=>b.p-a.p).map(p=>`<div class="pl"><span>${p.n}${p.o?' ✈':''}<br><small>${info(p.n)}, ${p.how}</small></span><b>${$(p.p)}</b></div>`).join('')||'<small>No players yet.</small>'}`}
 
-function card(){
- const box=app.querySelector('.box[aria-live]');if(!box)return;
- const name=box.querySelector(':scope>.big'),price=box.querySelector(':scope>h2');if(!name||!price)return;
- // group the player details into a card (moves existing nodes, changes nothing in them)
- const c=document.createElement('div');c.className='pcard';name.before(c);
- while(c.nextSibling&&c.nextSibling!==price)c.append(c.nextSibling);
- price.classList.add('pro-price');
- // count up to the figure the game already printed, then restore its exact text
- const who=name.textContent,final=price.textContent,to=money(final);
- const from=who===lotName?shown:0;lotName=who;shown=to||0;cancelAnimationFrame(raf);
- if(to==null||to===from||calm)return;
- const node=price.firstChild,t0=performance.now();
- const step=now=>{const k=Math.min(1,(now-t0)/450);node.textContent=k<1?final.replace(/Rs [\d.]+ (cr|lakh)/,fmt(from+(to-from)*(1-(1-k)**3))):final;if(k<1)raf=requestAnimationFrame(step)};
- step(t0)}
+/* ---- the lot on screen ---- */
+let lotKey='',shown=0,raf=0,clockAt=0,bids=0,lastTick=0,lastLead=null;
+const initials=s=>s.split(' ').map(w=>w[0]).join('').slice(0,2);
+function clockKey(){return lot.n+'|'+round}
+function stageLot(){
+ const box=app.querySelector('.box[aria-live]');if(!box||box.dataset.pro)return;box.dataset.pro=1;box.classList.add('pro-lot');
+ const log=box.querySelector(':scope>small'),name=box.querySelector(':scope>.big'),price=box.querySelector(':scope>h2'),list=box.querySelector(':scope>.bids'),row=box.querySelector(':scope>.row');
+ if(!name||!price||!row)return;
+ const fresh=clockKey()!==lotKey;if(fresh){lotKey=clockKey();shown=0;bids=0;lastLead=null;clockAt=Date.now()}
+ const more=lot.hist.length>bids;
+ if(more){clockAt=Date.now();snd('bid');if(lot.who!==me&&lot.hist.slice(bids).some(h=>h[0]===me))snd('outbid',.12);else if(lot.who!==me&&lastLead===me)snd('outbid',.12)}
+ bids=lot.hist.length;lastLead=lot.who;
+ const col=lot.who!=null?T[lot.who][1]:'#C6FF00';
 
+ const card=el(`<div class="pcard${fresh?' flip':''}" style="--team:${col}"><div class="pro-badge">${cat(lot.p)}</div><div class="pro-avatar" aria-hidden="true">${initials(lot.n)}</div></div>`);
+ name.before(card);while(card.nextSibling&&card.nextSibling!==price)card.append(card.nextSibling);
+
+ const money=lot.bid||lot.base;
+ const block=el(`<div class="pro-priceblock"><small>${lot.bid?'Current bid':'Opening price'}</small><div class="pro-price">${$(money)}</div><div class="pro-lead" style="--team:${col}">${lot.bid?(lot.who===me?'You are leading':T[lot.who][0]):'Waiting for the first bid'}</div></div>`);
+ price.replaceWith(block);
+ countUp(block.querySelector('.pro-price'),shown||money,money);shown=money;
+
+ list.classList.add('pro-feed');
+ list.innerHTML=[...lot.hist].reverse().map((h,i)=>`<div class="pl${i===0&&more?' new':''}" style="--team:${T[h[0]][1]}"><span>${T[h[0]][0]}${h[0]===me?' (you)':''}</span><b>${$(h[1])}</b></div>`).join('');
+
+ // move the game's own buttons into the dock
+ const buttons=[...row.querySelectorAll('button')],bar=el('<div class="pro-bids"></div>');
+ buttons.forEach(b=>{const a=b.getAttribute('onclick')||'';if(a==='bid()')b.classList.add('k-bid');else if(a==='pass()')b.classList.add('k-pass');else if(a==='hammer()')b.classList.add('k-sold');else if(a.startsWith('jump('))b.classList.add('k-jump');else return;bar.append(b)});
+ dock.querySelector('.pro-bids').replaceWith(bar);
+ const ad=document.getElementById('ad-sticky');if(ad){ad.classList.remove('stk');dock.querySelector('.pro-adslot').replaceChildren(ad)}
+
+ // scoreboard that stays under the navbar
+ const t=teams[me];
+ box.before(el(`<div class="pro-score" style="--team:${col}"><div class="who"><small>${queue.length} lots left${round==2?' · unsold round':''}</small><b>${lot.n}${lot.o?' ✈':''}</b></div><div class="amt"><small>${lot.who==null?'Base':lot.who===me?'You lead':initials(T[lot.who][0])+' leads'}</small><b>${$(money)}</b></div><div class="side-info"><small>${t.sq.length}/20 · ✈ ${ovs(t)}/7</small><b>${$(t.purse)}</b></div><div class="clock" title="Pace clock only. Nothing is sold or passed when it ends."><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="bg"/><circle cx="22" cy="22" r="19" class="fg"/></svg><b></b><small>pace</small></div></div>`));
+ handle.innerHTML=`<span class="grip"></span><span><b class="gold">${$(t.purse)}</b> left</span><span>${t.sq.length}/20 players</span><span>✈ ${ovs(t)}/7</span><span aria-hidden="true">▲</span>`;
+ tick()}
+
+function countUp(node,from,to){cancelAnimationFrame(raf);if(from===to||calm)return;const t0=performance.now();
+ const step=now=>{const k=Math.min(1,(now-t0)/450),v=from+(to-from)*(1-(1-k)**3);node.textContent=k<1?$(v>=100?v:Math.round(v)):$(to);if(k<1)raf=requestAnimationFrame(step)};step(t0)}
+
+/* pace clock: visual and audio only */
+function tick(){const c=app.querySelector('.pro-score .clock');if(!c||!live())return;
+ const left=Math.max(0,10000-(Date.now()-clockAt)),s=Math.ceil(left/1000);
+ c.querySelector('.fg').style.strokeDashoffset=(1-left/10000)*119.4;c.querySelector('b').textContent=s;c.classList.toggle('hot',s<=5);
+ const id=clockAt+s;if(s>0&&s<=5&&id!==lastTick){lastTick=id;snd('tick')}}
+setInterval(tick,250);
+
+/* ---- SOLD / UNSOLD ---- */
+let soldCount=null,ovT;
 const GAVEL='<svg class="gavel" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-45 50 50)"><rect x="22" y="18" width="46" height="26" rx="6" fill="#FFC700"/><rect x="30" y="18" width="6" height="26" fill="#060A1A" opacity=".35"/><rect x="54" y="18" width="6" height="26" fill="#060A1A" opacity=".35"/><rect x="40" y="44" width="10" height="48" rx="5" fill="#fff"/></g></svg>';
-function sold(){
- // the game's "Sold (n)" panel is the source: one new row means one new result
- const head=[...app.querySelectorAll('h2')].find(h=>/^Sold \(\d+\)$/.test(h.textContent));
- if(!head){soldCount=null;return}
- const n=+head.textContent.match(/\d+/)[0],prev=soldCount;soldCount=n;
- if(prev===null||n!==prev+1)return; // first view, or auto-finish adding many at once
- const row=head.parentElement.querySelector('.pl');if(!row)return;
- const player=row.querySelector('span').firstChild.textContent,team=row.querySelector('small').textContent,price=row.querySelector('b').textContent;
- if(team==='Unsold')return;
- document.getElementById('pro-sold')?.remove();
- const o=document.createElement('div');o.id='pro-sold';o.setAttribute('role','status');
- o.innerHTML=`<div class="wrap">${GAVEL}<div class="stamp">SOLD</div><div class="who"></div></div>`;
- const w=o.querySelector('.who'),a=document.createElement('span');a.className='amt';a.textContent=price;w.append(player+' to '+team+' · ',a);
- document.body.append(o);setTimeout(()=>o.remove(),1750)}
+function result(){
+ if(typeof sold==='undefined'||!teams){soldCount=null;return}
+ const n=sold.length,prev=soldCount;soldCount=n;if(prev===null||n<=prev)return;
+ if(n>prev+1){snd('sold');return} // auto-finish: one gavel for the batch
+ const[player,who,price]=sold[n-1],none=who==null,mine=who===me,col=none?'#94A3B8':T[who][1];
+ snd(none?'unsold':'sold');if(mine)snd('chime',.45);
+ document.getElementById('pro-sold')?.remove();clearTimeout(ovT);
+ const bits=none||calm?'':Array.from({length:lite?24:70},(_,i)=>`<i style="left:${(rnd(i+n)*100).toFixed(1)}%;background:${[col,'#FFC700','#fff','#C6FF00'][i%4]};animation-delay:${(rnd(i+300)*.4).toFixed(2)}s;animation-duration:${(1+rnd(i+500)*.8).toFixed(2)}s"></i>`).join('');
+ const o=el(`<div id="pro-sold" role="status" class="${none?'none':''}" style="--team:${col}">${bits}<div class="wrap">${none?'':GAVEL}<div class="stamp">${none?'UNSOLD':mine?'YOURS!':'SOLD'}</div><div class="who">${player}</div>${none?'':`<div class="amt">${$(price)}</div><div class="to">to ${T[who][0]}</div>`}</div></div>`);
+ document.body.append(o);ovT=setTimeout(()=>o.remove(),1750)}
 
+/* ---- page furniture ---- */
+let scene='';
+function hall(){const h=document.getElementById('hall');if(!h)return;
+ // on phones the 3D hall starts closed: a hidden hall does not render, which saves battery
+ let b=document.getElementById('pro-hallbtn');
+ if(!b){b=el('<button type="button" id="pro-hallbtn"></button>');h.before(b);b.addEventListener('click',()=>{hallOpen=!hallOpen;hall();if(hallOpen)hallSync()})}
+ const available=typeof teams!=='undefined'&&!!teams&&stage!=='pick';b.hidden=!lite||!available;b.textContent=hallOpen?'Hide 3D hall':'🏟 Show 3D hall';
+ if(lite&&!hallOpen)h.hidden=true}
+let hallOpen=false;
+
+function run(){observer.disconnect();
+ const on=live();document.body.classList.toggle('pro-live',on);dock.hidden=!on;
+ if(!on){openSheet(false);dock.querySelector('.pro-bids').replaceChildren();lotKey=''}
+ if(on)stageLot();
+ result();hall();
+ // entering the auction: bring the player card to the top of the screen
+ if(on&&!wasLive){const sc=app.querySelector('.pro-score'),bx=app.querySelector('.pro-lot');if(sc&&bx){const y=bx.getBoundingClientRect().top+scrollY-nav.offsetHeight-sc.offsetHeight-6;scrollTo(0,Math.max(0,y))}}
+ wasLive=on;
+ const next=stage+'|'+me+'|'+landed;if(next!==scene){scene=next;[...app.children].forEach((c,i)=>{c.classList.add('pro-enter');c.style.animationDelay=Math.min(i,6)*60+'ms'})}
+ if(!sheet.hidden)fillSheet();
+ observer.observe(app,{childList:true})}
 const observer=new MutationObserver(run);
-function run(){observer.disconnect();card();sold();observer.observe(app,{childList:true})}
+let wasLive=false;
+
+/* keep sticky pieces clear of each other */
+const nav=document.querySelector('.pro-nav');
+new ResizeObserver(()=>root.style.setProperty('--navh',nav.offsetHeight+'px')).observe(nav);
+new ResizeObserver(()=>root.style.setProperty('--dockh',dock.offsetHeight+'px')).observe(dock);
 run();
 
-// tilt and glow on the player card
-document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.pcard');if(!c||calm||e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
- c.style.setProperty('--ry',((x-.5)*8).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*8).toFixed(1)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
-document.addEventListener('pointerout',e=>{const c=e.target.closest?.('.pcard');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+/* ---- tilt: follows the mouse, and leans under a finger ---- */
+const TILT='.pcard,.hero,.side button,.teams button';
+function lean(e){const c=e.target.closest?.(TILT);if(!c||calm)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=c.matches('.pcard')?12:4;
+ c.style.setProperty('--ry',((x-.5)*k).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*k).toFixed(1)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')}
+const flat=c=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')};
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')lean(e)},{passive:true});
+document.addEventListener('pointerdown',lean,{passive:true});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(e.pointerType==='touch')document.querySelectorAll(TILT).forEach(flat)},{passive:true}));
+document.addEventListener('pointerout',e=>{const c=e.target.closest?.(TILT);if(c&&!c.contains(e.relatedTarget))flat(c)});
 
-// the game redraws on click, so animate the new button that replaces the clicked one
-document.addEventListener('click',e=>{const b=e.target.closest?.('button.bidb');if(!b)return;const sel=`button.bidb[onclick="${b.getAttribute('onclick')}"]`;
- setTimeout(()=>{const n=app.querySelector(sel);if(n)n.classList.add('pro-clicked')},0)});
-
-// confirm() before anything that clears saved state
+/* ---- confirm before anything that clears saved state ---- */
 document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b)return;const a=b.getAttribute('onclick')||'';
  const stop=()=>{e.preventDefault();e.stopPropagation()};
  if(a==='ask=1;draw()'){stop();if(confirm('Reset everything and go back to the start? Your auction will be cleared.'))startOver()}
@@ -71,9 +141,10 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b
  else if(a.startsWith('me=null;')){if(!confirm('Change team? Your retentions and signings will be cleared.'))stop()}
 },true);
 
-// "My Team": scroll to your squad
-function myTeam(){if(location.hash!=='#myteam')return;const t=app.querySelector('.col.me')||app.querySelector('.topbar');
- if(t)t.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});else alert('Pick a team and start the auction to see your squad.')}
+/* ---- My Team ---- */
+function myTeam(){if(location.hash!=='#myteam')return;
+ if(live()){openSheet(true);return}
+ const t=app.querySelector('.col.me');if(t)t.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});else alert('Pick a team and start the auction to see your squad.')}
 addEventListener('hashchange',myTeam);
 document.querySelector('a[data-myteam]')?.addEventListener('click',()=>{if(location.hash==='#myteam')myTeam()});
 if(location.hash==='#myteam')setTimeout(myTeam,50);
