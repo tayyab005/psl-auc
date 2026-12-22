@@ -60,7 +60,6 @@ const wallLed=canvasTex(2048,664,(g,W,H)=>{const bg=g.createLinearGradient(0,0,0
  // light sweeps from the centre
  g.save();g.translate(W/2,H*1.15);for(let i=-9;i<=9;i++){g.rotate(0);g.fillStyle=i%2?'rgba(34,229,132,.10)':'rgba(214,170,90,.08)';g.beginPath();g.moveTo(0,0);g.lineTo(Math.sin(i*.15-.05)*W,-Math.cos(i*.15-.05)*W);g.lineTo(Math.sin(i*.15+.05)*W,-Math.cos(i*.15+.05)*W);g.fill()}g.restore();
  for(let y=10;y<H;y+=14)for(let x=10;x<W;x+=14){g.fillStyle=rnd()>.93?'rgba(190,255,225,.45)':'rgba(255,255,255,.05)';g.fillRect(x,y,4,4)}
- g.textAlign='center';g.fillStyle='#fff';g.font=font(86,900);[W*.11,W*.89].forEach(x=>{g.fillText('PSL 12',x,150);g.fillStyle='#22E584';g.font=font(40);g.fillText('PLAYER AUCTION',x,205);g.fillStyle='#d6aa5a';g.font=font(30);g.fillText('PSL FAN ZONE',x,256);g.fillStyle='#fff';g.font=font(86,900)});
  g.fillStyle='rgba(214,170,90,.9)';g.fillRect(0,H-8,W,8);g.fillRect(0,0,W,6)});
 add(new T3.PlaneGeometry(31,10.4),show(wallLed),0,5.2,-13.55);
 [-1,1].forEach(d=>{const w=add(new T3.PlaneGeometry(30,11),wallM,d*15.5,5.5,1);w.rotation.y=-d*Math.PI/2});
