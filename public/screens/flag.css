@@ -1,0 +1,15 @@
+/* Screen 2: waving flag on its pole, behind the stage */
+.s2-art{position:relative;padding-top:17%}
+.s2-art img{position:relative;z-index:1}
+.s2-flag{position:absolute;z-index:0;left:56%;top:0;width:37%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.6))}
+.s2-flag canvas{display:block;width:100%;height:auto}
+.s2-flag::before{content:'';position:absolute;left:-7px;top:0;width:6px;height:230%;border-radius:4px;background:linear-gradient(90deg,#6b7a80,#f4fbff 45%,#5f6e74)}
+.s2-flag::after{content:'';position:absolute;left:-10px;top:-8px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7c8b91)}
+/* ground the stage: the horizon sits behind it and the field runs underneath */
+body.s2.pro-auction .hero{background:linear-gradient(#000,#000 55%,#03120c)}
+body.s2 .hero::before{display:none}
+.s2-art{isolation:isolate;width:calc(100% + 28px);max-width:560px;margin:8px -14px 4px}
+.s2-art::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/home/stadium.jpg) center 81%/100% auto no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 86%,transparent)}
+.s2-art::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:17%;z-index:0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.5) 60%,transparent)}
+.s2-art img{animation:none;filter:drop-shadow(0 8px 6px rgba(0,0,0,.7))}
+@media(min-width:701px){body.s2 .hero .s2-art{width:100%;max-width:none;margin:0}}

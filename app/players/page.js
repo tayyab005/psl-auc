@@ -1,8 +1,7 @@
-import {getPlayers,lakh,teams} from '../../lib/data';
-const roleIcon={'Batter':'bat','Wicketkeeper':'gloves','All-rounder':'allrounder','Fast bowler':'ball','Spinner':'spin'};
+import {getPlayers,teams} from '../../lib/data';
+import PlayerList from './PlayerList';
 export const metadata={title:'PSL Players 2027 - Base Prices & Roles',description:'Filter PSL players by team, role, category and overseas or local.'};
 export const revalidate=60;
-export default async function P({searchParams:q}){let a=await getPlayers();
-const f=(k,v)=>{if(v)a=a.filter(p=>p[k]==v)};f('Team2026',q.team);f('Role',q.role);f('Category',q.cat);f('Overseas',q.os);
-return<><h1>Players ({a.length})</h1><form className="card"><select name="team" defaultValue={q.team||''}><option value="">All teams</option>{teams.map(t=><option key={t.slug}>{t.name}</option>)}</select> <select name="role" defaultValue={q.role||''}><option value="">All roles</option>{['Batter','Wicketkeeper','All-rounder','Fast bowler','Spinner'].map(r=><option key={r}>{r}</option>)}</select> <select name="cat" defaultValue={q.cat||''}><option value="">All categories</option>{['Platinum','Diamond','Gold','Silver'].map(r=><option key={r}>{r}</option>)}</select> <select name="os" defaultValue={q.os||''}><option value="">Overseas + local</option><option value="Yes">Overseas</option><option value="No">Local</option></select> <button>Filter</button></form>
-<div className="card wrap pro-table"><table><thead><tr><th>Player</th><th>Team 2026</th><th>Role</th><th>Category</th><th>Base</th><th>Last price</th></tr></thead><tbody>{a.map(p=><tr key={p.Player+p.Team2026}><td>{p.Player}</td><td data-l="Team">{p.Team2026}</td><td data-l="Role"><img className="pro-ico" src={`/icons/${roleIcon[p.Role]||'unknown'}.svg`} alt=""/>{p.Role}</td><td data-l="Category">{p.Category}</td><td data-l="Base">{lakh(p.BasePrice)}</td><td data-l="Last price">{lakh(p.LastPSLPrice)}</td></tr>)}</tbody></table></div></>}
+export default async function P({searchParams:q}){
+  return <PlayerList players={await getPlayers()} teams={teams.map(({slug,name,color})=>({slug,name,color}))} start={q}/>;
+}

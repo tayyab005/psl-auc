@@ -1,0 +1,53 @@
+/* Screen 10, results */
+#app .s10-old{display:none!important}
+.s10{max-width:760px;margin:0 auto 16px}
+html body .s10 h3{margin:22px 0 10px;text-align:center;font:800 1.2rem var(--head);color:#fff}
+.s10-hero{position:relative;overflow:hidden;padding:16px 12px 18px;border-radius:28px;text-align:center;background:radial-gradient(90% 60% at 50% 20%,color-mix(in srgb,var(--team) 65%,#04100b),#000 80%);border:1px solid rgba(214,170,90,.6)}
+.s10-rays{position:absolute;left:50%;top:170px;width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 7deg,transparent 7deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 48%);mask-image:radial-gradient(circle,#000 8%,transparent 48%);animation:s10-spin 18s linear infinite}
+.s10-hero>:not(.s10-rays):not(.bit){position:relative}
+.s10-eyebrow{margin:0;font:800 12px var(--head);letter-spacing:.3em;text-transform:uppercase;color:#d6aa5a}
+.s10-stage{height:230px;margin:6px auto 0;max-width:300px}
+.s10-stage img{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);height:190px;max-width:90%;object-fit:contain}
+.s10-stage .crestcup{height:170px}
+.s10-stage .cup{filter:drop-shadow(0 0 28px rgba(214,170,90,.55));animation:s10-shine .8s .7s both}
+.s10-stage .cover{height:200px;animation:s10-lift 1s .5s cubic-bezier(.5,0,.7,1) forwards}
+.seen .s10-stage .cup,.seen .s10-crest,.seen h2,.seen .s10-rating{animation:none}
+.s10-stage .plinth{position:absolute;left:50%;bottom:0;width:210px;height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#d6aa5a,#3b2c0d 60%,transparent 72%)}
+.s10-crest{width:64px;height:77px;margin-top:6px;animation:s10-pop .5s 1.1s both}
+html body .s10-hero h2{margin:4px 0 8px;font:900 clamp(1.6rem,7vw,2.6rem) var(--head);color:#fff;text-transform:uppercase;animation:s10-pop .5s 1.2s both}
+.s10-rating{width:150px;height:150px;margin:0 auto;animation:s10-pop .5s 1.2s both}
+.s10-rating svg{position:absolute;inset:0;transform:rotate(-90deg)}.s10-rating circle{fill:rgba(0,0,0,.6);stroke:#12291e;stroke-width:10}
+.s10-rating circle.v{fill:none;stroke:#22E584;stroke-linecap:round;stroke-dasharray:314;transition:stroke-dashoffset 1.3s 1.2s cubic-bezier(.2,.8,.2,1)}
+.s10-rating b{position:relative;display:block;padding-top:36px;font:900 3.4rem/1 var(--head);color:#fff}.s10-rating small{position:relative;font-size:11px;color:#94A3B8}
+.s10-place{margin:10px 0 2px;font:800 1.05rem var(--head);color:#22E584}.s10-note{margin:2px 0;text-align:center;font-size:11px;color:#94A3B8}
+.s10 .bit{position:absolute;top:-20px;width:8px;height:15px;border-radius:2px;animation:s10-fall linear both}
+.s10-modes{display:flex;gap:6px;max-width:320px;margin:18px auto 10px;padding:4px;border-radius:14px;background:#0b1a13}
+html body.pro-auction .s10-modes button{flex:1;min-height:42px;border:0;box-shadow:none;background:none;font:700 13px var(--head)}
+html body.pro-auction .s10-modes button[aria-pressed=true]{color:#03120C;background:#22E584}
+.s10-ground{padding:18px 4px;border-radius:44% 44% 42% 42%/12% 12% 10% 10%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 11.1%,transparent 11.1% 22.2%),radial-gradient(ellipse at 50% 45%,#35bd72,#1d8a4e 55%,#0b4a2a);border:4px solid #e9f5ee;box-shadow:0 0 0 7px #0a2416,0 0 0 9px #d6aa5a,0 22px 30px rgba(0,0,0,.6);margin:8px 9px 16px}
+.s10-ground>div{display:flex;justify-content:space-evenly;margin:8px 0}
+.s10-ground span:not(.ico){position:relative;display:flex;flex-direction:column;align-items:center;width:25%;max-width:110px;min-width:0}
+.s10-ground svg{width:48px;height:46px;filter:drop-shadow(0 7px 5px rgba(0,0,0,.5))}
+.s10-ground i.ico{position:absolute;top:25px;left:calc(50% + 10px);width:22px;height:22px;border-radius:50%;background-color:#fff;background-size:17px}
+.s10-ground b{max-width:100%;padding:1px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:99px;font:700 11px var(--head);color:#fff;background:rgba(0,0,0,.78)}.s10-ground small{font-size:10px;color:#eafff2;text-shadow:0 1px 3px #000}
+.s10 details{border-radius:16px;background:#000;border:1px solid rgba(255,255,255,.12);padding:0 12px}.s10 summary{font:700 13px var(--head);color:#fff}
+.s10-bench{margin:0 0 10px;padding:0;list-style:none}.s10-bench li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13px}.s10-bench .ico{width:22px;height:22px}.s10-bench span:nth-child(2){flex:1;color:#fff}.s10-bench b{font:700 12px var(--head);color:#fff}
+.s10-card{display:flex;justify-content:center}.s10-card img{width:min(360px,100%);border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.7),0 0 30px color-mix(in srgb,var(--team) 40%,transparent)}
+.s10-send{display:flex;gap:8px;margin:14px 0 6px}
+.s10-send>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:800 14px var(--head);text-decoration:none}
+.s10-send [hidden]{display:none}
+html body.pro-auction .s10-share,.s10-dl{color:#03120C;border:0;background:linear-gradient(180deg,#b5ffdb,#3ef09a 40%,#17c470);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 #07663a}
+html body.pro-auction .s10-share{min-height:52px}
+.s10-wa{color:#fff;background:#128c4a;box-shadow:0 4px 0 #07502a}
+.s10-table{margin:0;padding:0;list-style:none}.s10-table li{display:flex;align-items:center;gap:10px;margin:5px 0;padding:7px 12px;border-radius:14px;background:#07100c;border-left:5px solid var(--team)}
+.s10-table li.me{background:#0d2419;outline:2px solid #22E584}.s10-table i{width:18px;font:900 14px var(--head);font-style:normal;color:#d6aa5a}.s10-table img{width:26px;height:31px}.s10-table span{flex:1;font:700 13px var(--head);color:#fff}.s10-table b{font:900 17px var(--head);color:#fff}
+.s10-foot{margin-top:18px;text-align:center;font-size:13px;color:#94A3B8}
+html body.pro-auction .s10-foot button{width:100%;max-width:340px;min-height:52px}
+@keyframes s10-lift{40%{transform:translate(-50%,-14px) rotate(-3deg)}100%{transform:translate(-50%,-260px) rotate(8deg);opacity:0}}
+@keyframes s10-shine{from{opacity:0;filter:brightness(2.4)}}
+@keyframes s10-pop{from{opacity:0;transform:scale(.6)}}
+@keyframes s10-spin{to{transform:rotate(360deg)}}
+@keyframes s10-fall{to{transform:translateY(720px) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.s10 *{animation:none!important;transition:none!important}.s10 .cover{display:none}}
+body.s10-on .pro-crumbs,body.s10-on #pro-hallbtn,body.s10-on .topbar,body.s10-on .ttl{display:none!important}
+.s10 .s7-open{margin:14px 0}

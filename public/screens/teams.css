@@ -1,0 +1,24 @@
+/* Screen 3, choose your team */
+body.s3 #app>.pre,body.s3 #app>details,body.s3 #app .pre~.row,body.s3 #app>.row:has(#pt),body.s3 #app>.pre~*,body.s3 #app>h1.ttl{display:none!important}
+.s3{margin:6px 0 16px;text-align:center}
+html body .s3 h2{margin:6px 0 2px;font-size:clamp(1.7rem,8vw,2.6rem)}.s3-hint{margin:0 0 4px;font-size:12px;color:#94A3B8}
+.s3-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px;padding:14px calc(50% - 134px) 18px;perspective:1100px;scrollbar-width:none}
+.s3-track::-webkit-scrollbar{display:none}
+.s3-card{flex:0 0 268px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;padding:18px 16px;border-radius:24px;background:radial-gradient(130% 60% at 50% 0,color-mix(in srgb,var(--team) 55%,transparent),transparent 70%),#000;border:1px solid color-mix(in srgb,var(--team) 70%,transparent);box-shadow:0 20px 34px rgba(0,0,0,.6),0 0 30px color-mix(in srgb,var(--team) 30%,transparent);transform:rotateY(var(--turn,0deg)) scale(var(--size,1));transition:transform .15s}
+.s3-card img{width:108px;height:130px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.65))}
+html body .s3-card h3{margin:10px 0;font:700 1.3rem var(--head);color:#fff}
+.s3-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:stretch}.s3-stats span{padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.07)}
+.s3-stats b{display:block;font:700 1.05rem var(--head);color:#fff}.s3-stats small{font-size:10px;color:#94A3B8}
+html body .s3-card h4{align-self:stretch;margin:12px 0 4px;font:600 10px var(--body);letter-spacing:.12em;text-transform:uppercase;text-align:left;color:#22E584}
+.s3-card p{align-self:stretch;min-height:38px;margin:0;font-size:12px;line-height:1.6;text-align:left;color:#cbd5e1}
+.s3-card ul{align-self:stretch;margin:0 0 12px;padding:0;list-style:none}.s3-card li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;text-align:left}.s3-card li b{color:#fff;white-space:nowrap}
+html body.pro-auction .s3-card .s3-play{align-self:stretch;margin-top:auto;min-height:52px;border:0;background:linear-gradient(180deg,#7DFFC0,#22E584 45%,#13B866);color:#03120C;font-weight:700;box-shadow:0 4px 0 #0A7A43}
+.s3-dots{display:flex;justify-content:center;gap:8px;margin-bottom:12px}.s3-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:width .2s}.s3-dots i.on{width:22px;border-radius:6px;background:var(--team)}
+html body.pro-auction .s3-mode{padding:0 18px}
+@media(min-width:701px){
+ .s3-hint,.s3-dots{display:none}
+ .s3-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin:0;padding:14px 0 18px}
+ .s3-card{transform:none}.s3-card:hover{transform:translateY(-8px)}.s3-card img{width:84px;height:100px}
+}
+body.s3 #app>.row:has(button[onclick="ask=1;draw()"]){justify-content:flex-end;margin:0}
+html body.s3.pro-auction #app>.row button[onclick="ask=1;draw()"]{flex:0 0 auto;width:auto;min-height:44px;padding:0 14px;font-size:13px;opacity:.75}

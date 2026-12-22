@@ -1,0 +1,148 @@
+/* Screen 4, retentions and direct signings */
+body.s4{padding-bottom:150px!important}
+body.s4 #app>h1.ttl,body.s4 #app>p,body.s4 .pro-crumbs{display:none}
+body.s4 #app>.row:has(button[onclick="ask=1;draw()"]){justify-content:flex-end;margin:0}
+html body.s4.pro-auction #app>.row button[onclick="ask=1;draw()"]{flex:0 0 auto;width:auto;min-height:40px;padding:0 14px;font-size:12px;opacity:.7}
+body.s4 #app>.row:empty{display:none}
+.s4-head{display:flex;align-items:center;gap:12px;margin:6px 0 10px;padding:12px;border-radius:20px;background:radial-gradient(120% 140% at 0 0,color-mix(in srgb,var(--team) 55%,transparent),transparent 65%),#000;border:1px solid color-mix(in srgb,var(--team) 60%,transparent)}
+.s4-head img{width:54px;height:65px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}.s4-head div{flex:1;min-width:0}
+.s4-head small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}
+html body .s4-head h2{margin:0;font-size:1.25rem}
+html body.s4.pro-auction .s4-head button{flex:none;min-height:44px;padding:0 12px;font-size:12px}
+.s4-bar{position:sticky;top:var(--navh,60px);z-index:20;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin:0 -12px;padding:10px 12px 12px;background:#000;border-bottom:1px solid rgba(34,229,132,.35);box-shadow:0 14px 24px rgba(0,0,0,.55)}
+.s4-bar div{text-align:center}.s4-bar small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#94A3B8}
+.s4-bar b{font:700 1.45rem var(--head);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.s4-bar b i{font-size:.9rem;font-style:normal;color:#64748b}.s4-bar b.low{color:#f87171}
+.s4-bar .meter{grid-column:1/-1;height:6px;border-radius:9px;background:#10261c;overflow:hidden}.s4-bar .meter i{display:block;height:100%;background:linear-gradient(90deg,#13B866,#7DFFC0)}
+.s4-steps{display:flex;gap:6px;margin:12px 0;padding:0;list-style:none;counter-reset:s}
+.s4-steps li{flex:1;counter-increment:s;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px var(--body);color:#64748b}
+.s4-steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #234435;background:#000;font:700 13px var(--head)}
+.s4-steps li.done{color:#cbd5e1}.s4-steps li.done::before{content:'✓';border-color:#22E584;color:#22E584}
+.s4-steps li.now{color:#22E584}.s4-steps li.now::before{background:#22E584;border-color:#22E584;color:#03120C;box-shadow:0 0 16px rgba(34,229,132,.6)}
+body.s4.pro-auction #app>.pre{display:block}
+body.s4.pro-auction #app>.pre>.box{padding:0;border:0;background:none;box-shadow:none}
+.s4-step{position:relative;margin:0 0 12px;padding:14px 12px;border-radius:20px;background:#000;border:1px solid rgba(255,255,255,.12)}
+html body .s4-step h2{margin:0 0 8px;font-size:1.15rem}
+.s4-step .pl{padding:6px 10px;margin:6px 0;border-radius:14px;border:1px solid rgba(34,229,132,.3);background:rgba(34,229,132,.07)}
+.s4-step>small{color:#94A3B8;font-size:12px}
+.s4-rivals{margin:0 0 12px;border-radius:16px;background:#000;border:1px solid rgba(255,255,255,.12)}
+.s4-rivals summary{padding:0 14px;font:600 13px var(--body);color:#cbd5e1}.s4-rivals>div{padding:0 12px 12px}
+body.s4.pro-auction .s4-rivals .side{display:flex;flex-direction:row;overflow-x:auto;gap:8px}
+body.s4.pro-auction .s4-rivals .side button{flex:0 0 150px}
+body.s4.pro-auction .s4-rivals #pt,body.s4.pro-auction .s4-rivals button[onclick^="pickTeam"]{display:none}
+.s4-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:760px;margin:0 auto;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));text-align:center;background:rgba(0,0,0,.95);border-top:1px solid rgba(34,229,132,.4);border-radius:22px 22px 0 0;box-shadow:0 -16px 34px rgba(0,0,0,.6)}
+.s4-dock p{margin:0 0 6px;font-size:12px;color:#94A3B8}
+html body.s4.pro-auction .s4-dock button{width:100%;min-height:56px;font-size:1.05rem}
+@media(min-width:701px){
+ .s4-head,.s4-steps,body.s4.pro-auction #app>.pre,.s4-rivals{max-width:860px;margin-left:auto;margin-right:auto}
+ .s4-bar{max-width:860px;margin:0 auto;border-radius:0 0 18px 18px}
+}
+body.s4 .s4-old{display:none}
+
+/* screen 4 finishing */
+html body .s4-head h2{font-size:clamp(1rem,4.6vw,1.4rem);line-height:1.15}
+.s4-dock>div{display:flex;gap:8px}
+html body.s4.pro-auction .s4-dock .s4-jump{flex:0 0 96px;width:96px;font-size:13px}
+html body.s4.pro-auction .s4-dock .go,html body.s4.pro-auction .s4-dock button:last-child:not(.s4-jump){flex:1}
+.s4-step .row:has(#ds){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0 0}
+html body.s4.pro-auction .s4-step .row:has(#ds) button{width:auto;padding:0 16px}
+html body.s4.pro-auction .s4-step input#ds{width:100%}
+.s4-step .row:has(button[onclick="selAll()"]){margin:10px 0}
+.s4-step>small{display:block;line-height:1.5}
+html body.s4.pro-auction .s4-back{margin-bottom:10px;padding:0 14px}
+.s4-rivals>div>p{margin:6px 0;font-size:12px;color:#94A3B8}
+body.s4 #app>details.box{border-radius:16px}
+@media(min-width:1000px){
+ html body.s4.pro-auction main{max-width:1240px}
+ .s4-head,.s4-steps,.s4-bar,.s4-cols,.s4-rivals,body.s4 #app>details.box{max-width:none}
+ .s4-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px;align-items:start}
+ body.s4.pro-auction .s4-main .list{grid-template-columns:1fr}
+ .s4-plan{position:sticky;top:calc(var(--navh,60px) + 92px);max-height:calc(100vh - var(--navh,60px) - 210px);overflow-y:auto;border-radius:20px;scrollbar-width:thin}
+ .s4-plan .sp{margin:0}
+ .s4-dock{max-width:860px}
+}
+
+/* the game's own two-column grid must not apply inside our columns */
+html body.s4.pro-auction .s4-main>.pre{display:block;margin:0}
+html body.s4.pro-auction #app h1{display:none}
+@media(min-width:1000px){
+ .s4-cols{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+ html body.s4.pro-auction .s4-dock .s4-jump{display:none}
+ .s4-dock{max-width:560px}
+}
+html body.s4.pro-auction .s4-main>.pre>.box{padding:0;border:0;background:none;box-shadow:none}
+html body.s4.pro-auction .s4-step input#ds{font-size:14px;padding:0 10px}
+
+/* ---------- 3D buttons ---------- */
+html body.s4.pro-auction .b3d,html body.s4.pro-auction .s4-rival button[onclick^="pickTeam"],html body.s4.pro-auction .s4-rival button[onclick^="setMode"],html body.s4.pro-auction .s4-rival button[onclick^="selAllM"]{
+ position:relative;overflow:hidden;border:0;border-radius:16px;font-weight:700;color:#e8fff4;background:linear-gradient(180deg,#24463a,#10261d 55%,#0a1c15);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 8px rgba(0,0,0,.45),0 6px 0 #04100b,0 12px 18px rgba(0,0,0,.55);transform:translateY(0);transition:transform .08s,box-shadow .08s}
+html body.s4.pro-auction .b3d:active,html body.s4.pro-auction .s4-rival button[onclick^="pickTeam"]:active,html body.s4.pro-auction .s4-rival button[onclick^="setMode"]:active{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #04100b,0 3px 8px rgba(0,0,0,.5)}
+/* green = the action to take */
+html body.s4.pro-auction .s4-auto .b3d:not(:disabled),html body.s4.pro-auction .s4-rival button[onclick^="pickTeam"],html body.s4.pro-auction .s4-rival button.go[onclick^="setMode"],html body.s4.pro-auction .s4-dock .b3d:not(:disabled){
+ color:#03120C;background:linear-gradient(180deg,#b5ffdb,#3ef09a 34%,#17c470 72%,#0fa45d);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -4px 8px rgba(0,60,32,.45),0 6px 0 #07663a,0 14px 22px rgba(0,0,0,.55),0 0 24px rgba(34,229,132,.35)}
+html body.s4.pro-auction .s4-dock .b3d:not(:disabled)::after,html body.s4.pro-auction .s4-auto .b3d:not(:disabled)::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:28%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:s4-shine 3.2s ease-in-out infinite}
+@keyframes s4-shine{0%,55%{left:-40%}85%,100%{left:130%}}
+html body.s4.pro-auction .b3d:disabled{opacity:1;color:#8fb3a2}
+
+/* the one action at the bottom */
+.s4-dock{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+html body.s4.pro-auction .s4-dock .s4-main-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:8px 16px;text-align:left}
+.s4-main-btn>i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#03120C;color:#fff;font:700 1.35rem var(--head);font-style:normal;box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.5);grid-auto-flow:column;place-content:center}
+.s4-main-btn>i u{font-size:.75rem;text-decoration:none;color:#7fa893}
+.s4-main-btn>span{flex:1;min-width:0;display:block}.s4-main-btn b{display:block;font:700 1.12rem var(--head);line-height:1.2}
+.s4-main-btn small{display:block;font:600 11px var(--body);opacity:.75}
+.s4-main-btn>em{font:700 2rem var(--head);font-style:normal;line-height:1}
+
+/* head: team and its two controls together */
+.s4-head nav{display:flex;flex-direction:column;gap:6px}
+html body.s4.pro-auction .s4-head nav button{min-height:36px;min-width:72px;width:auto;padding:0 10px;font-size:12px;opacity:1}
+
+/* ---------- rival panel ---------- */
+html body.s4.pro-auction .s4-main>.pre>.box.s4-rival{padding:14px;border-radius:22px;background:radial-gradient(130% 40% at 50% 0,color-mix(in srgb,var(--team) 45%,transparent),transparent 70%),#000;border:1px solid color-mix(in srgb,var(--team) 65%,transparent)}
+.s4-rhead{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 12px}.s4-rhead img{width:88px;height:106px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.6))}
+html body .s4-rhead h2{margin:0;font-size:1.5rem}
+html body.s4.pro-auction .s4-rival .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+html body.s4.pro-auction .s4-rival button[onclick^="setMode"],html body.s4.pro-auction .s4-rival button[onclick^="selAllM"],html body.s4.pro-auction .s4-rival button[onclick^="man["]{width:100%;min-height:52px}
+html body.s4.pro-auction .s4-rival button[onclick^="pickTeam"]{width:100%;min-height:60px;font-size:1.08rem}
+
+/* rival cards, the same style as team selection */
+.s4-rivals{margin:0 0 14px}
+html body .s4-rivals h2{margin:6px 0 10px;text-align:center;font-size:1.3rem}
+.s4-auto{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-bottom:16px}
+html body.s4.pro-auction .s4-auto .b3d{flex:1 1 240px;max-width:360px;min-height:62px;display:block;padding:8px 14px}
+.s4-auto .b3d span{display:block;font:700 1.05rem var(--head)}.s4-auto .b3d small{display:block;font:600 11px var(--body);opacity:.75}
+.s4-auto label{display:flex;align-items:center;gap:8px;font-size:12px;color:#94A3B8}
+.s4-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body.s4.pro-auction .s4-teams .s4-team{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;height:100%;padding:14px 8px;text-align:center;white-space:normal;border-radius:20px;color:#fff;background:radial-gradient(130% 55% at 50% 0,color-mix(in srgb,var(--team) 55%,transparent),transparent 72%),#000;border:1px solid color-mix(in srgb,var(--team) 65%,transparent);box-shadow:0 6px 0 color-mix(in srgb,var(--team) 35%,#000),0 14px 22px rgba(0,0,0,.55)}
+html body.s4.pro-auction .s4-teams .s4-team:active{transform:translateY(4px)}
+html body.s4.pro-auction .s4-teams .s4-team.on{outline:2px solid #22E584;outline-offset:2px}
+.s4-team img{width:56px;height:68px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))}
+.s4-team>b{font:700 13px var(--head);line-height:1.2}
+.s4-team em{padding:2px 8px;border-radius:99px;font:700 10px var(--body);font-style:normal;background:rgba(255,255,255,.12);color:#cbd5e1}
+.s4-team em.auto,.s4-team em.you{background:#22E584;color:#03120C}.s4-team em.manual{background:#fff;color:#03120C}
+.s4-team>small{margin-top:4px;font:600 9px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#22E584}
+.s4-team p{display:block;margin:0;font-size:11px;line-height:1.5;color:#cbd5e1}.s4-team p span{display:block}
+body.s4 .s4-old{display:none!important}
+
+/* ---------- tabs: phones and tablets show one section at a time ---------- */
+.s4-tabs{grid-column:1/-1;display:none;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:14px;background:#0b1a13}
+html body.s4.pro-auction .s4-tabs button{min-height:40px;min-width:0;padding:0;border:0;border-radius:11px;box-shadow:none;background:none;font:700 13px var(--head);color:#94A3B8}
+html body.s4.pro-auction .s4-tabs button[aria-selected=true]{color:#03120C;background:linear-gradient(180deg,#7DFFC0,#22E584);box-shadow:0 3px 0 #07663a}
+@media(max-width:999px){
+ .s4-tabs{display:grid}
+ body.s4 .s4-steps{display:none}
+ .s4-bar{margin-bottom:12px;padding:8px 12px 10px}.s4-bar b{font-size:1.25rem}
+ body.s4[data-s4tab=retain] #s4-sign,body.s4[data-s4tab=sign] #s4-retain{display:none}
+ body.s4[data-s4tab=plan] .s4-main,body.s4[data-s4tab=rivals]:not(.s4-rival-view) .s4-main{display:none}
+ body.s4:not([data-s4tab=plan]) .s4-plan{display:none}
+ body.s4:not([data-s4tab=rivals]) .s4-rivals,body.s4:not([data-s4tab=rivals]) .s4-tracker{display:none}
+ body.s4.s4-rival-view .s4-rivals,body.s4.s4-rival-view .s4-tracker{display:none}
+ .sp{margin-top:0}
+}
+@media(min-width:701px){.s4-teams{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+/* readable second line on green buttons: the sweep passes behind the text */
+html body.s4.pro-auction .b3d small{color:#06291a;opacity:1;font-weight:700}
+html body.s4.pro-auction .b3d:disabled small{color:#8fb3a2}
+html body.s4.pro-auction .b3d>span,html body.s4.pro-auction .b3d>small,html body.s4.pro-auction .b3d>i,html body.s4.pro-auction .b3d>em{position:relative;z-index:1}
+html body.s4.pro-auction .s4-dock .b3d:not(:disabled)::after,html body.s4.pro-auction .s4-auto .b3d:not(:disabled)::after{z-index:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}

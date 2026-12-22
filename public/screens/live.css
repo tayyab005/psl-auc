@@ -1,0 +1,114 @@
+/* Screen 5, the live auction */
+body.s5 #app>.row:has(button[onclick="ask=1;draw()"]),body.s5 #app>.so,body.s5 #pro-hallbtn,body.s5 #hall,body.s5 .pro-crumbs,body.s5 .mtr{display:none!important}
+body.s5 .pro-score{display:none}
+body.s5.s5-scrolled .pro-score{display:grid;position:fixed;left:0;right:0;top:var(--navh,60px);margin:0}
+html body.s5.pro-auction .pro-lot{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0 0 12px;padding:0;border:0;background:none;box-shadow:none;animation:none}
+body.s5 .pro-lot>.pcard,body.s5 .pro-lot>.pro-priceblock,body.s5 .pro-lot>small,body.s5 .pro-lot>p{display:none}
+body.s5.pro-auction .pro-lot>.row{justify-content:center}
+
+.s5-stage{position:relative;margin:0 -12px;height:calc(100vh - var(--navh,60px) - var(--dockh,210px) - 8px);height:calc(100svh - var(--navh,60px) - var(--dockh,210px) - 8px);min-height:400px;max-height:760px;overflow:hidden;background:#020806}
+.s5-view{position:absolute;inset:0}
+.s5-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}.s5-canvas:active{cursor:grabbing}
+.s5-stage.flat{background:linear-gradient(rgba(0,0,0,.5),rgba(3,18,12,.8)),#000 url(/home/stadium.jpg) center 60%/cover}
+.s5-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(rgba(0,0,0,.75),transparent);font:600 12px var(--body);color:#e2e8f0}
+.s5-top .live{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(239,68,68,.3);border:1px solid rgba(239,68,68,.8);font:700 11px var(--head);letter-spacing:.14em;color:#fff}
+.s5-top .live::before{content:'';width:7px;height:7px;border-radius:50%;background:#ef4444;animation:blink 1s infinite}
+.s5-top .left{flex:1;text-shadow:0 1px 4px #000}
+html body.s5.pro-auction .s5-icon{min-width:42px;width:42px;min-height:42px;height:42px;padding:0;border-radius:12px;font-size:19px;line-height:1;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.22);box-shadow:none}
+.s5-menu{position:absolute;right:10px;top:54px;z-index:5;display:flex;flex-direction:column;gap:8px;min-width:170px;padding:10px;border-radius:16px;background:#000;border:1px solid rgba(34,229,132,.4)}
+.s5-cams{position:absolute;left:8px;right:8px;top:56px;display:flex;justify-content:center;gap:5px}
+html body.s5.pro-auction .s5-cams button{flex:1 1 0;max-width:96px;min-height:36px;min-width:0;width:auto;padding:0 4px;white-space:nowrap;border-radius:10px;font:700 11px var(--head);color:#e2e8f0;background:rgba(0,0,0,.58);border:1px solid rgba(255,255,255,.2);box-shadow:none}
+html body.s5.pro-auction .s5-cams button[aria-pressed=true],html body.s5.pro-auction .s5-cams button.on{color:#03120C;background:#22E584;border-color:#22E584}
+.s5-hint{position:absolute;left:50%;top:100px;transform:translateX(-50%);margin:0;padding:5px 12px;border-radius:99px;white-space:nowrap;font-size:11px;color:#cbd5e1;background:rgba(0,0,0,.55);pointer-events:none;animation:s5-hint 6s forwards}
+.s5-stage.touched .s5-hint{display:none}
+@keyframes s5-hint{0%,70%{opacity:1}100%{opacity:0}}
+.s5-lower{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:18px;background:linear-gradient(100deg,color-mix(in srgb,var(--team) 30%,#000),rgba(0,0,0,.92) 55%);border:1px solid color-mix(in srgb,var(--team) 70%,transparent);border-left:6px solid var(--team);box-shadow:0 12px 26px rgba(0,0,0,.6);pointer-events:none}
+.s5-who{display:flex;align-items:center;gap:6px;min-width:0}.s5-who>div{min-width:0}
+.s5-star{pointer-events:auto}.s5-star:empty{display:none}
+html body.s5.pro-auction .s5-star button.st{width:40px;min-width:40px}
+.s5-who b{display:block;font:800 1.15rem var(--head);color:#fff;line-height:1.15;overflow-wrap:anywhere}
+.s5-who small{display:block;font-size:11px;color:#cbd5e1}
+.s5-price{text-align:right}.s5-price small{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}
+.s5-price b{display:block;font:900 clamp(1.7rem,8.4vw,3rem) var(--head);color:#fff;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.s5-price em{display:block;font:700 11px var(--body);font-style:normal;color:color-mix(in srgb,var(--team) 45%,#fff)}
+body.s5 .pro-lot>.pro-feed{max-height:128px}
+
+/* full screen: the hall fills the screen above the bid buttons */
+body.s5-full{overflow:hidden}
+body.s5-full .s5-stage{position:fixed;left:0;right:0;top:0;bottom:var(--dockh,210px);z-index:45;height:auto;max-height:none;margin:0}
+body.s5-full #pro-dock{z-index:46}
+
+/* stats */
+.s5-stats{margin:0 0 12px;padding:14px 12px;border-radius:20px;background:#000;border:1px solid rgba(255,255,255,.12)}
+html body .s5-stats h3{margin:16px 0 8px;font:700 1.05rem var(--head);color:#fff}html body .s5-stats h3:first-child{margin-top:0}
+.s5-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.s5-tiles.three{grid-template-columns:repeat(3,1fr)}
+.s5-tiles>div{padding:8px 10px;border-radius:14px;background:#0a1a12;border:1px solid rgba(34,229,132,.22)}
+.s5-tiles small{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#94A3B8}.s5-tiles b{display:block;font:700 1.2rem var(--head);color:#fff}.s5-tiles span{font-size:10px;color:#94A3B8}
+.s5-tiles .bad{border-color:#f87171;background:#220c0c}.s5-tiles .bad b{color:#fca5a5}
+.s5-roles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;text-align:center}
+.s5-roles>div{padding:6px 2px;border-radius:12px;background:#07100c;border:1px solid rgba(255,255,255,.1)}
+.s5-roles .ico{width:26px;height:26px}.s5-roles b{display:block;font:700 1.1rem var(--head);color:#fff}.s5-roles small{display:block;font-size:8.5px;color:#94A3B8}
+.s5-progress{display:flex;height:10px;margin-bottom:8px;border-radius:9px;overflow:hidden;background:#15291f}.s5-progress i{background:#22E584}.s5-progress u{background:#64748b}
+.s5-race,.s5-best{margin:0;padding:0;list-style:none}
+.s5-race li{display:grid;grid-template-columns:30px minmax(0,1fr) 84px;column-gap:8px;align-items:center;padding:4px 6px;border-radius:10px}
+.s5-race li.me{background:rgba(34,229,132,.12);outline:1px solid #22E584}
+.s5-race span{font:700 12px var(--head);color:#fff}.s5-race div{height:9px;border-radius:9px;background:#15291f;overflow:hidden}.s5-race div i{display:block;height:100%;background:var(--team)}
+.s5-race b{text-align:right;font:700 12px var(--head);color:#fff}.s5-race small{grid-column:2/-1;font-size:9.5px;color:#94A3B8}
+.s5-best li{display:flex;align-items:center;gap:10px;padding:7px 8px;margin:4px 0;border-radius:10px;background:#07100c;border-left:4px solid var(--team,#334155)}
+.s5-best i{font:800 1rem var(--head);font-style:normal;color:#64748b}.s5-best span{flex:1;min-width:0;font-size:13px;color:#fff}.s5-best small{display:block;font-size:10px;color:#94A3B8}.s5-best b{font:700 13px var(--head);color:#fff;white-space:nowrap}
+.s5-best .none{color:#94A3B8;font-size:12px}
+html body.s5.pro-auction .s5-planbtn{display:block;width:100%;min-height:62px;margin:0 0 12px;border:0;border-radius:16px;color:#03120C;background:linear-gradient(180deg,#b5ffdb,#3ef09a 34%,#17c470 72%,#0fa45d);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 6px 0 #07663a,0 14px 22px rgba(0,0,0,.55)}
+.s5-planbtn span{display:block;font:700 1.08rem var(--head)}.s5-planbtn small{display:block;font:700 11px var(--body)}
+.s5-plan .sp{margin-top:6px}
+
+@media(min-width:701px){
+ .s5-stage{margin:0;border-radius:22px;border:1px solid rgba(34,229,132,.35)}
+ .s5-lower{left:16px;right:16px;bottom:16px;padding:14px 20px}.s5-who b{font-size:2rem}.s5-who small{font-size:14px}.s5-price em{font-size:14px}
+ .s5-tiles{grid-template-columns:repeat(4,1fr)}
+ html body.s5.pro-auction main{max-width:1240px}
+}
+@media(max-width:380px){html body.s5.pro-auction .s5-cams button{min-height:32px;font-size:10px}.s5-hint{display:none}}
+html body.s5.pro-auction .s5-planbtn small,html body.s5.pro-auction .s5-planbtn span{color:#03120C;opacity:1}
+
+@media(min-width:701px){
+ .s5-cams{left:auto;right:14px;top:62px;flex-direction:column}
+ html body.s5.pro-auction .s5-cams button{flex:0 0 auto;width:104px;max-width:104px}
+ .s5-hint{top:14px}
+ .s5-lower{right:auto;width:min(560px,48%);grid-template-columns:minmax(0,1fr) auto}
+ .s5-who b{font-size:1.5rem}.s5-price b{font-size:2.4rem}
+}
+
+/* ---------- the room with purse on one side, sold and next on the other ---------- */
+.s5-wrap{position:relative;margin:0 -12px}.s5-wrap .s5-stage{margin:0}
+.s5-stage::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(0,0,0,.75)}
+.s5-top,.s5-cams,.s5-lower,.s5-draw{z-index:2}
+.s5-side{min-width:0;padding:10px;background:rgba(0,0,0,.93);border:1px solid rgba(214,170,90,.35);border-radius:16px}
+html body .s5-side h4{margin:0 0 6px;font:800 11px var(--head);letter-spacing:.16em;text-transform:uppercase;color:#d6aa5a}html body .s5-side h4.next{margin-top:12px;color:#22E584}
+.s5-side ol{margin:0;padding:0;list-style:none}
+.s5-side li{display:flex;align-items:center;gap:8px;padding:5px 6px;margin:3px 0;border-radius:9px;background:#0a120f;border-left:3px solid var(--team,#22E584)}
+.s5-side li img{width:20px;height:24px}.s5-side li span{flex:1;min-width:0}.s5-side li b{display:block;font:700 12px var(--head);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s5-side li small{display:block;font-size:9.5px;color:#94A3B8}.s5-side li em{font:700 12px var(--head);font-style:normal;color:#fff;white-space:nowrap}
+.s5-side li.me{background:#0d2419}.s5-side li.lead{outline:2px solid var(--team);box-shadow:0 0 14px var(--team)}
+.s5-side li.none{color:#94A3B8;font-size:11px}
+.s5-draw{position:absolute;left:8px;right:8px;bottom:86px;display:flex;justify-content:space-between;pointer-events:none}
+html body.s5.pro-auction .s5-draw button{pointer-events:auto;min-height:34px;width:auto;min-width:0;padding:0 14px;border-radius:99px;font:700 11px var(--head);color:#fff;background:rgba(0,0,0,.8);border:1px solid rgba(214,170,90,.6);box-shadow:none}
+html body.s5.pro-auction .s5-draw button[aria-pressed=true]{color:#03120C;background:#d6aa5a}
+@media(max-width:999px){
+ .s5-side{display:none;position:absolute;top:100px;bottom:130px;z-index:6;width:min(260px,76%);overflow-y:auto}
+ .s5-side.purse{left:8px}.s5-side.feed{right:8px}
+ body[data-drawer=purse] .s5-side.purse,body[data-drawer=feed] .s5-side.feed{display:block;animation:fade .2s}
+ body.s5-full .s5-side{position:fixed;z-index:47}
+}
+@media(min-width:701px){.s5-wrap{margin:0}.s5-draw{left:16px;right:16px;bottom:110px}.s5-lower{right:auto}}
+@media(min-width:1000px){
+ .s5-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:10px;align-items:stretch}
+ .s5-wrap .s5-stage{height:calc(100vh - var(--navh,60px) - var(--dockh,190px) - 8px);height:calc(100svh - var(--navh,60px) - var(--dockh,190px) - 8px)}
+ .s5-side{max-height:calc(100svh - var(--navh,60px) - var(--dockh,190px) - 8px);overflow-y:auto;scrollbar-width:thin}
+ .s5-draw{display:none}
+ html body.s5.pro-auction main{max-width:1400px}
+ .s5-lower{width:min(600px,86%)}
+ body.s5-full .s5-wrap{display:block}body.s5-full .s5-side{display:none}
+}
+
+@media(min-width:701px){html body.s5.pro-auction .s5-cams button{width:80px;max-width:80px}}
+@media(min-width:1000px){.s5-lower{width:min(460px,70%);padding:10px 14px}.s5-who b{font-size:1.2rem}.s5-price b{font-size:1.9rem}.s5-who small{font-size:12px}}
