@@ -434,3 +434,7 @@ html body .hx-counts .cd{display:block;padding:8px 6px;border-radius:14px}
 .hx-note em{flex:none;font-style:normal;color:#94A3B8;transition:transform .2s}.hx-note[open] em{transform:rotate(180deg)}
 .hx-note p{margin:0;padding:0 14px 14px;font-size:13px;line-height:1.6;color:#cbd5e1}
 .hx-footer small{display:block;max-width:640px;margin:0 auto;line-height:1.6}
+
+/* Hidden until there are real adverts and shop links: remove these two lines to bring them back */
+html body .ad,html body .pro-adslot{display:none!important}
+html body a.btn[href="#"],html body a.lnk[href="#"]{display:none!important}
