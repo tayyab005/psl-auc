@@ -24,7 +24,7 @@ const S={
  chime:t=>[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.09,.5,.2,'sine'))
 };
 const api=window.proSound={log:[],play(name,delay=0){if(!on||!ctx||document.hidden)return;api.log.push(name);S[name](ctx.currentTime+delay+.005)},get on(){return on}};
-function paint(){const b=document.getElementById('pro-mute');if(!b)return;b.textContent=on?'🔊':'🔇';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Sound on':'Sound off')}
+function paint(){const b=document.getElementById('pro-mute');if(!b)return;b.textContent='';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Sound on':'Sound off')}
 addEventListener('click',e=>{if(!e.target.closest?.('#pro-mute'))return;on=!on;try{localStorage.setItem(KEY,on?'on':'off')}catch(x){}paint();if(on){init();api.play('bid')}});
 paint();
 })();

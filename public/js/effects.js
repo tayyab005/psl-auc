@@ -8,6 +8,26 @@ const rnd=i=>{const v=Math.sin(i*127.1)*43758.5453;return v-Math.floor(v)};
 const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 const snd=(n,d)=>window.proSound?.play(n,d);
 const root=document.documentElement;
+/* role and overseas icons: swap words the game printed for pictures, keeping the word as the label */
+const ICON={'Batter':'bat','Wicketkeeper':'gloves','All-rounder':'allrounder','Fast bowler':'ball','Spinner':'spin','Role not listed':'unknown'};
+const ROLE=new RegExp('^('+Object.keys(ICON).join('|')+')(?=$|, )');
+const ico=(i,label)=>{const s=document.createElement('span');s.className='ico';s.dataset.i=i;if(label){s.title=label;s.setAttribute('role','img');s.setAttribute('aria-label',label)}return s};
+function board(){
+ app.querySelectorAll('.rk label').forEach(l=>{if(l.dataset.r)return;const cb=l.querySelector('input'),small=l.querySelector('small'),br=small?.querySelector('br');if(!cb||!br)return;l.dataset.r=1;
+  const name=[...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();
+  const price=br.previousSibling.textContent.trim().match(/^(.*?)(?: \((was .*)\))?$/),info=br.nextSibling.textContent.trim(),role=(info.match(ROLE)||[,'Role not listed'])[1],rest=info.startsWith(role)?info.slice(role.length+2):info;
+  const n=el('<span class="r-name"></span>'),p=el('<span class="r-price"></span>'),i=el('<span class="r-info"></span>');
+  n.textContent=name;p.textContent=price[1];if(price[2]){const w=document.createElement('em');w.textContent=price[2];p.append(w)}
+  i.append(ico(ICON[role],role));if(rest)i.append(rest);l.replaceChildren(cb,n,p,i)});
+ const list=app.querySelector('.list');
+ if(list&&!app.querySelector('.r-legend')){const g=el('<div class="r-legend"></div>');['Batter','Wicketkeeper','All-rounder','Fast bowler','Spinner'].forEach(r=>{const s=document.createElement('span');s.append(ico(ICON[r]),r);g.append(s)});list.before(g)}}
+function icons(root){
+ // lists: role word becomes its icon; the player card keeps the word beside it
+ root.querySelectorAll('.pl small').forEach(s=>{const t=s.firstChild;if(!t||t.nodeType!==3)return;const m=t.textContent.match(ROLE);if(!m)return;t.textContent=t.textContent.slice(m[1].length).replace(/^, /,' ');s.prepend(ico(ICON[m[1]],m[1]))});
+ root.querySelectorAll('.pcard>p:first-of-type b').forEach(b=>{const m=b.textContent.match(ROLE);if(m&&!b.querySelector('.ico'))b.prepend(ico(ICON[m[1]]),' ')});
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),planes=[];while(walk.nextNode()){const n=walk.currentNode;if(n.textContent.includes('✈')&&!n.parentElement.closest('option,select,datalist,.pro-score'))planes.push(n)}
+ planes.forEach(n=>{const parts=n.textContent.split('✈');n.replaceWith(...parts.flatMap((p,i)=>i?[ico('plane','Overseas'),p]:[p]))});
+ root.querySelectorAll('button.st').forEach(b=>b.classList.toggle('on',b.textContent==='★'))}
 document.body.classList.toggle('pro-lite',lite);
 
 /* ---- stadium stage ---- */
@@ -30,7 +50,7 @@ const ovs=t=>t.sq.filter(p=>p.o).length;
 const live=()=>typeof stage!=='undefined'&&stage==='auction'&&!!lot&&me!=null;
 function fillSheet(){if(!teams||me==null)return;const t=teams[me],role=p=>p.role||X[p.n];
  const counts=[['B','Bat'],['K','Keeper'],['A','All-round'],['F','Pace'],['S','Spin']].map(([k,l])=>`<div><b>${t.sq.filter(p=>role(p)===k).length}</b><small>${l}</small></div>`).join('');
- sheet.querySelector('.pro-sheetbody').innerHTML=`<h2>${T[me][0]}</h2><div class="pro-stats"><div><b class="gold">${$(t.purse)}</b><small>Purse left</small></div><div><b>${t.sq.length}/20</b><small>Players</small></div><div><b>${ovs(t)}/7</b><small>Overseas</small></div></div><div class="pro-stats five">${counts}</div>${[...t.sq].sort((a,b)=>b.p-a.p).map(p=>`<div class="pl"><span>${p.n}${p.o?' ✈':''}<br><small>${info(p.n)}, ${p.how}</small></span><b>${$(p.p)}</b></div>`).join('')||'<small>No players yet.</small>'}`}
+ const body=sheet.querySelector('.pro-sheetbody');body.innerHTML=`<h2>${T[me][0]}</h2><div class="pro-stats"><div><b class="gold">${$(t.purse)}</b><small>Purse left</small></div><div><b>${t.sq.length}/20</b><small>Players</small></div><div><b>${ovs(t)}/7</b><small>Overseas</small></div></div><div class="pro-stats five">${counts}</div>${[...t.sq].sort((a,b)=>b.p-a.p).map(p=>`<div class="pl"><span>${p.n}${p.o?' ✈':''}<br><small>${info(p.n)}, ${p.how}</small></span><b>${$(p.p)}</b></div>`).join('')||'<small>No players yet.</small>'}`;icons(body)}
 
 /* ---- the lot on screen ---- */
 let lotKey='',shown=0,raf=0,clockAt=0,bids=0,lastTick=0,lastLead=null;
@@ -44,7 +64,7 @@ function stageLot(){
  const more=lot.hist.length>bids;
  if(more){clockAt=Date.now();snd('bid');if(lot.who!==me&&lot.hist.slice(bids).some(h=>h[0]===me))snd('outbid',.12);else if(lot.who!==me&&lastLead===me)snd('outbid',.12)}
  bids=lot.hist.length;lastLead=lot.who;
- const col=lot.who!=null?T[lot.who][1]:'#C6FF00';
+ const col=lot.who!=null?T[lot.who][1]:'#22E584';
 
  const card=el(`<div class="pcard${fresh?' flip':''}" style="--team:${col}"><div class="pro-badge">${cat(lot.p)}</div><div class="pro-avatar" aria-hidden="true">${initials(lot.n)}</div></div>`);
  name.before(card);while(card.nextSibling&&card.nextSibling!==price)card.append(card.nextSibling);
@@ -66,7 +86,7 @@ function stageLot(){
  // scoreboard that stays under the navbar
  const t=teams[me];
  box.before(el(`<div class="pro-score" style="--team:${col}"><div class="who"><small>${queue.length} lots left${round==2?' · unsold round':''}</small><b>${lot.n}${lot.o?' ✈':''}</b></div><div class="amt"><small>${lot.who==null?'Base':lot.who===me?'You lead':initials(T[lot.who][0])+' leads'}</small><b>${$(money)}</b></div><div class="side-info"><small>${t.sq.length}/20 · ✈ ${ovs(t)}/7</small><b>${$(t.purse)}</b></div><div class="clock" title="Pace clock only. Nothing is sold or passed when it ends."><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="bg"/><circle cx="22" cy="22" r="19" class="fg"/></svg><b></b><small>pace</small></div></div>`));
- handle.innerHTML=`<span class="grip"></span><span><b class="gold">${$(t.purse)}</b> left</span><span>${t.sq.length}/20 players</span><span>✈ ${ovs(t)}/7</span><span aria-hidden="true">▲</span>`;
+ handle.innerHTML=`<span class="grip"></span><span><b class="gold">${$(t.purse)}</b> left</span><span>${t.sq.length}/20 players</span><span><span class="ico" data-i="plane" role="img" aria-label="Overseas"></span> ${ovs(t)}/7</span><span aria-hidden="true">▲</span>`;
  tick()}
 
 function countUp(node,from,to){cancelAnimationFrame(raf);if(from===to||calm)return;const t0=performance.now();
@@ -81,7 +101,7 @@ setInterval(tick,250);
 
 /* ---- SOLD / UNSOLD ---- */
 let soldCount=null,ovT;
-const GAVEL='<svg class="gavel" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-45 50 50)"><rect x="22" y="18" width="46" height="26" rx="6" fill="#FFC700"/><rect x="30" y="18" width="6" height="26" fill="#060A1A" opacity=".35"/><rect x="54" y="18" width="6" height="26" fill="#060A1A" opacity=".35"/><rect x="40" y="44" width="10" height="48" rx="5" fill="#fff"/></g></svg>';
+const GAVEL='<img class="gavel" src="/icons/gavel.svg" alt="">';
 function result(){
  if(typeof sold==='undefined'||!teams){soldCount=null;return}
  const n=sold.length,prev=soldCount;soldCount=n;if(prev===null||n<=prev)return;
@@ -89,7 +109,7 @@ function result(){
  const[player,who,price]=sold[n-1],none=who==null,mine=who===me,col=none?'#94A3B8':T[who][1];
  snd(none?'unsold':'sold');if(mine)snd('chime',.45);
  document.getElementById('pro-sold')?.remove();clearTimeout(ovT);
- const bits=none||calm?'':Array.from({length:lite?24:70},(_,i)=>`<i style="left:${(rnd(i+n)*100).toFixed(1)}%;background:${[col,'#FFC700','#fff','#C6FF00'][i%4]};animation-delay:${(rnd(i+300)*.4).toFixed(2)}s;animation-duration:${(1+rnd(i+500)*.8).toFixed(2)}s"></i>`).join('');
+ const bits=none||calm?'':Array.from({length:lite?24:70},(_,i)=>`<i style="left:${(rnd(i+n)*100).toFixed(1)}%;background:${[col,'#fff','#8dffc4','#22E584'][i%4]};animation-delay:${(rnd(i+300)*.4).toFixed(2)}s;animation-duration:${(1+rnd(i+500)*.8).toFixed(2)}s"></i>`).join('');
  const o=el(`<div id="pro-sold" role="status" class="${none?'none':''}" style="--team:${col}">${bits}<div class="wrap">${none?'':GAVEL}<div class="stamp">${none?'UNSOLD':mine?'YOURS!':'SOLD'}</div><div class="who">${player}</div>${none?'':`<div class="amt">${$(price)}</div><div class="to">to ${T[who][0]}</div>`}</div></div>`);
  document.body.append(o);ovT=setTimeout(()=>o.remove(),1750)}
 
@@ -99,7 +119,7 @@ function hall(){const h=document.getElementById('hall');if(!h)return;
  // on phones the 3D hall starts closed: a hidden hall does not render, which saves battery
  let b=document.getElementById('pro-hallbtn');
  if(!b){b=el('<button type="button" id="pro-hallbtn"></button>');h.before(b);b.addEventListener('click',()=>{hallOpen=!hallOpen;hall();if(hallOpen)hallSync()})}
- const available=typeof teams!=='undefined'&&!!teams&&stage!=='pick';b.hidden=!lite||!available;b.textContent=hallOpen?'Hide 3D hall':'🏟 Show 3D hall';
+ const available=typeof teams!=='undefined'&&!!teams&&stage!=='pick';b.hidden=!lite||!available;b.textContent=hallOpen?'Hide 3D hall':'Show 3D hall';
  if(lite&&!hallOpen)h.hidden=true}
 let hallOpen=false;
 
@@ -107,7 +127,7 @@ function run(){observer.disconnect();
  const on=live();document.body.classList.toggle('pro-live',on);dock.hidden=!on;
  if(!on){openSheet(false);dock.querySelector('.pro-bids').replaceChildren();lotKey=''}
  if(on)stageLot();
- result();hall();
+ result();hall();board();icons(app);
  // entering the auction: bring the player card to the top of the screen
  if(on&&!wasLive){const sc=app.querySelector('.pro-score'),bx=app.querySelector('.pro-lot');if(sc&&bx){const y=bx.getBoundingClientRect().top+scrollY-nav.offsetHeight-sc.offsetHeight-6;scrollTo(0,Math.max(0,y))}}
  wasLive=on;
