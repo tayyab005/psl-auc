@@ -1,3 +1,14 @@
-import {teams,lakh} from '../../lib/data';
+import {teams} from '../../lib/data';
+import {money,crest} from '../../components/cards';
 export const metadata={title:'PSL 12 Retention Tracker',description:'Direct signings announced by each PSL team for 2027.'};
-export default function R(){return<><h1>Retention tracker</h1><div className="card wrap pro-table"><table><thead><tr><th>Team</th><th>Direct signings</th></tr></thead><tbody>{teams.map(t=><tr key={t.slug}><td style={{borderLeft:`5px solid ${t.color}`,paddingLeft:10}}>{t.name}</td><td data-l="Direct signings" style={{gridColumn:'1/-1'}}>{t.direct.map(d=>`${d.name} (${lakh(d.price)})`).join(', ')||'None reported'}</td></tr>)}</tbody></table></div><p>Retentions are chosen inside the mock auction. Max 4 retained, 7 places with direct signings.</p></>}
+export default function R(){
+  const rows=teams.map(t=>({...t,spend:t.direct.reduce((n,d)=>n+d.price,0)})),top=Math.max(...rows.map(t=>t.spend),1);
+  return <><header className="ph"><h1>Retention tracker</h1><p>Direct signings announced for 2027. Each team has 7 places for retentions and signings, with at most 4 retained.</p></header>
+    <div className="rt">{rows.map(t=><section key={t.slug} className="rt-col" style={{'--team':t.color}}>
+      <a href={`/team/${t.slug}`}><img src={crest(t.name)} alt=""/><h3>{t.name}</h3></a>
+      <div className="rt-nums"><div><b>{money(t.spend)}</b><small>Direct spend</small></div><div><b>{7-t.direct.length}</b><small>Places left</small></div></div>
+      <div className="rt-bar"><i style={{width:`${t.spend/top*100}%`}}/></div>
+      <ol>{Array.from({length:7},(_,i)=>t.direct[i]?<li key={i}><b>{t.direct[i].name}</b><em>{money(t.direct[i].price)}</em></li>:<li key={i} className="open">Open place</li>)}</ol>
+    </section>)}</div>
+    <p className="muted">Retentions are chosen inside the mock auction. <a href="/auction-room">Open the auction room →</a></p></>;
+}
