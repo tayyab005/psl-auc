@@ -1,0 +1,3 @@
+import {teams,lakh} from '../../lib/data';
+export const metadata={title:'PSL 12 Retention Tracker',description:'Direct signings announced by each PSL team for 2027.'};
+export default function R(){return<><h1>Retention tracker</h1><div className="card wrap"><table><thead><tr><th>Team</th><th>Direct signings</th></tr></thead><tbody>{teams.map(t=><tr key={t.slug}><td style={{color:t.color}}>{t.name}</td><td>{t.direct.map(d=>`${d.name} (${lakh(d.price)})`).join(', ')||'None reported'}</td></tr>)}</tbody></table></div><p>Retentions are chosen inside the mock auction. Max 4 retained, 7 places with direct signings.</p></>}

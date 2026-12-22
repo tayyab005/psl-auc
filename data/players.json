@@ -1,0 +1,1671 @@
+{
+ "teams": [
+  {
+   "slug": "islamabad-united",
+   "name": "Islamabad United",
+   "color": "#e3342f",
+   "direct": [
+    {
+     "name": "Matt Henry",
+     "price": 707
+    },
+    {
+     "name": "Jonny Bairstow",
+     "price": 830
+    },
+    {
+     "name": "Mark Chapman",
+     "price": 700
+    }
+   ]
+  },
+  {
+   "slug": "karachi-kings",
+   "name": "Karachi Kings",
+   "color": "#1f5fd1",
+   "direct": [
+    {
+     "name": "Adil Rashid",
+     "price": 620
+    },
+    {
+     "name": "Pathum Nissanka",
+     "price": 550
+    },
+    {
+     "name": "Liam Livingstone",
+     "price": 550
+    }
+   ]
+  },
+  {
+   "slug": "lahore-qalandars",
+   "name": "Lahore Qalandars",
+   "color": "#39a935",
+   "direct": [
+    {
+     "name": "Kamindu Mendis",
+     "price": 638
+    },
+    {
+     "name": "Sikandar Raza",
+     "price": 280
+    },
+    {
+     "name": "Daryl Mitchell",
+     "price": 1381
+    }
+   ]
+  },
+  {
+   "slug": "multan-sultans",
+   "name": "Multan Sultans",
+   "color": "#0f9d9a",
+   "direct": [
+    {
+     "name": "Lance Morris",
+     "price": 550
+    },
+    {
+     "name": "Jake Fraser-McGurk",
+     "price": 550
+    }
+   ]
+  },
+  {
+   "slug": "peshawar-zalmi",
+   "name": "Peshawar Zalmi",
+   "color": "#e0b000",
+   "direct": [
+    {
+     "name": "Aaron Hardie",
+     "price": 700
+    },
+    {
+     "name": "Kusal Mendis",
+     "price": 420
+    },
+    {
+     "name": "Michael Bracewell",
+     "price": 420
+    }
+   ]
+  },
+  {
+   "slug": "quetta-gladiators",
+   "name": "Quetta Gladiators",
+   "color": "#7b3fb5",
+   "direct": [
+    {
+     "name": "Lockie Ferguson",
+     "price": 763
+    },
+    {
+     "name": "Wanindu Hasaranga",
+     "price": 994
+    },
+    {
+     "name": "Will Sutherland",
+     "price": 550
+    }
+   ]
+  },
+  {
+   "slug": "hyderabad-kingsmen",
+   "name": "Hyderabad Kingsmen",
+   "color": "#8c1d40",
+   "direct": [
+    {
+     "name": "Mitchell Marsh",
+     "price": 7730
+    }
+   ]
+  },
+  {
+   "slug": "rawalpindiz",
+   "name": "Rawalpindiz",
+   "color": "#f26b1d",
+   "direct": [
+    {
+     "name": "Matthew Short",
+     "price": 915
+    },
+    {
+     "name": "Riley Meredith",
+     "price": 420
+    }
+   ]
+  }
+ ],
+ "players": [
+  {
+   "Player": "Shadab Khan",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 700,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Faheem Ashraf",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 850,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Devon Conway",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 630,
+   "Team2026": "Islamabad United",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Mark Chapman",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 700,
+   "Team2026": "Islamabad United",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Mohammad Wasim Jr",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 410,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Andries Gous",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 140,
+   "Team2026": "Islamabad United",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Salman Irshad",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 120,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Mehran Mumtaz",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 120,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Max Bryant",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 195,
+   "Team2026": "Islamabad United",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Sameer Minhas",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 190,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Haider Ali",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 150,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Imad Wasim",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 220,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Richard Gleeson",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Islamabad United",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Shamar Joseph",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Islamabad United",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Mir Hamza Sajjad",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 70,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Sameen Gul",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Dipendra Singh Airee",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Islamabad United",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Hassan Ali",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 476,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Khushdil Shah",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 336,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Abbas Afridi",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 308,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Saad Baig",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Moeen Ali",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 644,
+   "Team2026": "Karachi Kings",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "David Warner",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 790,
+   "Team2026": "Karachi Kings",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Salman Ali Agha",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 585,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Azam Khan",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 365,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Adam Zampa",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 450,
+   "Team2026": "Karachi Kings",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Mir Hamza",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 240,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Johnson Charles",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 200,
+   "Team2026": "Karachi Kings",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Ihsanullah",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 105,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Shahid Aziz",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 92.5,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Khuzaima Bin Tanveer",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 90,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Muhammad Waseem",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Karachi Kings",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Hamza Sohail",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 62.5,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Aqib Ilyas",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Karachi Kings",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Rizwanullah",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Karachi Kings",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Shaheen Afridi",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 700,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Sikandar Raza",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 280,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Abdullah Shafique",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 220,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Mohammad Naeem",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 70,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Mustafizur Rahman",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 644,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Haris Rauf",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 760,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Fakhar Zaman",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 795,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Usama Mir",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 350,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Ubaid Shah",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 270,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Haseebullah Khan",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Gudakesh Motie",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Hussain Talat",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 77.5,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Mohammad Hasnain",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 77.5,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Dasun Shanaka",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 75,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Parvez Hossain",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Asif Ali",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Tayyab Tahir",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Mohammad Farooq",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Lahore Qalandars",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Mohammad Nawaz",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 616,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Salman Mirza",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 392,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Ahmed Daniyal",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 224,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Saad Masood",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 84,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Steve Smith",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 1400,
+   "Team2026": "Multan Sultans",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Sahibzada Farhan",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 570,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Ashton Turner",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 420,
+   "Team2026": "Multan Sultans",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Peter Siddle",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 250,
+   "Team2026": "Multan Sultans",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Josh Philippe",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 230,
+   "Team2026": "Multan Sultans",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Tabraiz Shamsi",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 220,
+   "Team2026": "Multan Sultans",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Momin Qamar",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 107.5,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Shan Masood",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 65,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Lachlan Shaw",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Multan Sultans",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Delano Potgieter",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Multan Sultans",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Awais Zafar",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Babar Azam",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 700,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Sufiyan Muqeem",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 440,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Abdul Samad",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 280,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Ali Raza",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 196,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Aaron Hardie",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 630,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Michael Bracewell",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 420,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Kusal Mendis",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 420,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "James Vince",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 300,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Khurram Shahzad",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 270,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Mohammad Haris",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 220,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Aamir Jamal",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 190,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Iftikhar Ahmed",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 180,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Abdul Subhan",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 62.5,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Khalid Usman",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Nahid Rana",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Mirza Tahir Baig",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Peshawar Zalmi",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Abrar Ahmed",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 700,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Usman Tariq",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 560,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Hassan Nawaz",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 392,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Shamyl Hussain",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 84,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Alzarri Joseph",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 560,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Rilee Rossouw",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 550,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Khawaja Nafay",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 650,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Jahandad Khan",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 250,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Faisal Akram",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 125,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Arafat Minhas",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Tom Curran",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 420,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Ben McDermott",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Saud Shakeel",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 65,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Wasim Akram Jr",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 62,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Khan Zaib",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Bismillah Khan",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Saqib Khan",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Brett Hampton",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Sam Harper",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Bevon Jacobs",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Saim Ayub",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 1260,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Usman Khan",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 462,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Akif Javed",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 196,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Marnus Labuschagne",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 588,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Mohammad Ali",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 215,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Kusal Perera",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 310,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Irfan Khan Niazi",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 290,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Riley Meredith",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 420,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Hassan Khan",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 185,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Ottniel Baartman",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Shayan Jahangir",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Sharjeel Khan",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Hammad Azam",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Hunain Shah",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Asif Mehmood",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Rizwan Mehmood",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Saad Ali",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Tayyab Arif",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Hyderabad Kingsmen",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Mohammad Rizwan",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 560,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Sam Billings",
+   "Country": "",
+   "Role": "Wicketkeeper",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 308,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Zaman Khan",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 112,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Yasir Khan",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Naseem Shah",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 865,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Daryl Mitchell",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 805,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Mohammad Amir",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 420,
+   "Category": "Platinum",
+   "Status": "Auction",
+   "LastPSLPrice": 540,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Asif Afridi",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 240,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Rishad Hossain",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Laurie Evans",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Amad Butt",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 80,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Abdullah Fazal",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 67.5,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Kamran Ghulam",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 65,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Dian Forrester",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "Yes"
+  },
+  {
+   "Player": "Fawad Ali",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Amir Khan",
+   "Country": "",
+   "Role": "",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Shahzaib Khan",
+   "Country": "",
+   "Role": "Batter",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 60,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  }
+ ]
+}
