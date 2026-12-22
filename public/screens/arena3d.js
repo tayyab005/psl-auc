@@ -31,9 +31,10 @@ const glowTex=canvasTex(128,128,g=>{const a=g.createRadialGradient(64,64,0,64,64
 const glow=(x,y,z,s,color=0xffffff,opacity=1,p=scene)=>{const sp=new T3.Sprite(new T3.SpriteMaterial({map:glowTex,color,opacity,transparent:true,depthWrite:false,blending:T3.AdditiveBlending,fog:false}));sp.scale.set(s,s,1);sp.position.set(x,y,z);p.add(sp);return sp};
 
 /* soft studio reflections for polished surfaces */
-(()=>{const env=new T3.Scene();env.add(new T3.Mesh(new T3.SphereGeometry(30,24,12),new T3.MeshBasicMaterial({color:0x07120d,side:T3.BackSide})));
+const reflections=()=>{const env=new T3.Scene();env.add(new T3.Mesh(new T3.SphereGeometry(30,24,12),new T3.MeshBasicMaterial({color:0x07120d,side:T3.BackSide})));
  [[0xfff1d6,3,-8,9,6,5,3],[0xfff1d6,2,8,9,4,5,3],[0x22e584,1.2,0,5,-12,12,4],[0xffffff,1.4,0,12,0,8,8],[0x89a8ff,.6,12,3,-4,3,8]].forEach(([c,i,x,y,z,w,h])=>{const m=new T3.Mesh(new T3.PlaneGeometry(w,h),new T3.MeshBasicMaterial({color:new T3.Color(c).multiplyScalar(i),side:T3.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)});
- const pm=new T3.PMREMGenerator(r);scene.environment=pm.fromScene(env,.03).texture;pm.dispose()})();
+ const pm=new T3.PMREMGenerator(r);scene.environment=pm.fromScene(env,.03).texture;pm.dispose()};
+reflections();
 
 /* ---------- light ---------- */
 scene.add(new T3.HemisphereLight(0xcfe8ff,0x1a0f08,.45));
@@ -110,11 +111,13 @@ const heads=[];
 const CAST=['kameez','jacket','casual','suit-a','suit-b','woman'],models={};
 const script=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.append(e)});
 const picture=src=>new Promise(ok=>new T3.TextureLoader().load(src,t=>{t.encoding=T3.sRGBEncoding;t.anisotropy=4;ok(t)},undefined,()=>ok(null)));
-const cast=(async()=>{
+const loading=(async()=>{
  await script('/vendor/GLTFLoader.js');await script('/vendor/SkeletonUtils.js');
  const loader=new T3.GLTFLoader();
  await Promise.all(CAST.map(async n=>{const[g,head,body,hair]=await Promise.all([new Promise((ok,no)=>loader.load(`/models/${n}/body.glb`,ok,undefined,no)),picture(`/models/${n}/head.jpg`),picture(`/models/${n}/body.jpg`),['casual','woman','suit-b'].includes(n)?picture(`/models/${n}/hair.png`):null]);models[n]={scene:g.scene,head,body,hair}}));
 })();
+// run something once the people have arrived; if they cannot be downloaded the room simply has none
+const cast={ready:fn=>loading.then(fn,()=>{})};
 /* the analyst's jacket takes the team colour */
 const kits={};
 function kit(color){if(kits[color])return kits[color];const i=models.jacket.body.image,c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(0,0,c.width,c.height),px=d.data,n=parseInt(color.slice(1),16),rgb=[n>>16,(n>>8)&255,n&255];
@@ -185,7 +188,7 @@ function makeTable(info,i,at,mine){
  // owner in the middle holds the paddle; an analyst in team colours beside them
  const owners=['kameez','suit-a','woman','suit-b','casual','kameez','suit-a','woman'],thirds=['casual','woman','suit-b','kameez','suit-a','suit-b','casual','suit-a'];
  const who=[['jacket',-.74],[owners[i],0],[thirds[i],.74]].slice(0,lite?2:3);
- cast.then(()=>{if(!g.parent)return;who.forEach(([name,x],j)=>{const person=figure(name,crew,x,-.86,'sit',{color:colr});
+ cast.ready(()=>{if(!g.parent)return;who.forEach(([name,x],j)=>{const person=figure(name,crew,x,-.86,'sit',{color:colr});
    if(j!==1)return;
    const arm=twoPoses(person,'R','sit','raise');g.updateMatrixWorld(true);
    const paddle=new T3.Group(),hand=person.B.RHand;paddle.position.copy(g.worldToLocal(hand.getWorldPosition(V3())));g.add(paddle);
@@ -208,7 +211,7 @@ const gavel=new T3.Group();gavel.position.set(.42,1.5,.05);rostrum.add(gavel);
 cyl(.022,.022,.34,wood,0,0,-.1,gavel,10).rotation.x=Math.PI/2;solid(cyl(.085,.085,.26,wood,0,0,.08,gavel,20));
 [-.09,.09].forEach(y=>add(new T3.TorusGeometry(.088,.012,8,24),gold,0,y,.08,gavel).rotation.x=Math.PI/2);
 let auctioneer=null;
-cast.then(()=>{const who=figure('suit-b',rostrum,0,-.5,'stand',{height:2.05});who.arms('L','gavel');auctioneer=twoPoses(who,'R','gavel','raise');auctioneer.set(0);dirty=true});
+cast.ready(()=>{const who=figure('suit-b',rostrum,0,-.5,'stand',{height:2.05});who.arms('L','gavel');auctioneer=twoPoses(who,'R','gavel','raise');auctioneer.set(0);dirty=true});
 cyl(.14,.16,.08,wood,.42,1.37,.02,rostrum,20);
 limb(rostrum,[-.5,1.34,.1],[-.2,1.86,-.06],.014,silver);ball(.045,black,-.19,1.9,-.06,rostrum,10);
 const trophy=new T3.Group();trophy.position.set(-4.7,.9,-10);scene.add(trophy);
@@ -218,12 +221,14 @@ lathe([[0,0],[.34,0],[.31,.08],[.11,.16],[.07,.4],[.14,.5],[.32,.62],[.44,.9],[.
 [-1,1].forEach(d=>{const h=add(new T3.TorusGeometry(.23,.03,10,32,Math.PI),silver,d*.45,2.08,0,trophy);h.rotation.z=-d*Math.PI/2});
 glow(-4.7,2.6,-9.7,2.4,0xfff1c8,.5);
 function tvCamera(x,z,look){const g=new T3.Group();g.position.set(x,0,z);g.lookAt(...look);scene.add(g);[[-.4,-.3],[.4,-.3],[0,.45]].forEach(([dx,dz])=>limb(g,[dx,0,dz],[0,1.45,0],.03,black));solid(box(.42,.34,.72,black,0,1.68,0,g));cyl(.14,.16,.34,black,0,1.68,.5,g,20).rotation.x=Math.PI/2;cyl(.11,.11,.02,mat(0x335577,{metalness:.9,roughness:.05}),0,1.68,.68,g,20).rotation.x=Math.PI/2;box(.06,.06,.06,lit(0xff3b30),.16,1.9,.2,g);
- cast.then(()=>{figure('casual',g,0,-.62,'stand',{height:1.95});dirty=true})}
+ cast.ready(()=>{figure('casual',g,0,-.62,'stand',{height:1.95});dirty=true})}
 tvCamera(-9.6,3.5,[0,0,-2]);tvCamera(9.6,3.5,[0,0,-2]);
 // invited audience along the side walls
 // invited audience: each model is photographed once, then repeated as flat cut-outs along the walls
 [-1,1].forEach(d=>[0,1,2].forEach(row=>box(1.05,.3+row*.32,20,mat(0x140d0a),d*(11.2+row*1.05),(.3+row*.32)/2+.3,3.5)));
+const seats=[];
 function audience(){
+ seats.splice(0).forEach(m=>{scene.remove(m);m.material.map.dispose?.();m.material.dispose()});
  const shot=new T3.Scene();shot.add(new T3.HemisphereLight(0xffffff,0x302418,1));const l=new T3.DirectionalLight(0xffe8cc,.8);l.position.set(2,3,4);shot.add(l);
  const eye=new T3.OrthographicCamera(-.5,.5,1.5,0,.1,10);eye.position.set(0,0,4);eye.lookAt(0,0,0);
  const views=CAST.map(n=>{const holder=new T3.Group();shot.add(holder);const before=heads.length;figure(n,holder,0,0,'sit',{hip:.55,height:1.9});heads.length=before;
@@ -231,8 +236,9 @@ function audience(){
  const N=lite?54:132,o=new T3.Object3D(),geo=new T3.PlaneGeometry(.95,1.43);geo.translate(0,.715,0);
  views.forEach((map,v)=>{const list=new T3.InstancedMesh(geo,new T3.MeshBasicMaterial({map,alphaTest:.5,color:0x8f8a86,toneMapped:false}),N/6);
   for(let i=0;i<N/6;i++){const at=i*6+v,side=at%2?1:-1,row=Math.floor(at/2)%3,x=side*(11.2+row*1.05),z=-6+((Math.floor(at/6)*1.73+v*.61+row*.4)%19);o.position.set(x,.25+row*.32,z);o.rotation.set(0,-side*Math.PI/2,0);o.scale.setScalar(.95+rnd()*.12);o.updateMatrix();list.setMatrixAt(i,o.matrix)}
-  scene.add(list)})}
-cast.then(()=>{audience();dirty=true});
+  scene.add(list);seats.push(list)})}
+cast.ready(()=>{audience();dirty=true});
+cv.addEventListener('webglcontextrestored',()=>setTimeout(()=>{reflections();if(Object.keys(models).length)audience();width=0;dirty=true},200));
 [-1,1].forEach(d=>[0,1,2].forEach(row=>box(1.05,.3+row*.32,20,mat(0x140d0a),d*(11.2+row*1.05),(.3+row*.32)/2+.3,3.5)));
 
 /* ---------- camera ---------- */
@@ -291,8 +297,17 @@ let strike=0,current=null,flash=null,flashTimer=0,leader=null;
 const bits=[],bitGeo=new T3.PlaneGeometry(.09,.16);
 function burst(table,color){if(calm)return;const p=table.g.position;
  for(let i=0;i<(lite?50:130);i++){const m=add(bitGeo,new T3.MeshBasicMaterial({color:C([color,'#ffffff','#22E584','#d6aa5a'][i%4]),side:T3.DoubleSide,toneMapped:false}),p.x,2,p.z);bits.push({m,v:new T3.Vector3((rnd()-.5)*.09,.09+rnd()*.1,(rnd()-.5)*.09),life:120+rnd()*40})}}
+function clearTables(){
+ const shared=new Set(Object.values(kits));
+ tables.forEach(t=>{if(!t)return;
+  for(let i=heads.length-1;i>=0;i--){let n=heads[i].head;while(n&&n!==t.g)n=n.parent;if(n)heads.splice(i,1)}
+  t.g.traverse(o=>{if(!o.material)return;if(o.isSkinnedMesh)o.skeleton.dispose();else if(!o.isSprite)o.geometry.dispose();
+   [].concat(o.material).forEach(m=>{if(!o.isSkinnedMesh&&m.map&&m.map.isCanvasTexture&&!shared.has(m.map))m.map.dispose();m.dispose()})});
+  scene.remove(t.g)});
+ tables=[];
+}
 function update(s){
- if(!tables.length||me!==s.me){tables.forEach(t=>t&&scene.remove(t.g));seatTables(s)}
+ if(!tables.length||me!==s.me){clearTables();seatTables(s);current=null}
  const newLot=!current||current.name!==s.name,newBid=!newLot&&s.bids>current.bids;
  if(newBid){strike=Math.max(strike,.4);if(s.who!=null&&!(shot&&(shot.kind==='sale'||(shot.kind==='bid'&&performance.now()-shot.start<1500))))cue(teamShot(s.who))}
  else if(newLot&&current&&!(shot&&shot.kind==='sale'))cue(screenShot());
@@ -326,9 +341,15 @@ function step(t){
  if(!calm)heads.forEach(({head,base,axis,phase})=>{if(head.parent)head.quaternion.setFromAxisAngle(axis,Math.sin(t*.00045+phase)*.2).multiply(base)});
  r.render(scene,cam);
 }
+let pace=33,slow=0,level=0;
 function loop(t){requestAnimationFrame(loop);
  if(xrSession||document.hidden||!visible||!cv.isConnected)return;
- if(lite&&t-last<32)return;last=t;step(t)}
+ if(document.querySelector('.s5-pop:not([hidden]),#pro-sheet:not([hidden])'))return; // something covers the room
+ if(t-last<(lite?pace-1:0))return;
+ const gap=t-last;last=t;
+ if(gap<1000){slow=gap>(lite?pace*1.7:45)?slow+1:Math.max(0,slow-2)}
+ if(slow>45&&level<2){level++;slow=0;if(level===1){r.setPixelRatio(1);width=0}else pace=50}
+ step(t)}
 requestAnimationFrame(loop);
 document.fonts?.ready.then(()=>{[emblem,wallLed,plate].forEach(t=>t.redraw());purseTex.redraw(current?.teams);feedTex.redraw(current);big.redraw(current);tables.forEach(t=>{if(t){t.sign.redraw(t.last);t.front.redraw();t.flag.redraw()}})});
 async function enterVR(){

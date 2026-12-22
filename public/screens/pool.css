@@ -22,3 +22,19 @@ html body.pro-auction .s8-star{flex:none;width:40px;height:40px;min-width:40px;m
 html body.pro-auction .s8-star[aria-pressed=true]{background-image:url(/icons/star.svg)}
 html body.pro-auction .s8-more{grid-column:1/-1;min-height:46px}
 .s8-empty{grid-column:1/-1;margin:14px 4px;font-size:13px;color:#94A3B8;text-align:center}
+
+/* small bars */
+.s8{padding:8px;border-radius:16px}.s8 nav{gap:3px;padding:3px;border-radius:11px}
+html body.pro-auction .s8 nav button{min-height:30px;height:30px;border-radius:8px;font-size:11px;box-shadow:none}
+.s8-filters{margin:6px 0 0}
+html body.pro-auction .s8 input[type=search]{min-height:34px;height:34px;font-size:16px;border-radius:10px}
+.s8-filters>div{align-items:center;gap:4px;padding:5px 0 0}
+html body.pro-auction .s8-filters button{min-height:28px;height:28px;padding:0 9px;font-size:11px}
+.s8-filters .ico{width:15px;height:15px}
+.s8-prices>span{flex:none;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#d6aa5a}
+.s8-list{margin-top:8px;gap:6px}
+
+.s8-search{display:flex!important;gap:6px;padding:0!important;overflow:visible!important}.s8-search input{flex:1;min-width:0}
+html body.pro-auction .s8-filters button.s8-toggle{height:34px;min-height:34px;border-radius:10px;padding:0 14px}
+html body.pro-auction .s8-filters button.s8-toggle[aria-expanded=true]{color:#03120C;background:#d6aa5a;border-color:#d6aa5a}
+.s8-filters:not(.open)>div:not(.s8-search){display:none}

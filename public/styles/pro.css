@@ -434,3 +434,50 @@ html body .hx-counts .cd{display:block;padding:8px 6px;border-radius:14px}
 .hx-note em{flex:none;font-style:normal;color:#94A3B8;transition:transform .2s}.hx-note[open] em{transform:rotate(180deg)}
 .hx-note p{margin:0;padding:0 14px 14px;font-size:13px;line-height:1.6;color:#cbd5e1}
 .hx-footer small{display:block;max-width:640px;margin:0 auto;line-height:1.6}
+
+/* Hidden until there are real adverts and shop links: remove these two lines to bring them back */
+html body .ad,html body .pro-adslot{display:none!important}
+html body a.btn[href="#"],html body a.lnk[href="#"]{display:none!important}
+
+/* the line above the bid buttons: your figures, and one button for your XI */
+#pro-dock .pro-line{display:flex;align-items:center;gap:8px}
+html body.pro-auction #pro-dock .pro-handle{flex:1;min-height:40px;padding:0 6px;justify-content:space-between;cursor:default}
+html body.pro-auction #pro-dock button.pro-xi{flex:none;min-height:34px;height:34px;min-width:0;padding:0 14px;border-radius:99px;font:800 12px var(--head);color:#03120C;background:linear-gradient(180deg,#f4d58b,#d6aa5a);border:0;box-shadow:0 3px 0 #7a5a1e}
+@media(max-width:700px){
+ html body.pro-auction #pro-dock .pro-bids{gap:6px}
+ html body.pro-auction #pro-dock button.k-bid,html body.pro-auction #pro-dock button.k-pass{min-height:50px}
+ html body.pro-auction #pro-dock .pro-bids button.k-jump,html body.pro-auction #pro-dock .pro-bids button.k-sold{min-height:40px}
+}
+
+/* champions roll: moves by itself, so it does not snap */
+.hx-shelf.hx-roll{scroll-snap-type:none;scrollbar-width:none;position:relative}
+.hx-shelf.hx-roll li{flex-basis:168px}
+.hx-shelf.hx-roll .cup{height:150px;width:auto;animation:hx-glint 4s ease-in-out infinite}
+.hx-shelf.hx-roll li:nth-child(even) .cup{animation-delay:-2s}
+@keyframes hx-glint{50%{transform:translateY(-5px);filter:drop-shadow(0 14px 10px rgba(0,0,0,.7)) brightness(1.18)}}
+@media(prefers-reduced-motion:reduce){.hx-shelf.hx-roll .cup{animation:none}}
+
+/* compact bid panel that can be closed */
+html body.pro-auction #pro-dock .pro-handle{min-height:30px;font-size:12px}
+html body.pro-auction #pro-dock button.pro-xi{height:28px;min-height:28px}
+html body.pro-auction #pro-dock button.pro-min,html body.pro-auction #pro-dock button.pro-reopen{flex:none;min-width:0;border-radius:99px;font:700 12px var(--head);color:#fff;background:#12241b;border:1px solid rgba(255,255,255,.2);box-shadow:none}
+html body.pro-auction #pro-dock button.pro-min{width:32px;height:28px;min-height:28px;padding:0}
+html body.pro-auction #pro-dock button.pro-reopen{display:none}
+html body.pro-auction #pro-dock.min{background:none;border:0;box-shadow:none;display:flex;justify-content:flex-end;pointer-events:none}
+#pro-dock.min .pro-line,#pro-dock.min .pro-bids,#pro-dock.min .pro-adslot{display:none}
+html body.pro-auction #pro-dock.min button.pro-reopen{display:block;pointer-events:auto;height:44px;min-height:44px;padding:0 26px;font-size:15px;color:#03120C;background:linear-gradient(180deg,#7DFFC0,#22E584 45%,#13B866);border:0;box-shadow:0 4px 0 #07663a}
+html body.pro-auction #pro-dock .pro-bids{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+html body.pro-auction #pro-dock .pro-bids button.k-bid{grid-column:1/span 5;order:1;min-height:42px;font-size:1rem}
+html body.pro-auction #pro-dock .pro-bids button.k-pass{grid-column:6/span 3;order:2;min-height:42px;font-size:13px}
+html body.pro-auction #pro-dock .pro-bids button.k-jump{grid-column:span 2;order:3;min-height:34px;font-size:12px}
+html body.pro-auction #pro-dock .pro-bids button.k-sold{grid-column:span 2;order:4;min-height:34px;font-size:12px}
+@media(min-width:701px){
+ html body.pro-auction #pro-dock .pro-bids{grid-template-columns:2fr repeat(3,1fr) 1fr 1fr}
+ html body.pro-auction #pro-dock .pro-bids button{grid-column:auto!important;min-height:40px!important}
+}
+/* the game's auto-finish buttons stay small */
+html body.s5.pro-auction .pro-lot>.row button{min-width:0;min-height:30px;padding:0 10px;border-radius:99px;font-size:11px;box-shadow:none}
+body.s5.pro-auction .pro-lot>.row{gap:6px}
+html body.pro-auction #pro-dock.min{align-items:flex-end;gap:8px}
+#pro-dock.min .pro-line{display:flex;pointer-events:auto}#pro-dock.min .pro-handle,#pro-dock.min button.pro-min{display:none!important}
+html body.pro-auction #pro-dock.min button.pro-xi{height:44px;min-height:44px;padding:0 18px}

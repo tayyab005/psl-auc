@@ -1,5 +1,6 @@
 import {teams} from '../lib/data';
 import Countdown from '../components/Countdown';
+import Champions from '../components/Champions';
 export const revalidate=3600;
 const champions=[[1,2016,'iu','islamabad-united'],[2,2017,'pz','peshawar-zalmi'],[3,2018,'iu','islamabad-united'],[4,2019,'qg','quetta-gladiators'],[5,2020,'kk','karachi-kings'],[6,2021,'ms','multan-sultans'],[7,2022,'lq','lahore-qalandars'],[8,2023,'lq','lahore-qalandars'],[9,2024,'iu','islamabad-united'],[10,2025,'lq','lahore-qalandars'],[11,2026,'pz','peshawar-zalmi']].reverse();
 const disclaimer='Disclaimer: PSL Fan Zone is an unofficial, fan-made community project and simulation tool. It is not affiliated with, endorsed by, or connected to the Pakistan Cricket Board (PCB), the Pakistan Super League (PSL), or any PSL franchises. All player names, team names, and related references belong to their respective owners and are used solely for informational and entertainment purposes.';
@@ -20,7 +21,7 @@ return<>
 <details className="hx-note"><summary><i aria-hidden="true">i</i><span className="run"><span>{disclaimer}</span></span><em aria-label="Read the full disclaimer">▾</em></summary><p>{disclaimer}</p></details>
 <div className="pro-ticker" aria-hidden="true"><div>{[...teams,...teams].map((t,i)=><span key={i} style={{'--team':t.color}}>{t.name}</span>)}</div></div>
 <h2 className="hx-h">Roll of champions</h2>
-<ol className="hx-shelf">{champions.map(([n,year,k,slug])=>{const t=teams.find(x=>x.slug==slug);return <li key={n} style={{'--team':t.color}}><img className="cup" src={`/home/cup-${k}.webp`} alt=""/><small>PSL {n} · {year}</small><b>{t.name}</b><img className="crest" src={`/home/${slug}.svg`} alt=""/></li>})}</ol>
+<Champions items={champions.map(([season,year,,slug])=>{const t=teams.find(x=>x.slug==slug);return{season,year,slug,team:t.name,color:t.color}})}/>
 <h2 className="hx-h">Pick your franchise</h2>
 <div className="hx-teams">{teams.map((t,i)=><a key={t.slug} href={`/team/${t.slug}`} style={{'--team':t.color,animationDelay:`${i*70}ms`}}><img src={`/home/${t.slug}.svg`} alt=""/><b>{t.name}</b></a>)}</div>
 <div id="ad-banner-1" className="ad">Ad placeholder</div>

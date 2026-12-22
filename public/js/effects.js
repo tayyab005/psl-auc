@@ -35,13 +35,16 @@ document.body.prepend(el(`<div id="pro-fx" aria-hidden="true"><div class="rig l"
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('pro-paused',document.hidden));
 
 /* ---- fixed bottom dock and squad sheet ---- */
-const dock=el('<div id="pro-dock" hidden><button type="button" class="pro-handle" aria-expanded="false"></button><div class="pro-bids"></div><div class="pro-adslot"></div></div>');
+const dock=el('<div id="pro-dock" hidden><div class="pro-line"><div class="pro-handle"></div><button type="button" class="pro-xi" aria-expanded="false">My XI</button><button type="button" class="pro-min" aria-label="Close the bid buttons">✕</button></div><button type="button" class="pro-reopen">Bid ▲</button><div class="pro-bids"></div><div class="pro-adslot"></div></div>');
 const sheet=el('<div id="pro-sheet" hidden><div class="pro-shade"></div><section role="dialog" aria-label="Purse and squad"><button type="button" class="pro-grab" aria-label="Close">▼</button><div class="pro-sheetbody"></div></section></div>');
 document.body.append(dock,sheet);
-const handle=dock.querySelector('.pro-handle');
-const openSheet=v=>{if(v)fillSheet();sheet.hidden=!v;handle.setAttribute('aria-expanded',v)};
+const handle=dock.querySelector('.pro-handle'),xi=dock.querySelector('.pro-xi');
+const openSheet=v=>{if(v)fillSheet();sheet.hidden=!v;xi.setAttribute('aria-expanded',v)};
 function swipe(node,dir,fn){let y=null;node.addEventListener('touchstart',e=>y=e.touches[0].clientY,{passive:true});node.addEventListener('touchend',e=>{if(y!=null&&(e.changedTouches[0].clientY-y)*dir>40)fn();y=null},{passive:true})}
-handle.addEventListener('click',()=>openSheet(sheet.hidden));swipe(handle,-1,()=>openSheet(true));
+xi.addEventListener('click',()=>openSheet(sheet.hidden));
+const setMin=v=>{dock.classList.toggle('min',v);try{localStorage.setItem('psl12-dock',v?'min':'')}catch(e){}};
+dock.querySelector('.pro-min').addEventListener('click',()=>setMin(true));dock.querySelector('.pro-reopen').addEventListener('click',()=>setMin(false));
+try{if(localStorage.getItem('psl12-dock')==='min')dock.classList.add('min')}catch(e){}
 sheet.querySelector('.pro-shade').addEventListener('click',()=>openSheet(false));
 sheet.querySelector('.pro-grab').addEventListener('click',()=>openSheet(false));swipe(sheet.querySelector('.pro-grab'),1,()=>openSheet(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')openSheet(false)});
@@ -86,7 +89,7 @@ function stageLot(){
  // scoreboard that stays under the navbar
  const t=teams[me];
  box.before(el(`<div class="pro-score" style="--team:${col}"><div class="who"><small>${queue.length} lots left${round==2?' · unsold round':''}</small><b>${lot.n}${lot.o?' ✈':''}</b></div><div class="amt"><small>${lot.who==null?'Base':lot.who===me?'You lead':initials(T[lot.who][0])+' leads'}</small><b>${$(money)}</b></div><div class="side-info"><small>${t.sq.length}/20 · ✈ ${ovs(t)}/7</small><b>${$(t.purse)}</b></div><div class="clock" title="Pace clock only. Nothing is sold or passed when it ends."><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="bg"/><circle cx="22" cy="22" r="19" class="fg"/></svg><b></b><small>pace</small></div></div>`));
- handle.innerHTML=`<span class="grip"></span><span><b class="gold">${$(t.purse)}</b> left</span><span>${t.sq.length}/20 players</span><span><span class="ico" data-i="plane" role="img" aria-label="Overseas"></span> ${ovs(t)}/7</span><span aria-hidden="true">▲</span>`;
+ handle.innerHTML=`<span><b class="gold">${$(t.purse)}</b> left</span><span>${t.sq.length}/20 players</span><span><span class="ico" data-i="plane" role="img" aria-label="Overseas"></span> ${ovs(t)}/7</span>`;
  tick()}
 
 function countUp(node,from,to){cancelAnimationFrame(raf);if(from===to||calm)return;const t0=performance.now();
