@@ -55,11 +55,17 @@ add(new T3.CircleGeometry(3.3,64),mat(0xffffff,{map:emblem,roughness:.18,metalne
 const panel=canvasTex(512,512,(g,W,H)=>{g.fillStyle='#2b1509';g.fillRect(0,0,W,H);for(let i=0;i<160;i++){g.strokeStyle=rnd()>.5?'rgba(10,4,0,.45)':'rgba(150,90,40,.25)';g.lineWidth=1+rnd()*4;let x=rnd()*W;g.beginPath();g.moveTo(x,0);for(let y=0;y<=H;y+=32){x+=(rnd()-.5)*9;g.lineTo(x,y)}g.stroke()}g.strokeStyle='#8a6a2e';g.lineWidth=7;g.strokeRect(40,50,W-80,H-100);g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=12;g.strokeRect(56,66,W-112,H-132)});
 panel.wrapS=T3.RepeatWrapping;panel.repeat.x=7;
 const wallM=mat(0xffffff,{map:panel,roughness:.5});
-add(new T3.PlaneGeometry(34,11),wallM,0,5.5,-13.6);
+// the whole wall behind the stage is one video screen
+const wallLed=canvasTex(2048,664,(g,W,H)=>{const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#020a12');bg.addColorStop(.55,'#063a2a');bg.addColorStop(1,'#021009');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ // light sweeps from the centre
+ g.save();g.translate(W/2,H*1.15);for(let i=-9;i<=9;i++){g.rotate(0);g.fillStyle=i%2?'rgba(34,229,132,.10)':'rgba(214,170,90,.08)';g.beginPath();g.moveTo(0,0);g.lineTo(Math.sin(i*.15-.05)*W,-Math.cos(i*.15-.05)*W);g.lineTo(Math.sin(i*.15+.05)*W,-Math.cos(i*.15+.05)*W);g.fill()}g.restore();
+ for(let y=10;y<H;y+=14)for(let x=10;x<W;x+=14){g.fillStyle=rnd()>.93?'rgba(190,255,225,.45)':'rgba(255,255,255,.05)';g.fillRect(x,y,4,4)}
+ g.textAlign='center';g.fillStyle='#fff';g.font=font(86,900);[W*.11,W*.89].forEach(x=>{g.fillText('PSL 12',x,150);g.fillStyle='#22E584';g.font=font(40);g.fillText('PLAYER AUCTION',x,205);g.fillStyle='#d6aa5a';g.font=font(30);g.fillText('PSL FAN ZONE',x,256);g.fillStyle='#fff';g.font=font(86,900)});
+ g.fillStyle='rgba(214,170,90,.9)';g.fillRect(0,H-8,W,8);g.fillRect(0,0,W,6)});
+add(new T3.PlaneGeometry(31,10.4),show(wallLed),0,5.2,-13.55);
 [-1,1].forEach(d=>{const w=add(new T3.PlaneGeometry(30,11),wallM,d*15.5,5.5,1);w.rotation.y=-d*Math.PI/2});
 add(new T3.PlaneGeometry(34,11),wallM,0,5.5,16).rotation.y=Math.PI;
 function drape(x,z,w,h,rot){const geo=new T3.PlaneGeometry(w,h,Math.round(w*14),6),p=geo.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i),v=p.getY(i);p.setZ(i,Math.sin(u*9)*.16+Math.sin(u*3.1)*.08*(1-v/h))}geo.computeVertexNormals();const m=add(geo,mat(0x0b4a30,{roughness:.62,side:T3.DoubleSide}),x,h/2,z);m.rotation.y=rot}
-[-11.6,11.6].forEach(x=>drape(x,-13.2,4.4,9,0));
 const gold=mat(0xd6aa5a,{metalness:.9,roughness:.25});
 [-1,1].forEach(d=>[-9,-3,3,9].forEach(z=>{cyl(.34,.38,9.4,mat(0x14100c,{roughness:.3,metalness:.4}),d*15,4.7,z);cyl(.46,.46,.28,gold,d*15,9.4,z);cyl(.46,.5,.34,gold,d*15,.17,z);
  ball(.13,lit(0xffe7b0),d*14.55,3.6,z,scene,10);glow(d*14.5,3.6,z,2.2,0xffd58a,.8);drape(d*15.25,z+3,3.2,8.2,-d*Math.PI/2)}));
@@ -88,7 +94,6 @@ const big=canvasTex(1536,704,(g,W,H,s)=>{
 solid(box(13.6,6.5,.3,black,0,4.9,-13.3));box(13.7,.1,.34,gold,0,1.68,-13.25);box(13.7,.1,.34,gold,0,8.14,-13.25);
 add(new T3.PlaneGeometry(13.1,6),show(big),0,4.9,-13.1);
 const banner=canvasTex(192,768,(g,W,H)=>{const a=g.createLinearGradient(0,0,0,H);a.addColorStop(0,'#0a5c38');a.addColorStop(1,'#020b07');g.fillStyle=a;g.fillRect(0,0,W,H);g.strokeStyle='#d6aa5a';g.lineWidth=8;g.strokeRect(6,6,W-12,H-12);g.save();g.translate(W/2,H/2);g.rotate(-Math.PI/2);g.textAlign='center';g.fillStyle='#fff';g.font=font(74,900);g.fillText('PSL FAN ZONE',0,26);g.restore()});
-[-7.6,7.6].forEach(x=>add(new T3.PlaneGeometry(1.1,4.6),show(banner),x,3.6,-12.9));
 // side screens: purse on one side, sold and next on the other
 const purseTex=canvasTex(640,800,(g,W,H,list)=>{g.fillStyle='#03100a';g.fillRect(0,0,W,H);g.fillStyle='#22E584';g.fillRect(0,0,W,90);g.fillStyle='#03120C';g.textAlign='left';g.font=font(48,900);g.fillText('PURSE LEFT',28,62);
  (list||[]).forEach((t,i)=>{const y=158+i*82;g.fillStyle=t.color;g.fillRect(22,y-44,14,60);g.fillStyle='#fff';g.font=font(42);g.textAlign='left';g.fillText(t.code,56,y);g.textAlign='right';g.fillText(t.purse,W-28,y);g.fillStyle='#94a3b8';g.font=font(24,500);g.textAlign='left';g.fillText(t.squad+' players',170,y-2);g.fillStyle='rgba(255,255,255,.08)';g.fillRect(22,y+22,W-44,2)})});
@@ -262,7 +267,7 @@ function loop(t){requestAnimationFrame(loop);
  if(xrSession||document.hidden||!visible||!cv.isConnected)return;
  if(lite&&t-last<32)return;last=t;step(t)}
 requestAnimationFrame(loop);
-document.fonts?.ready.then(()=>{[emblem,banner,plate].forEach(t=>t.redraw());purseTex.redraw(current?.teams);feedTex.redraw(current);big.redraw(current);tables.forEach(t=>{if(t){t.sign.redraw(t.last);t.front.redraw();t.flag.redraw()}})});
+document.fonts?.ready.then(()=>{[emblem,wallLed,plate].forEach(t=>t.redraw());purseTex.redraw(current?.teams);feedTex.redraw(current);big.redraw(current);tables.forEach(t=>{if(t){t.sign.redraw(t.last);t.front.redraw();t.flag.redraw()}})});
 async function enterVR(){
  try{const session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});xrSession=session;r.xr.enabled=true;r.xr.setReferenceSpaceType('local-floor');
   const seat=new T3.Group();seat.position.set(0,.8,9.4);scene.add(seat);seat.add(cam);cam.position.set(0,0,0);cam.rotation.set(0,0,0);await r.xr.setSession(session);
