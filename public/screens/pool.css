@@ -38,3 +38,4 @@ html body.pro-auction .s8-filters button{min-height:28px;height:28px;padding:0 9
 html body.pro-auction .s8-filters button.s8-toggle{height:34px;min-height:34px;border-radius:10px;padding:0 14px}
 html body.pro-auction .s8-filters button.s8-toggle[aria-expanded=true]{color:#03120C;background:#d6aa5a;border-color:#d6aa5a}
 .s8-filters:not(.open)>div:not(.s8-search){display:none}
+.s8-head{position:sticky;top:calc(var(--navh,60px) + 76px);z-index:5;margin:0 -8px;padding:0 8px 8px;background:#000}

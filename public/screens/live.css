@@ -169,3 +169,22 @@ body.s5 #pro-fx{display:none}
 .s5-stage.loading .s5-cams,.s5-stage.loading .s5-view-btn{visibility:hidden}
 html body.s5 .s5-stage .s5-cams{display:none;left:auto;right:8px;top:96px;flex-direction:column}
 html body.s5 .s5-stage.cam-open .s5-cams{display:flex}
+
+.s5-aside{display:none}
+@media(min-width:1000px){
+ html body.s5 .s5-wrap{grid-template-columns:250px minmax(0,1fr) 250px;grid-template-rows:minmax(0,1fr) auto}
+ html body.s5 .s5-wrap .s5-stage{grid-column:2;grid-row:1}html body.s5 .s5-aprog{grid-column:2;grid-row:2}html body.s5 .s5-wrap .s5-tabs{display:none}
+ .s5-aside{display:block;grid-row:1/3;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:8px;border-radius:14px;background:rgba(0,0,0,.92);border:1px solid rgba(214,170,90,.35)}
+ .s5-aside.left{grid-column:1}.s5-aside.right{grid-column:3}
+ html body .s5-aside h4{margin:6px 0 4px;font:800 10px var(--head);letter-spacing:.14em;text-transform:uppercase;color:#d6aa5a}
+ .s5-aside .s5-side li{margin:2px 0;padding:3px 7px;gap:7px}.s5-aside .s5-side li img{width:16px;height:19px}.s5-aside .s5-side li b,.s5-aside .s5-side li em{font-size:11.5px}.s5-aside .s5-side li small{font-size:9px}
+ .s5-mini{width:100%;border-collapse:collapse;font-size:11px}.s5-mini th,.s5-mini td{padding:3px 4px;text-align:right;border-bottom:1px solid rgba(255,255,255,.08);color:#fff}.s5-mini th{text-align:left;font-weight:600}.s5-mini thead th,.s5-mini thead td{font-size:9px;color:#94A3B8}.s5-mini tr.over td{color:#fca5a5}
+ html body.s5.pro-auction .s5-open{width:100%;min-height:32px;margin-top:6px;border:0;border-radius:9px;font:800 12px var(--head);color:#03120C;background:#22E584;box-shadow:none}
+ .s5-aside .s5-stats{margin:0;padding:0;border:0;background:none}
+ html body .s5-aside .s5-stats h3{margin:8px 0 4px;font-size:.8rem}
+ .s5-aside .s5-tiles{grid-template-columns:1fr 1fr;gap:4px}.s5-aside .s5-tiles>div{padding:4px 6px;border-radius:8px}.s5-aside .s5-tiles small{font-size:8px}.s5-aside .s5-tiles b{font-size:.85rem}.s5-aside .s5-tiles span{display:none}
+ .s5-aside .s5-roles{gap:2px;margin-top:4px}.s5-aside .s5-roles>div{padding:2px 0}.s5-aside .s5-roles .ico{width:16px;height:16px}.s5-aside .s5-roles b{font-size:.8rem}.s5-aside .s5-roles small{display:none}
+ .s5-aside .s5-race li{padding:1px 4px;grid-template-columns:24px minmax(0,1fr) 70px}.s5-aside .s5-race small{display:none}
+ .s5-aside .s5-best li{padding:3px 6px;margin:2px 0}
+ body.s5-full .s5-aside{display:none}
+}
