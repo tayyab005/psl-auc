@@ -35,7 +35,7 @@ button.bidb{background:#00FF88;color:#0A0A23;border-color:#00FF88;font-weight:70
 .ad{border:1px dashed var(--line);color:var(--dim);text-align:center;padding:10px;margin:6px 0;font-size:12px}.ad.stk{position:fixed;left:0;right:0;bottom:0;margin:0;height:46px;box-sizing:border-box;background:var(--card);z-index:4}body{padding-bottom:56px}
 .lnk{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}.cdn span{display:flex;flex-direction:column}.cdn b{font-size:1.4rem;color:#e8c14a}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link href="/styles/pro.css" rel="stylesheet"><link href="/screens/teams.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link href="/styles/pro.css" rel="stylesheet"><link href="/screens/welcome.css" rel="stylesheet"><link href="/screens/flag.css" rel="stylesheet"><link href="/screens/teams.css" rel="stylesheet">
 </head><body class="pro-auction">
 <nav class="pro-nav" aria-label="Main"><a class="pro-logo" href="/">PSL <b>Fan Zone</b></a><a href="/" data-icon="home">Home</a><a href="/auction-room" aria-current="page" data-icon="gavel">Auction Room</a><a href="#myteam" data-myteam data-icon="star">My Team</a><button type="button" id="pro-mute" aria-label="Sound"></button></nav>
 <div class="pro-crumbs"><span><a href="/">Home</a> &gt; Auction Room</span><a class="pro-back" href="/">← Back to Home</a></div>
@@ -216,4 +216,4 @@ draw=function(){let y=0,o=[];try{y=window.scrollY;o=[...document.querySelectorAl
 _d();try{[...document.querySelectorAll(SEL)].forEach((e,i)=>{if(o[i]){e.scrollTop=o[i][0];e.scrollLeft=o[i][1]}});window.scrollTo(0,y)}catch(e){}save()};
 load();draw();
 </script>
-<script src="/js/sound.js"></script><script src="/js/effects.js"></script><script src="/screens/teams.js"></script></body></html>
+<script src="/js/sound.js"></script><script src="/js/effects.js"></script><script src="/screens/welcome.js"></script><script src="/screens/flag.js"></script><script src="/screens/teams.js"></script></body></html>
