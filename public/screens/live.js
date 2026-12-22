@@ -1,0 +1,148 @@
+/* Screen 5, the live auction. Presentation only: it reads the lot and the squads and never writes them.
+   Game buttons are moved, not recreated, so they keep the game's own handlers. */
+(()=>{
+const app=document.getElementById('app');if(!app)return;
+const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const code=n=>n==='Rawalpindiz'?'RZ':n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const ICON={B:'bat',K:'gloves',A:'allrounder',F:'ball',S:'spin'};
+let arena,stageEl,drawer='',view='tv',planOpen=false,soldCount=null,lastMe=null,watcher;
+
+// the game's own 3D hall is replaced by this one, so keep it closed and idle
+hallSync=function(){const w=document.getElementById('hall');if(w)w.hidden=true};
+
+/* ---------- the stage is built once and moved into each redraw, so the 3D view never restarts ---------- */
+function makeStage(){
+  const s=el(`<div class="s5-stage">
+    <div class="s5-view"></div>
+    <div class="s5-top"><span class="live">LIVE</span><span class="left"></span><button type="button" class="s5-icon full" aria-label="Full screen">⛶</button><button type="button" class="s5-icon more" aria-label="Menu" aria-expanded="false">⋯</button><div class="s5-menu" hidden></div></div>
+    <div class="s5-cams" role="group" aria-label="Camera">${[['tv','TV'],['seat','My seat'],['stage','Stage'],['top','Top']].map(([k,l])=>`<button type="button" data-view="${k}">${l}</button>`).join('')}<button type="button" data-gyro hidden>Tilt to look</button><button type="button" data-vr hidden>Enter VR</button></div>
+    <p class="s5-hint">Drag to look around</p>
+    <div class="s5-draw"><button type="button" data-drawer="purse">Purse</button><button type="button" data-drawer="feed">Sold · Next</button></div>
+    <div class="s5-lower"><div class="s5-who"><span class="s5-star"></span><div><b></b><small></small></div></div><div class="s5-price"><small></small><b></b><em></em></div></div>
+  </div>`);
+  arena=window.createArena?.()||null;
+  if(arena){s.querySelector('.s5-view').append(arena.canvas);
+    arena.vrReady.then(ok=>{s.querySelector('[data-vr]').hidden=!ok});
+    s.querySelector('[data-gyro]').hidden=!(window.DeviceOrientationEvent&&matchMedia('(pointer: coarse)').matches);
+  }else{s.classList.add('flat');s.querySelector('.s5-cams').remove();s.querySelector('.s5-hint').remove()}
+  s.addEventListener('click',async e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.view){view=b.dataset.view;arena.view(view);paintCams()}
+    else if(b.dataset.drawer){drawer=drawer===b.dataset.drawer?'':b.dataset.drawer;paintDrawer()}
+    else if('gyro' in b.dataset){b.classList.toggle('on',await arena.gyro())}
+    else if('vr' in b.dataset)arena.enterVR();
+    else if(b.classList.contains('full')){const on=document.body.classList.toggle('s5-full');b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Leave full screen':'Full screen')}
+    else if(b.classList.contains('more')){const m=s.querySelector('.s5-menu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)}
+  });
+  s.addEventListener('pointerdown',e=>{if(e.target.tagName==='CANVAS')s.classList.add('touched')});
+  return s;
+}
+const paintCams=()=>stageEl.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+
+function snapshot(){
+  const next=price();
+  return{me,who:lot.who,name:lot.n+(lot.o?' ✈':''),category:cat(lot.p),role:RN[lot.role]||'Role not listed',base:$(lot.base),prev:$(lot.p),price:$(lot.bid||lot.base),bids:lot.hist.length,
+    bidders:[...new Set(lot.hist.map(h=>h[0]))],
+    teams:T.map((t,i)=>({name:t[0],code:code(t[0]),color:t[1],purse:$(teams[i].purse),squad:teams[i].sq.length,out:!can(i,next)&&i!==lot.who})),
+    sold:[...sold].reverse().slice(0,5).map(x=>({name:x[0],code:x[1]==null?'UNSOLD':code(T[x[1]][0]),price:x[1]==null?'':$(x[2]),color:x[1]==null?'#94a3b8':T[x[1]][1]})),
+    next:queue.slice(0,5).map(p=>({name:p.n,base:$(base(p.p))}))};
+}
+
+/* ---------- stats under the stage ---------- */
+function statsBox(){
+  const mine=teams[me],n=mine.sq.length,os=mine.sq.filter(p=>p.o).length;
+  const hammered=sold.filter(x=>x[1]!=null),unsoldN=sold.length-hammered.length,left=queue.length+1,total=sold.length+left;
+  const spent=hammered.reduce((a,x)=>a+x[2],0),best=[...hammered].sort((a,b)=>b[2]-a[2]).slice(0,5);
+  let max=mine.purse-Math.max(0,15-n)*60;if(max<0||!can(me,Math.min(max,price())))max=can(me,price())?max:0;
+  const tile=(l,v,s,cls='')=>`<div class="${cls}"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
+  const top=Math.max(...teams.map(t=>t.purse),1);
+  return el(`<section class="s5-stats">
+    <h3>Your auction</h3>
+    <div class="s5-tiles">
+      ${tile('Purse left',$(mine.purse),mine.cap>4500?$(mine.cap)+' cap, 5.5 cr held for signings':'of '+$(mine.cap))}
+      ${tile('Max next bid',max>0?$(max):'-','keeps room for 16',max<=0?'bad':'')}
+      ${tile('Squad',n+' / 20',n<16?(16-n)+' more to reach 16':'minimum met')}
+      ${tile('Overseas',os+' / 7',os<5?(5-os)+' more to reach 5':'minimum met',os>=7?'bad':'')}
+    </div>
+    <div class="s5-roles">${PR.map(([r,name])=>`<div><span class="ico" data-i="${ICON[r]}" aria-hidden="true"></span><b>${mine.sq.filter(p=>(p.role||X[p.n])===r).length}</b><small>${name}</small></div>`).join('')}</div>
+    <h3>Auction progress</h3>
+    <div class="s5-progress" aria-label="${sold.length} of ${total} lots done"><i style="width:${hammered.length/total*100}%"></i><u style="width:${unsoldN/total*100}%"></u></div>
+    <div class="s5-tiles three">${tile('Sold',hammered.length,$(spent)+' spent')}${tile('Unsold',unsoldN,'so far')}${tile('To go',left,'lots')}</div>
+    <h3>Purse race</h3>
+    <ol class="s5-race">${teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.purse-a.t.purse).map(({t,i})=>`<li class="${i===me?'me':''}" style="--team:${T[i][1]}"><span>${code(T[i][0])}</span><div><i style="width:${t.purse/top*100}%"></i></div><b>${$(t.purse)}</b><small>${t.sq.length}/20 · ✈ ${t.sq.filter(p=>p.o).length}</small></li>`).join('')}</ol>
+    <h3>Biggest buys</h3>
+    <ol class="s5-best">${best.map((x,i)=>`<li style="--team:${T[x[1]][1]}"><i>${i+1}</i><span>${x[0]}<small>${T[x[1]][0]}</small></span><b>${$(x[2])}</b></li>`).join('')||'<li class="none">No player sold yet.</li>'}</ol>
+  </section>`);
+}
+
+const paintDrawer=()=>{document.body.dataset.drawer=drawer;stageEl.querySelectorAll('[data-drawer]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.drawer===drawer))};
+function fillSides(wrap){
+  wrap.querySelector('.purse').innerHTML=`<h4>Purse left</h4><ol>${teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.purse-a.t.purse).map(({t,i})=>`<li class="${i===me?'me':''} ${lot.who===i?'lead':''}" style="--team:${T[i][1]}"><img src="/home/${T[i][0].toLowerCase().replace(/ /g,'-')}.svg" alt=""><span><b>${code(T[i][0])}${i===me?' · you':''}</b><small>${t.sq.length}/20 · ✈ ${t.sq.filter(p=>p.o).length}</small></span><em>${$(t.purse)}</em></li>`).join('')}</ol>`;
+  wrap.querySelector('.feed').innerHTML=`<h4>Sold</h4><ol>${[...sold].reverse().slice(0,6).map(x=>`<li style="--team:${x[1]==null?'#475569':T[x[1]][1]}"><span><b>${x[0]}</b><small>${x[1]==null?'Unsold':T[x[1]][0]}</small></span><em>${x[1]==null?'-':$(x[2])}</em></li>`).join('')||'<li class="none">No player sold yet.</li>'}</ol><h4 class="next">Next up</h4><ol>${queue.slice(0,6).map(p=>`<li><span><b>${p.n}${p.o?' ✈':''}</b><small>${RN[p.role]||'Role not listed'}</small></span><em>${$(base(p.p))}</em></li>`).join('')||'<li class="none">Last lot.</li>'}</ol>`;
+}
+function paint(){
+  const s=snapshot(),lead=lot.who!=null?T[lot.who]:null;
+  stageEl.style.setProperty('--team',lead?lead[1]:'#22E584');
+  stageEl.querySelector('.s5-top .left').textContent=`${queue.length} lots to follow${round===2?' · unsold round':''}`;
+  const who=stageEl.querySelector('.s5-who');
+  who.querySelector('b').textContent=s.name;
+  who.querySelector('small').textContent=`${s.category} · ${s.role} · Base ${s.base}`;
+  const p=stageEl.querySelector('.s5-price');
+  p.querySelector('small').textContent=lot.bid?'Current bid':'Opening price';
+  p.querySelector('b').textContent=s.price;
+  p.querySelector('em').textContent=lead?(lot.who===me?'You are leading':lead[0]):'No bids yet';
+  arena?.update(s);
+  if(soldCount!==null&&sold.length===soldCount+1){
+    const [name,team,amount]=sold[sold.length-1],none=team==null;
+    arena?.result({team,soldTitle:none?'UNSOLD':team===me?'YOURS!':'SOLD!',soldText:none?name:`${name} · ${$(amount)}`,soldSub:none?'':T[team][0],soldColor:none?'#475569':T[team][1],soldSubColor:'#fff'});
+  }
+  soldCount=sold.length;
+}
+
+function build(){
+  const box=app.querySelector('.box.pro-lot');
+  const on=!!box&&typeof lot!=='undefined'&&!!lot&&stage==='auction'&&me!=null;
+  const entering=on&&!document.body.classList.contains('s5');
+  document.body.classList.toggle('s5',on);
+  if(!on){document.body.classList.remove('s5-scrolled','s5-full');delete document.body.dataset.drawer;soldCount=null;return}
+  if(box.dataset.s5)return;
+  box.dataset.s5=1;
+  if(!stageEl||lastMe!==me){stageEl=makeStage();lastMe=me;view='tv';drawer='';paintCams()}
+  // purse on one side of the room, sold and next on the other
+  const wrap=el('<div class="s5-wrap"><aside class="s5-side purse"></aside><aside class="s5-side feed"></aside></div>');
+  wrap.insertBefore(stageEl,wrap.lastChild);box.prepend(wrap);fillSides(wrap);
+
+  // the watchlist star and the reset button keep their own handlers
+  const star=box.querySelector('.pcard button.st');
+  stageEl.querySelector('.s5-star').replaceChildren(...(star?[star]:[]));
+  const menu=stageEl.querySelector('.s5-menu');menu.replaceChildren();menu.hidden=true;
+  const over=app.querySelector('button[onclick="ask=1;draw()"]');
+  if(over){over.textContent='Start over';menu.append(over)}
+  paint();paintDrawer();
+
+  // stats, then the planner when asked for
+  const stats=statsBox();box.after(stats);
+  const planner=app.querySelector('#sp');
+  const toggle=el(`<button type="button" class="s5-planbtn" aria-expanded="${planOpen}"><span>${planOpen?'Close squad planner':'Open squad planner'}</span><small>Spots and budget by role</small></button>`);
+  const slot=el('<div class="s5-plan"></div>');slot.hidden=!planOpen;
+  if(planner)slot.append(planner);
+  toggle.addEventListener('click',()=>{planOpen=!planOpen;slot.hidden=!planOpen;toggle.setAttribute('aria-expanded',planOpen);toggle.firstChild.textContent=planOpen?'Close squad planner':'Open squad planner'});
+  stats.after(toggle,slot);
+
+  watcher?.disconnect();
+  watcher=new IntersectionObserver(([e])=>document.body.classList.toggle('s5-scrolled',!e.isIntersecting&&e.boundingClientRect.top<0));
+  watcher.observe(stageEl);
+  // offsetTop ignores the entrance animation, which would otherwise overshoot by its travel
+  const top=n=>n?n.offsetTop+top(n.offsetParent):0;
+  if(entering)requestAnimationFrame(()=>scrollTo(0,Math.max(0,top(box)-(document.querySelector('.pro-nav')?.offsetHeight||60))));
+}
+// keep your place when the game redraws (its own restore runs before we rearrange)
+const redraw=draw;
+draw=function(){
+  const keep=document.body.classList.contains('s5'),y=scrollY;
+  redraw();
+  if(keep)queueMicrotask(()=>{if(document.body.classList.contains('s5'))scrollTo(0,y)});
+};
+new MutationObserver(build).observe(app,{childList:true});
+build();
+})();
