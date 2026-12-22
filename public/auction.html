@@ -34,7 +34,12 @@ button.bidb{background:#00FF88;color:#0A0A23;border-color:#00FF88;font-weight:70
 .topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card);border-bottom:4px solid;padding:8px 12px;margin:0 -16px 8px}.bar{flex:1 1 100%;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#00FF88}
 .ad{border:1px dashed var(--line);color:var(--dim);text-align:center;padding:10px;margin:6px 0;font-size:12px}.ad.stk{position:fixed;left:0;right:0;bottom:0;margin:0;height:46px;box-sizing:border-box;background:var(--card);z-index:4}body{padding-bottom:56px}
 .lnk{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}.cdn span{display:flex;flex-direction:column}.cdn b{font-size:1.4rem;color:#e8c14a}
-</style></head><body><section id='hall' hidden><div id='hv'></div><div class='row' style='margin-top:8px'><button onclick='hallBtn(0)'>Reset view</button><button onclick='hallBtn(1)'>Auto-rotate</button><button onclick='hallBtn(2)'>Zoom in</button><button onclick='hallBtn(3)'>Zoom out</button><small>Drag to look around 360°</small></div></section><main id="app"></main><script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'></script>
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link href="/styles/pro.css" rel="stylesheet">
+</head><body class="pro-auction">
+<nav class="pro-nav" aria-label="Main"><a class="pro-logo" href="/">PSL <b>12</b></a><a href="/">Home</a><a href="/auction.html" aria-current="page">Auction Room</a><a href="#myteam" data-myteam>My Team</a><button type="button" id="pro-mute" aria-label="Sound">🔊</button></nav>
+<div class="pro-crumbs"><span><a href="/">Home</a> &gt; Auction Room</span><a class="pro-back" href="/">← Back to Home</a></div>
+<section id='hall' hidden><div id='hv'></div><div class='row' style='margin-top:8px'><button onclick='hallBtn(0)'>Reset view</button><button onclick='hallBtn(1)'>Auto-rotate</button><button onclick='hallBtn(2)'>Zoom in</button><button onclick='hallBtn(3)'>Zoom out</button><small>Drag to look around 360°</small></div></section><main id="app"></main><script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'></script>
 <script>
 const T=[['Islamabad United','#e3342f'],['Karachi Kings','#1f5fd1'],['Lahore Qalandars','#39a935'],['Multan Sultans','#0f9d9a'],['Peshawar Zalmi','#e0b000'],['Quetta Gladiators','#7b3fb5'],['Hyderabad Kingsmen','#8c1d40'],['Rawalpindiz','#f26b1d']];
 // Name:price in lakh; * = overseas
@@ -210,4 +215,5 @@ const _d=draw,SEL='.sl,.cols,.pw,.side,.list';
 draw=function(){let y=0,o=[];try{y=window.scrollY;o=[...document.querySelectorAll(SEL)].map(e=>[e.scrollTop,e.scrollLeft])}catch(e){}
 _d();try{[...document.querySelectorAll(SEL)].forEach((e,i)=>{if(o[i]){e.scrollTop=o[i][0];e.scrollLeft=o[i][1]}});window.scrollTo(0,y)}catch(e){}save()};
 load();draw();
-</script></body></html>
+</script>
+<script src="/js/sound.js"></script><script src="/js/effects.js"></script></body></html>
