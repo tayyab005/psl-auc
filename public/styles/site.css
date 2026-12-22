@@ -77,3 +77,4 @@ html body .doc a.doc-btn{display:inline-block;margin-right:14px;padding:12px 22p
 @media(max-width:999px){html body .pro-nav a.nav-wide{display:none}}
 .pc h4 a{color:inherit;text-decoration:none}.pc h4 a:hover{color:#22E584}
 .player-card{max-width:260px;margin:14px 0}html body .doc h3{margin:14px 0 4px;font:700 1rem var(--head);color:#fff}
+.toc{margin:14px 0;padding:6px 14px;border-radius:14px;background:#07100c;border:1px solid rgba(255,255,255,.1)}.doc section[id]{scroll-margin-top:80px}
