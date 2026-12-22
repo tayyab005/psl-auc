@@ -1,0 +1,1 @@
+export default function manifest(){return{name:'PSL Fan Zone',short_name:'PSL Fan Zone',description:'PSL 12 mock auction, teams, players and news',start_url:'/',display:'browser',background_color:'#03120C',theme_color:'#03120C',icons:[{src:'/apple-touch-icon.png',sizes:'180x180',type:'image/png'},{src:'/favicon.svg',sizes:'any',type:'image/svg+xml'}]}}

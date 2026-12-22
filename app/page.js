@@ -1,11 +1,16 @@
 import {teams} from '../lib/data';
 import Countdown from '../components/Countdown';
 import Champions from '../components/Champions';
+import JsonLd from '../components/JsonLd';
+import {siteUrl} from '../lib/site';
+import {articles,niceDate} from '../lib/news';
 export const revalidate=3600;
+export const metadata={title:'PSL 12 Mock Auction 2027: build your squad | PSL Fan Zone',description:'Free PSL 12 mock auction with retentions, direct signings, team purses, squads and PSL news.',alternates:{canonical:'/'}};
 const champions=[[1,2016,'iu','islamabad-united'],[2,2017,'pz','peshawar-zalmi'],[3,2018,'iu','islamabad-united'],[4,2019,'qg','quetta-gladiators'],[5,2020,'kk','karachi-kings'],[6,2021,'ms','multan-sultans'],[7,2022,'lq','lahore-qalandars'],[8,2023,'lq','lahore-qalandars'],[9,2024,'iu','islamabad-united'],[10,2025,'lq','lahore-qalandars'],[11,2026,'pz','peshawar-zalmi']].reverse();
 const disclaimer='Disclaimer: PSL Fan Zone is an unofficial, fan-made community project and simulation tool. It is not affiliated with, endorsed by, or connected to the Pakistan Cricket Board (PCB), the Pakistan Super League (PSL), or any PSL franchises. All player names, team names, and related references belong to their respective owners and are used solely for informational and entertainment purposes.';
 export default function H(){const code=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
 return<>
+<JsonLd data={{'@context':'https://schema.org','@graph':[{'@type':'WebSite',name:'PSL Fan Zone',url:siteUrl},{'@type':'Organization',name:'PSL Fan Zone',url:siteUrl,logo:siteUrl+'/apple-touch-icon.png',email:'zonepslfan@gmail.com'}]}}/>
 <section className="hx">
  <div className="hx-scene" aria-hidden="true">{Array.from({length:14},(_,i)=><i key={i} style={{left:`${(i*37)%96+2}%`,top:`${48+(i*13)%18}%`,animationDelay:`${(i*.73)%5}s`}}/>)}</div>
  <p className="hx-brand">PSL <b>Fan Zone</b></p>
@@ -22,6 +27,7 @@ return<>
 <div className="pro-ticker" aria-hidden="true"><div>{[...teams,...teams].map((t,i)=><span key={i} style={{'--team':t.color}}>{t.name}</span>)}</div></div>
 <h2 className="hx-h">Roll of champions</h2>
 <Champions items={champions.map(([season,year,,slug])=>{const t=teams.find(x=>x.slug==slug);return{season,year,slug,team:t.name,color:t.color}})}/>
+{articles.length>0&&<><h2 className="hx-h">Latest PSL news</h2><div className="news-list">{articles.slice(0,3).map(a=><a key={a.slug} className="news-card" href={`/news/${a.slug}`}><time dateTime={a.date}>{niceDate(a.date)}</time><h3>{a.title}</h3><p>{a.summary}</p></a>)}</div></>}
 <h2 className="hx-h">Pick your franchise</h2>
 <div className="hx-teams">{teams.map((t,i)=><a key={t.slug} href={`/team/${t.slug}`} style={{'--team':t.color,animationDelay:`${i*70}ms`}}><img src={`/home/${t.slug}.svg`} alt=""/><b>{t.name}</b></a>)}</div>
 <div id="ad-banner-1" className="ad">Ad placeholder</div>

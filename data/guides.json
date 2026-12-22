@@ -1,0 +1,902 @@
+[
+ {
+  "slug": "choosing-your-team",
+  "title": "How to choose your team in the PSL mock auction",
+  "h1": "Choosing your team",
+  "description": "Pick one of eight PSL franchises in the PSL 12 mock auction and see each team's direct signings, retention options and purse.",
+  "intro": "The mock auction starts with one decision: which franchise you will run. You manage that team, and the computer runs the other seven.",
+  "sections": [
+   {
+    "h": "The eight franchises",
+    "p": [
+     "You can play as Islamabad United, Karachi Kings, Lahore Qalandars, Multan Sultans, Peshawar Zalmi, Quetta Gladiators, Hyderabad Kingsmen or Rawalpindiz.",
+     "Each card shows the team crest, its colours and the players already signed directly, so you can see what you start with."
+    ],
+    "list": []
+   },
+   {
+    "h": "What changes with your choice",
+    "p": [
+     "Your choice decides which players you can retain, which direct signings you begin with and how your squad looks before the first bid.",
+     "A team with expensive direct signings starts stronger but has less freedom in the roles those players already fill."
+    ],
+    "list": []
+   },
+   {
+    "h": "Before you press play",
+    "p": [
+     "Check the team pages to see the squad from the 2026 season, broken down by role. It helps you decide who to keep."
+    ],
+    "list": [
+     "Look for gaps: a team without a spinner will need to bid for one.",
+     "Count overseas players: a squad may hold at most seven.",
+     "Note high last prices, which make retention more expensive."
+    ]
+   },
+   {
+    "h": "Three ways to pick",
+    "p": [
+     "There is no best franchise. Pick the challenge you enjoy."
+    ],
+    "list": [
+     "Your favourite: play as the team you support and try to build the squad you wish it had.",
+     "A strong start: choose a team whose direct signings already cover expensive roles, then spend on depth.",
+     "A rebuild: choose a team you would change the most, keep few players and shape it in the auction."
+    ]
+   },
+   {
+    "h": "Read your squad by role",
+    "p": [
+     "A winning squad needs cover in every role. Count how many batters, wicketkeepers, all-rounders, fast bowlers and spinners you can keep, then compare that with the eleven you want to field.",
+     "If a role is thin across the whole player pool, expect the price to climb. The player pool filters show how many players of a role are still available at each base price."
+    ],
+    "list": []
+   },
+   {
+    "h": "Your first five minutes",
+    "p": [
+     "After choosing, work through the steps in order. It takes a few minutes and saves money later."
+    ],
+    "list": [
+     "Decide your retentions.",
+     "Set role numbers and budgets in the planner.",
+     "Star three or four players you really want.",
+     "Start the auction and keep an eye on the purse list."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "Can I change my team later?",
+    "Yes, before the auction starts. Changing team clears your retentions and signings."
+   ],
+   [
+    "Do the other teams play fairly?",
+    "The seven computer teams follow the same purse and squad limits that you do."
+   ],
+   [
+    "Which team has the most purse?",
+    "It depends on your retentions. Keeping fewer or cheaper players leaves more to spend."
+   ]
+  ]
+ },
+ {
+  "slug": "retention-rules",
+  "title": "PSL 12 mock auction retention rules and direct signings",
+  "h1": "Retentions and direct signings",
+  "description": "How retentions and direct signings work in the PSL 12 mock auction: limits, costs, the seven-place rule and auto retentions.",
+  "intro": "Before bidding, you decide who stays. Retained players join your squad at a price taken from your purse.",
+  "sections": [
+   {
+    "h": "The limits",
+    "p": [
+     "You may retain from none to four players. Retentions and direct signings together can fill no more than seven places.",
+     "If you use all seven places, you must leave out at least one player you bought at the previous auction for Rs 4.2 crore or more."
+    ],
+    "list": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "A retained player costs the price shown next to their name, and that amount comes out of your purse before the auction. You can raise a player's price with the plus button.",
+     "Direct signings are already agreed. When your team has them, the purse cap is Rs 50.5 crore, of which Rs 5.5 crore is held for the signings."
+    ],
+    "list": []
+   },
+   {
+    "h": "Retentions for the other teams",
+    "p": [
+     "You do not have to set anything for rivals. When you start the auction, each computer team retains players by itself.",
+     "If you want them all to keep the maximum of four, use the Auto retentions button."
+    ],
+    "list": []
+   },
+   {
+    "h": "Choosing well",
+    "p": [
+     "Retain players who would be hard or expensive to buy back: a reliable keeper, a strike bowler or a top batter."
+    ],
+    "list": [
+     "Keep balance in mind, not just the biggest names.",
+     "Leave enough purse to reach at least 16 players.",
+     "Open the Rivals tab to see what others have kept."
+    ]
+   },
+   {
+    "h": "A worked example",
+    "p": [
+     "Suppose your team has direct signings and you keep two players priced at Rs 6 crore and Rs 3 crore. Rs 9 crore comes out of the Rs 45 crore you can spend, leaving Rs 36 crore for the auction.",
+     "With three direct signings and two retentions you have used five places, so you could retain up to two more."
+    ],
+    "list": []
+   },
+   {
+    "h": "Retain or buy back",
+    "p": [
+     "A player you release goes into the auction, where any team can bid. Retaining costs a fixed amount; buying back might cost less or far more."
+    ],
+    "list": [
+     "Retain when the player is hard to replace.",
+     "Release when several similar players are in the pool.",
+     "Think about the overseas limit before keeping another overseas player."
+    ]
+   },
+   {
+    "h": "Common mistakes",
+    "p": [
+     "Most weak squads are decided before the first bid."
+    ],
+    "list": [
+     "Keeping four expensive batters and running short for bowlers.",
+     "Using all seven places and leaving no flexibility.",
+     "Forgetting that sixteen players are needed at the end."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "Is retention compulsory?",
+    "No. You can confirm with no retained players."
+   ],
+   [
+    "Can I undo a retention?",
+    "Yes, at any time before the auction starts."
+   ],
+   [
+    "Do direct signings count toward the squad?",
+    "Yes. They are part of your squad from the start and fill some of the seven places."
+   ]
+  ]
+ },
+ {
+  "slug": "player-categories-and-base-prices",
+  "title": "PSL mock auction player categories and base prices",
+  "h1": "Categories and base prices",
+  "description": "Platinum, Diamond, Gold and Silver categories in the PSL 12 mock auction, their base prices and bid increments.",
+  "intro": "Every player in the pool belongs to a category, which sets the price where bidding opens.",
+  "sections": [
+   {
+    "h": "The four categories",
+    "p": [
+     "The category comes from the player's previous fee."
+    ],
+    "list": [
+     "Platinum: base price Rs 4.2 crore.",
+     "Diamond: base price Rs 2.2 crore.",
+     "Gold: base price Rs 1.1 crore.",
+     "Silver: base price Rs 60 lakh."
+    ]
+   },
+   {
+    "h": "How much each bid goes up",
+    "p": [
+     "The normal bid step grows as the price grows."
+    ],
+    "list": [
+     "Below Rs 1.1 crore: Rs 5 lakh.",
+     "From Rs 1.1 crore: Rs 10 lakh.",
+     "From Rs 2.2 crore: Rs 15 lakh.",
+     "From Rs 4.2 crore: Rs 25 lakh."
+    ]
+   },
+   {
+    "h": "Using categories in your plan",
+    "p": [
+     "Platinum players come with high base prices and often go far higher. If your purse is tight, plan one or two of them and fill the rest from Gold and Silver.",
+     "The player pool has a base price filter, so you can see how many remain at each level."
+    ],
+    "list": []
+   },
+   {
+    "h": "What a base price tells you",
+    "p": [
+     "A base price is only where the bidding starts. A sought-after player can finish at several times that figure, while another may go unsold.",
+     "Computer teams value players using their previous fee, their role, what the squad already has and how much purse is left. That is why the same player can fetch a different price in different auctions."
+    ],
+    "list": []
+   },
+   {
+    "h": "A simple budget by category",
+    "p": [
+     "One balanced approach for a purse of about Rs 40 crore is below. Treat it as a starting point, not a rule."
+    ],
+    "list": [
+     "Two or three players from the top categories for match-winners.",
+     "Four or five from the middle for regular starters.",
+     "The rest from Gold and Silver to reach sixteen or more."
+    ]
+   },
+   {
+    "h": "When unsold players return",
+    "p": [
+     "A player nobody wants in the first round comes back later. By then purses are smaller and squads have clear gaps, so a patient team can pick up useful players cheaply."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "Does the category change during the auction?",
+    "No. It is fixed from the previous fee."
+   ],
+   [
+    "What do lakh and crore mean?",
+    "One crore is 100 lakh, or 10 million rupees."
+   ],
+   [
+    "Can a Silver player be a good buy?",
+    "Yes. A low previous fee keeps the starting price small, and depth matters over a squad of sixteen or more."
+   ]
+  ]
+ },
+ {
+  "slug": "how-bidding-works",
+  "title": "How bidding works in the PSL 12 mock auction",
+  "h1": "How bidding works",
+  "description": "Bid, jump bid, pass, sold and the unsold round explained for the PSL 12 mock auction, with tips for winning players.",
+  "intro": "Players come up one at a time. You can fight for each one or let the other teams take them.",
+  "sections": [
+   {
+    "h": "Your buttons",
+    "p": [
+     "The panel at the bottom of the screen holds every action."
+    ],
+    "list": [
+     "Bid: offer the next price.",
+     "Bid +20L, +50L or +1 Cr: jump ahead to discourage rivals.",
+     "Pass: step aside and let the computer teams finish the bidding.",
+     "Sold: close the lot for the current leader."
+    ]
+   },
+   {
+    "h": "When a player is sold to you",
+    "p": [
+     "After your bid, a rival may raise it. If no computer team wants to go higher, the player is yours at once.",
+     "The money leaves your purse and the player joins your squad."
+    ],
+    "list": []
+   },
+   {
+    "h": "The bid time bar",
+    "p": [
+     "A bar in the corner of the auction view counts down after each bid. It is there for atmosphere and pace only. It never sells a player by itself."
+    ],
+    "list": []
+   },
+   {
+    "h": "Unsold players",
+    "p": [
+     "A player with no bids is marked unsold. When the main list is finished, unsold players return in a second round."
+    ],
+    "list": []
+   },
+   {
+    "h": "Tips for winning",
+    "p": [
+     "Decide your limit before the price rises."
+    ],
+    "list": [
+     "A jump bid can end a contest early, but you may overpay.",
+     "Watch rivals' purses: a team with little money cannot push you far.",
+     "Missing one player is better than losing the chance to fill your squad."
+    ]
+   },
+   {
+    "h": "A bid from start to finish",
+    "p": [
+     "A player appears with a base price. A computer team may open. You press Bid to offer the next step, and rivals answer if they value the player higher. When nobody goes further, the sale is made and the SOLD moment shows the winner, the price and, if it is you, your updated squad and purse."
+    ],
+    "list": []
+   },
+   {
+    "h": "How computer teams behave",
+    "p": [
+     "Each rival decides privately what a player is worth to it in that auction. Teams short of fast bowlers or spinners value them more, teams with two keepers care less about a third, and a squad that is nearly full becomes careful.",
+     "They never break the purse or overseas limits."
+    ],
+    "list": []
+   },
+   {
+    "h": "Three bidding styles",
+    "p": [
+     "Try each and see which suits you."
+    ],
+    "list": [
+     "Patient: let others start and join late.",
+     "Forceful: jump early to scare off weaker bidders.",
+     "Disciplined: set a ceiling in the planner and stop there."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "Can I bid against myself?",
+    "No. The bid button is inactive while you are leading."
+   ],
+   [
+    "Why is the bid button disabled?",
+    "You are leading, your squad or overseas places are full, or the price would leave too little money to fill your squad."
+   ],
+   [
+    "Can I hide the bid panel?",
+    "Yes. Press the close button on it, then \"Bid\" to bring it back."
+   ],
+   [
+    "What is the difference between Pass and Sold?",
+    "Pass lets the computer teams keep bidding before the sale. Sold ends the lot with the current leader straight away."
+   ]
+  ]
+ },
+ {
+  "slug": "purse-and-squad-rules",
+  "title": "PSL mock auction purse, squad size and overseas rules",
+  "h1": "Purse and squad rules",
+  "description": "Squad size, overseas limits, minimum spend and purse protection in the PSL 12 mock auction.",
+  "intro": "These limits apply to you and to every computer team.",
+  "sections": [
+   {
+    "h": "Squad size",
+    "p": [
+     "A squad may have up to 20 players and should have at least 16."
+    ],
+    "list": []
+   },
+   {
+    "h": "Overseas players",
+    "p": [
+     "A squad may include up to seven overseas players and should include at least five. A playing eleven may use at most four."
+    ],
+    "list": []
+   },
+   {
+    "h": "Spending",
+    "p": [
+     "Each team should spend at least Rs 36.5 crore. At the end, the game tells you if any team missed a minimum."
+    ],
+    "list": []
+   },
+   {
+    "h": "Purse protection",
+    "p": [
+     "The game keeps back Rs 60 lakh for each player you still need to reach 15, so you cannot spend everything on a few stars and be left unable to build a squad.",
+     "The \"Max next bid\" figure in your stats shows how high you can safely go."
+    ],
+    "list": []
+   },
+   {
+    "h": "Keeping track",
+    "p": [
+     "The purse list shows what all eight teams have left. On a computer it sits beside the auction view. On a phone, tap \"Purse left\"."
+    ],
+    "list": []
+   },
+   {
+    "h": "Where your money goes",
+    "p": [
+     "Your purse falls in two places: retained players before the auction, and every player you buy during it. Direct signings are covered by the amount held for them."
+    ],
+    "list": []
+   },
+   {
+    "h": "Planning to the minimums",
+    "p": [
+     "It is easy to chase stars and finish short. Watch three numbers as you go."
+    ],
+    "list": [
+     "Players in your squad, aiming for at least 16.",
+     "Overseas players, at least five and no more than seven.",
+     "Money spent, at least Rs 36.5 crore."
+    ]
+   },
+   {
+    "h": "Reading rivals",
+    "p": [
+     "The purse list shows each team's remaining money, squad size and overseas count. A rival at seven overseas cannot bid for another, and a rival with little purse cannot push a price far. Use both to choose when to fight."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "What happens if I miss a minimum?",
+    "The auction still finishes. The results screen points out that a minimum was missed."
+   ],
+   [
+    "Are these the official PSL rules?",
+    "No. They are the rules of this fan-made simulation."
+   ],
+   [
+    "Can I spend the whole purse on one player?",
+    "No. The game keeps money back so you can still fill your squad."
+   ]
+  ]
+ },
+ {
+  "slug": "squad-planner-and-budgets",
+  "title": "Using the squad planner to budget your PSL auction",
+  "h1": "Squad planner and budgets",
+  "description": "Plan roles, set a budget for every slot and track your spending with the PSL mock auction squad planner.",
+  "intro": "The planner helps you decide what you want before the money starts moving.",
+  "sections": [
+   {
+    "h": "Plan by role",
+    "p": [
+     "For batters, wicketkeepers, all-rounders, fast bowlers and spinners, choose how many local and overseas players you want to buy.",
+     "The plan counts only auction buys. Your retentions and direct signings appear separately in the squad totals."
+    ],
+    "list": []
+   },
+   {
+    "h": "A budget for every slot",
+    "p": [
+     "Each planned place gets its own budget in crore. The role total is the sum of its slots, and \"Free after plan\" shows what is left unplanned."
+    ],
+    "list": []
+   },
+   {
+    "h": "Reading the colours",
+    "p": [
+     "As you buy players, the planner compares them with your plan."
+    ],
+    "list": [
+     "Green: below your plan or budget.",
+     "Red: above it.",
+     "White: exactly on it."
+    ]
+   },
+   {
+    "h": "Where to find it",
+    "p": [
+     "Use the Planner tab before the auction. During the auction, tap \"My planner\", or on a computer use \"Open planner\" under the purse list."
+    ],
+    "list": []
+   },
+   {
+    "h": "Build a plan in two minutes",
+    "p": [
+     "Start with the eleven you want, then add cover."
+    ],
+    "list": [
+     "Add one slot for each player you expect to buy, by role and by local or overseas.",
+     "Give your must-have slots the largest budgets.",
+     "Check \"Free after plan\" and keep some money spare."
+    ]
+   },
+   {
+    "h": "Using it during the auction",
+    "p": [
+     "The compact planner shows bought against planned for each role. If a row turns red you have bought more than you meant to, so move the money to a role that is still empty."
+    ],
+    "list": []
+   },
+   {
+    "h": "Example",
+    "p": [
+     "A plan might set two local fast bowlers at Rs 2 crore each and one overseas all-rounder at Rs 6 crore. If the all-rounder goes to a rival at Rs 9 crore, you can raise another slot or wait for the next one."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "Does the planner stop me bidding?",
+    "No. It is a guide. You can always spend more than planned."
+   ],
+   [
+    "Is my plan saved?",
+    "Yes, in your browser on your device."
+   ],
+   [
+    "Do retained players appear in the plan?",
+    "No. They count in your squad totals but not in the plan, which covers auction buys only."
+   ]
+  ]
+ },
+ {
+  "slug": "playing-xi-builder",
+  "title": "Build your PSL playing XI: formats and tips",
+  "h1": "Building your playing XI",
+  "description": "Choose a format, auto pick or hand pick your PSL playing eleven and check overseas limits and squad strength.",
+  "intro": "Open \"My XI\" at any time to turn your squad into a team sheet.",
+  "sections": [
+   {
+    "h": "Choose a format",
+    "p": [
+     "Set how many batters, wicketkeepers, all-rounders, spinners and fast bowlers you want. The total is eleven."
+    ],
+    "list": [
+     "Balanced",
+     "Batting heavy",
+     "Bowling heavy",
+     "All-round"
+    ]
+   },
+   {
+    "h": "Pick your players",
+    "p": [
+     "Press \"Auto pick best XI\" to fill the places from your squad, or tap a place on the ground and choose a player yourself. Tap two places to swap them.",
+     "If your squad is short of a role, the place stays empty so you can see what to buy."
+    ],
+    "list": []
+   },
+   {
+    "h": "The checks",
+    "p": [
+     "The builder shows whether you have a wicketkeeper, enough bowling options and no more than four overseas players, plus a rating out of 100 and simple strength bars."
+    ],
+    "list": []
+   },
+   {
+    "h": "A good eleven",
+    "p": [
+     "Aim for two strong openers, a steady middle order, at least five bowling options and a keeper you trust."
+    ],
+    "list": []
+   },
+   {
+    "h": "Picking a format for your squad",
+    "p": [
+     "Choose the shape that suits the players you own, not the one you wished for."
+    ],
+    "list": [
+     "Many strong batters: try Batting heavy.",
+     "A deep bowling attack: try Bowling heavy.",
+     "Several all-rounders: try All-round for more options."
+    ]
+   },
+   {
+    "h": "Overseas choices",
+    "p": [
+     "Only four overseas players fit in the eleven. When you have more, keep the ones whose role is hardest to replace with a local player."
+    ],
+    "list": []
+   },
+   {
+    "h": "Batting order",
+    "p": [
+     "Places are grouped by role, from batters down to bowlers. Tap two places to swap them until the order looks right. Your choice is saved on this device, so you can refine it as the auction goes on."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "Does my XI change the auction?",
+    "No. It is for you. It does not alter bids, purses or the game's rating."
+   ],
+   [
+    "How do I open it?",
+    "Tap the \"My XI\" button beside your purse."
+   ],
+   [
+    "Why is a place left empty?",
+    "Your squad has no unused player of that role who fits the overseas limit. Buy one, or place someone else there yourself."
+   ]
+  ]
+ },
+ {
+  "slug": "player-pool-watchlist-and-auto-finish",
+  "title": "Player pool, watchlist and auto-finish explained",
+  "h1": "Player pool, watchlist and auto-finish",
+  "description": "Search the PSL auction player pool, filter by role and base price, star players and auto-finish sets.",
+  "intro": "You do not have to bid on every lot to stay in control.",
+  "sections": [
+   {
+    "h": "Search the pool",
+    "p": [
+     "Open \"Player pool, sold and watchlist\" under the auction view. Search by name, or filter by role, overseas or local, and base price.",
+     "The Sold tab lists what every player went for."
+    ],
+    "list": []
+   },
+   {
+    "h": "The watchlist",
+    "p": [
+     "Tap the star beside a player to watch them. Auto-finish pauses when a watched player comes up, so you never miss your target."
+    ],
+    "list": []
+   },
+   {
+    "h": "Auto-finish",
+    "p": [
+     "\"Auto-finish this set\" completes the lots at the current base price. \"Auto-finish auction\" runs to the end. In both, the computer bids for every team, including yours."
+    ],
+    "list": [
+     "Star your targets first.",
+     "Check your purse and roles before you use it.",
+     "Finishing the whole auction cannot be undone, except by starting again."
+    ]
+   },
+   {
+    "h": "Finding targets quickly",
+    "p": [
+     "Combine filters to answer a precise question, such as which local spinners remain at a base price of Rs 1.1 crore. Then star the ones you want."
+    ],
+    "list": []
+   },
+   {
+    "h": "Using the sold list",
+    "p": [
+     "The sold list shows prices paid so far. It helps you judge the market: if keepers are going high, expect to pay more for the next one, or wait for the unsold round."
+    ],
+    "list": []
+   },
+   {
+    "h": "A safe way to speed up",
+    "p": [
+     "Many players auto-finish the parts of the auction they do not care about."
+    ],
+    "list": [
+     "Star every target.",
+     "Auto-finish the current set.",
+     "Take over again when the watchlist pause appears."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "Will auto-finish buy players for me?",
+    "Yes. It bids for your team too, within the squad and purse limits."
+   ],
+   [
+    "How do I remove a player from the watchlist?",
+    "Tap the star again."
+   ],
+   [
+    "Does auto-finish follow my planner?",
+    "No. The planner is only your guide. Auto-finish uses the computer's own judgement."
+   ]
+  ]
+ },
+ {
+  "slug": "3d-auction-room",
+  "title": "The 3D PSL auction room: camera views and performance",
+  "h1": "The 3D auction room",
+  "description": "Camera views, live screens, bidding paddles and performance settings in the PSL mock auction 3D room.",
+  "intro": "The auction takes place in a 3D hall with a big screen, team tables and an auctioneer.",
+  "sections": [
+   {
+    "h": "What you see",
+    "p": [
+     "The big screen shows the player, base price, current bid and leading team. Side screens show purses and the players sold and next. The leading team raises its paddle."
+    ],
+    "list": []
+   },
+   {
+    "h": "Camera views",
+    "p": [
+     "Open the Camera button."
+    ],
+    "list": [
+     "Auto: moves like a TV broadcast and follows the bidding.",
+     "My seat: the view from your table.",
+     "Stage: faces the big screen.",
+     "Top: looks down on the room.",
+     "Drag to look around. Phones may also offer \"Tilt to look\", and supported headsets \"Enter VR\"."
+    ]
+   },
+   {
+    "h": "If it runs slowly",
+    "p": [
+     "The room lowers its quality by itself on slower phones. You can also open the menu and choose \"Turn 3D off\". The auction works the same without it."
+    ],
+    "list": []
+   },
+   {
+    "h": "About the people",
+    "p": [
+     "The figures are generic characters, not real owners or officials."
+    ],
+    "list": []
+   },
+   {
+    "h": "Following the auction on screen",
+    "p": [
+     "The card at the bottom of the view names the player on the block and the current bid, and the bar below shows how many lots are sold, unsold and still to go.",
+     "Use full screen for the largest view. Your bid buttons stay in place."
+    ],
+    "list": []
+   },
+   {
+    "h": "Getting the best from your device",
+    "p": [
+     "A recent phone or computer runs the room smoothly. Older devices may take a few seconds to load the people."
+    ],
+    "list": [
+     "Close other heavy apps or tabs.",
+     "Keep the browser up to date.",
+     "Switch 3D off to save battery."
+    ]
+   },
+   {
+    "h": "Auto camera",
+    "p": [
+     "In Auto, the camera cuts between wide shots, the auctioneer, the screen and the team that has just bid, much like a broadcast. Drag the view and it waits a few seconds before moving again."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "Does the 3D room use mobile data?",
+    "It downloads a few megabytes of models the first time."
+   ],
+   [
+    "Is the game different with 3D off?",
+    "No. Only the view changes."
+   ],
+   [
+    "Why do I see a picture instead of the room?",
+    "3D is turned off, or your browser cannot run it. The auction still works fully."
+   ]
+  ]
+ },
+ {
+  "slug": "squad-rating-and-share-card",
+  "title": "PSL squad rating, best XI and share card",
+  "h1": "Rating, results and sharing",
+  "description": "How the PSL mock auction squad rating works, and how to share your best XI card on WhatsApp or download it.",
+  "intro": "When the last lot is done you get a verdict on your squad.",
+  "sections": [
+   {
+    "h": "The rating",
+    "p": [
+     "The score out of 100 is a rough guide based on the prices of your best eleven. It is reduced if that eleven has fewer than five bowling options or no wicketkeeper.",
+     "It is for fun, and it is not a prediction of matches."
+    ],
+    "list": []
+   },
+   {
+    "h": "What the results show",
+    "p": [
+     "Your best XI on the ground, the bench, and standings that compare all eight teams. You can also build your own eleven."
+    ],
+    "list": []
+   },
+   {
+    "h": "Share your squad",
+    "p": [
+     "A share card shows your team, rating and players."
+    ],
+    "list": [
+     "Download saves the picture.",
+     "WhatsApp opens a message you can send.",
+     "Share image appears on devices that can share pictures."
+    ]
+   },
+   {
+    "h": "Raising your rating",
+    "p": [
+     "The rating rewards an expensive, complete eleven."
+    ],
+    "list": [
+     "Make sure there is a wicketkeeper.",
+     "Keep at least five bowling options.",
+     "Spend the purse rather than leaving it unused."
+    ]
+   },
+   {
+    "h": "Comparing with rivals",
+    "p": [
+     "The final standings rank all eight squads by the same measure, and the squad cards let you compare your team with any rival side by side."
+    ],
+    "list": []
+   },
+   {
+    "h": "Sharing tips",
+    "p": [
+     "Send the card to friends and challenge them to beat your score with the same team. Each auction plays out differently, so no two results need be alike."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "Why is my rating low?",
+    "Usually because the eleven is inexpensive, lacks bowlers or has no keeper."
+   ],
+   [
+    "Can I play again?",
+    "Yes. Press \"Start again\" to run a new auction."
+   ],
+   [
+    "Is the share card saved on a server?",
+    "No. It is made on your device."
+   ]
+  ]
+ },
+ {
+  "slug": "saving-and-phone-tips",
+  "title": "Saving your auction and playing on a phone",
+  "h1": "Saving and playing on your phone",
+  "description": "How the PSL mock auction saves your progress, and tips for playing smoothly on a mobile phone.",
+  "intro": "You can stop and come back, and the whole game works on a phone.",
+  "sections": [
+   {
+    "h": "Saving",
+    "p": [
+     "Your auction, XI, planner and settings are saved in your browser. Close the page and return on the same device to continue.",
+     "Clearing browser data, or using a private window, removes the save."
+    ],
+    "list": []
+   },
+   {
+    "h": "Starting over",
+    "p": [
+     "Open the menu in the auction room and choose \"Start over\". The game asks you to confirm, because this cannot be undone."
+    ],
+    "list": []
+   },
+   {
+    "h": "On a phone",
+    "p": [
+     "The buttons stay at the bottom within reach."
+    ],
+    "list": [
+     "Tap the four boxes under the view for purse, planner, sold list and stats.",
+     "Close the bid panel for a bigger view.",
+     "Turn 3D off if the phone gets warm."
+    ]
+   },
+   {
+    "h": "What is saved",
+    "p": [
+     "Your progress is kept after each action."
+    ],
+    "list": [
+     "The auction itself: squads, purses, sold players and the next lot.",
+     "Your playing XI and planner budgets.",
+     "Sound, bid panel and 3D settings."
+    ]
+   },
+   {
+    "h": "If something looks wrong",
+    "p": [
+     "Reload the page first; your auction is kept. If the page still misbehaves, start over from the menu, and tell us what happened through the Contact page."
+    ],
+    "list": []
+   },
+   {
+    "h": "Playing one-handed",
+    "p": [
+     "Bid, Pass and the jump buttons sit at the bottom of a phone screen. Panels open from the bottom too and close with the cross or by tapping outside."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "Can I move my auction to another device?",
+    "Not at the moment. The save stays on the device you used."
+   ],
+   [
+    "Do I need to install an app?",
+    "No. It runs in the browser."
+   ],
+   [
+    "Will an update erase my auction?",
+    "It should not. The save is read again when the site is updated."
+   ]
+  ]
+ }
+]

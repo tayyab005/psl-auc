@@ -1,12 +1,15 @@
 import {teams,getPlayers} from '../../../lib/data';
 import {ROLES,PlayerCard,money,crest} from '../../../components/cards';
+import JsonLd from '../../../components/JsonLd';
+import {siteUrl} from '../../../lib/site';
 export const dynamicParams=false;export const revalidate=60;
 export const generateStaticParams=()=>teams.map(t=>({slug:t.slug}));
-export const generateMetadata=async({params})=>{const {slug}=await params,t=teams.find(x=>x.slug==slug);return{title:`${t.name} Squad 2027 - Mock Auction`,description:`${t.name} direct signings and 2026 squad for the PSL 12 mock auction.`}};
+export const generateMetadata=async({params})=>{const {slug}=await params,t=teams.find(x=>x.slug==slug);return{title:`${t.name} PSL 12: direct signings and squad | PSL Fan Zone`,description:`${t.name} direct signings for PSL 12 (2027) and the 2026 squad with roles and prices.`,alternates:{canonical:`/team/${t.slug}`}}};
 export default async function P({params}){
   const {slug}=await params,t=teams.find(x=>x.slug==slug),all=(await getPlayers()).filter(p=>p.Team2026==t.name).sort((a,b)=>b.LastPSLPrice-a.LastPSLPrice);
   const spend=t.direct.reduce((n,d)=>n+d.price,0),other=all.filter(p=>!ROLES.some(([r])=>r===p.Role));
   return <div style={{'--team':t.color}}>
+    <JsonLd data={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Home','/'],['Teams','/teams'],[t.name,`/team/${t.slug}`]].map(([name,u],i)=>({'@type':'ListItem',position:i+1,name,item:siteUrl+u}))}}/>
     <header className="th"><a className="th-back" href="/teams">← All teams</a><img src={crest(t.name)} alt=""/><h1>{t.name}</h1>
       <div className="th-stats"><div><b>{all.length}</b><small>2026 squad</small></div><div><b>{all.filter(p=>p.Overseas==='Yes').length}</b><small>Overseas</small></div><div><b>{money(spend)}</b><small>Direct signings</small></div></div></header>
     <h2 className="sec">Direct signings</h2>
