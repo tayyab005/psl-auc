@@ -1,6 +1,6 @@
 import {teams} from '../../lib/data';
 import {money,crest} from '../../components/cards';
-export const metadata={title:'PSL 12 Retention Tracker',description:'Direct signings announced by each PSL team for 2027.'};
+export const metadata={title:'PSL 12 Retention Tracker: direct signings by team | PSL Fan Zone',description:'PSL 12 (2027) direct signings, spend and places left for all eight teams.',alternates:{canonical:'/retention-tracker'}};
 export default function R(){
   const rows=teams.map(t=>({...t,spend:t.direct.reduce((n,d)=>n+d.price,0)})),top=Math.max(...rows.map(t=>t.spend),1);
   return <><header className="ph"><h1>Retention tracker</h1><p>Direct signings announced for 2027. Each team has 7 places for retentions and signings, with at most 4 retained.</p></header>

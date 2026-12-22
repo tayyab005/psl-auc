@@ -8,7 +8,8 @@ export default function Privacy(){return <Page title="Privacy policy" updated="2
   <h2>Services that receive technical data</h2>
   <ul><li><b>Hosting (Vercel):</b> like any web host, it processes your IP address, browser type and the pages requested to deliver and protect the site.</li><li><b>Google Fonts:</b> your browser loads fonts from Google, which receives your IP address.</li></ul>
   <h2>Analytics and advertising</h2>
-  <p>We do not currently use analytics or show ads. If we add them, we will update this page first and ask for consent where the law requires it.</p>
+  <p>We may use Google Analytics to count visits and see which pages are used. It loads only if you press Accept in the banner, and Google then sets cookies and receives technical data such as your IP address. To withdraw consent, clear this site's data in your browser.</p>
+  <p>We do not currently show ads. If we add them, we will update this page first.</p>
   <h2>If you email us</h2>
   <p>We use your address and message only to reply.</p>
   <h2>Children</h2>

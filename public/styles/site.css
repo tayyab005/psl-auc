@@ -69,3 +69,9 @@ html body .doc a.doc-btn{display:inline-block;margin-right:14px;padding:12px 22p
 .site-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:20px auto 0;padding:14px 12px calc(86px + env(safe-area-inset-bottom,0px));max-width:720px;border-top:1px solid rgba(255,255,255,.1)}
 .site-foot a{display:flex;align-items:center;min-height:40px;padding:0 10px;font-size:13px;color:#94A3B8;text-decoration:none}.site-foot a:hover{color:#22E584}
 @media(min-width:701px){.site-foot{padding-bottom:20px}}
+
+.news-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin:0 0 20px}
+.news-card{display:block;padding:16px;border-radius:18px;background:#000;border:1px solid rgba(34,229,132,.3);text-decoration:none;color:#cbd5e1}
+.news-card time{font-size:11px;color:#d6aa5a}html body .news-card h2,html body .news-card h3{margin:6px 0;font:800 1.1rem var(--head);color:#fff}
+.news-card p{margin:0 0 8px;font-size:13px}.news-card span{font-weight:700;font-size:13px;color:#22E584}
+@media(max-width:999px){html body .pro-nav a.nav-wide{display:none}}

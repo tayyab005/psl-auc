@@ -1,0 +1,10 @@
+[
+ {"slug":"psl-12-mock-auction-now-open","title":"PSL 12 mock auction is open: build your own squad","date":"2026-12-22","draft":false,
+  "summary":"Pick one of eight teams, keep your players and bid against seven computer teams in the free PSL Fan Zone mock auction.",
+  "body":["PSL Fan Zone's free PSL 12 mock auction lets you run a franchise from retentions to the final player.","Choose one of eight teams, decide which players to keep, then bid against seven computer-run teams. A planner tracks your budget for every slot, and you can pick your playing XI as your squad grows.","When the auction ends you get a squad rating, a best XI and a card you can share.","This is a fan-made simulation. Its bids and results are not real and have no link to the official auction."],
+  "sources":[]},
+ {"slug":"psl-12-direct-signings-list","title":"PSL 12 direct signings: the list by team","date":"2026-12-22","draft":true,
+  "summary":"Direct signings for PSL 12 (2027), team by team, with prices.",
+  "body":["Draft: confirm every name and price against an official announcement, add the source links below, then set draft to false."],
+  "signings":true,"sources":[]}
+]

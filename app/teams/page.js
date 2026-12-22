@@ -1,7 +1,7 @@
 import {teams,getPlayers} from '../../lib/data';
 import {ROLES} from '../../components/cards';
 import TeamCards from './TeamCards';
-export const metadata={title:'PSL Teams 2027',description:'All 8 PSL teams, their squads and direct signings.'};
+export const metadata={title:'PSL 12 Teams: squads and direct signings | PSL Fan Zone',description:'All 8 PSL teams for PSL 12 (2027): squads by role, overseas players and direct signings.',alternates:{canonical:'/teams'}};
 export const revalidate=60;
 export default async function T(){
   const all=await getPlayers();
