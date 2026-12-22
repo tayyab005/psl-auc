@@ -11,6 +11,9 @@ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(slots))}catch(e){}}
 const count=k=>(plan[k]||{}).q||0;
 function places(r,side){const k=r+'_'+side,list=slots[k]||(slots[k]=[]);while(list.length<count(k))list.push(0);list.length=count(k);return list}
 const total=r=>[...places(r,'l'),...places(r,'o')].reduce((a,b)=>a+b,0);
+// plans saved before slot budgets existed have only a role total: share it across the slots
+function adopt(r){const saved=plan['$'+r]||0,list=[['l',places(r,'l')],['o',places(r,'o')]],n=list[0][1].length+list[1][1].length;
+  if(!saved||!n||total(r))return;let left=saved,k=n;list.forEach(([,a])=>a.forEach((_,i)=>{a[i]=Math.round(left/k);left-=a[i];k--}));store()}
 window.slotStep=(r,side,d)=>{const y=scrollY;pq(r+'_'+side,d);places(r,side);store();pbi(r,total(r)/100);scrollTo(0,y)};
 window.slotSet=(r,side,i,lakh)=>{const list=places(r,side);list[i]=Math.max(0,Math.round(lakh)||0);store();pbi(r,total(r)/100)};
 window.slotAdd=(r,side,i,d)=>window.slotSet(r,side,i,places(r,side)[i]+d);
@@ -21,10 +24,11 @@ function data(){
   const role=p=>p.role||X[p.n];
   const bought=p=>p.how!=='Direct'&&p.how!=='Retained';
   const rows=PR.map(([r,name])=>{
+    adopt(r);
     const mine=sq.filter(p=>role(p)===r),buys=mine.filter(bought);
     return{r,name,players:mine,buysL:buys.filter(p=>!p.o),buysO:buys.filter(p=>p.o),
       planL:count(r+'_l'),planO:count(r+'_o'),
-      budget:total(r),spent:buys.reduce((a,p)=>a+p.p,0)};
+      budget:total(r)||plan['$'+r]||0,spent:buys.reduce((a,p)=>a+p.p,0)};
   });
   return{sq,purse,rows};
 }

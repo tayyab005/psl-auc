@@ -46,7 +46,7 @@ function makeStage(){
     else if('gyro' in b.dataset){b.classList.toggle('on',await arena.gyro())}
     else if('vr' in b.dataset)arena.enterVR();
     else if('flat' in b.dataset){flat=!flat;try{localStorage.setItem('psl12-3d',flat?'off':'')}catch(e){}
-      stageEl=null;document.querySelector('.s5-wrap')?.closest('.pro-lot')?.removeAttribute('data-s5');document.querySelector('.s5-wrap')?.remove();build()}
+      stageEl=null;draw()}
     else if(b.classList.contains('full')){const on=document.body.classList.toggle('s5-full');b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Leave full screen':'Full screen')}
     else if(b.classList.contains('more')){const m=s.querySelector('.s5-menu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)}
   });
