@@ -58,3 +58,14 @@ html body a.btn{display:flex;align-items:center;justify-content:center;max-width
 .rt li em{font:800 13px var(--head);font-style:normal;white-space:nowrap}.rt li.open{background:none;border:1px dashed rgba(255,255,255,.18);color:#94A3B8;font-size:11px}
 @keyframes s-rise{from{opacity:0;transform:translateY(18px)}}@keyframes s-float{50%{transform:translateY(-8px) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.tc,.th>img{animation:none}.tc-in{transition:none}}
+
+/* information pages and the links at the foot of every page */
+.doc{max-width:720px;margin:18px auto 28px;color:#cbd5e1;font-size:15px;line-height:1.7}
+html body .doc h1{margin:0 0 8px;font-size:clamp(2rem,8vw,3rem)}html body .doc h2{margin:22px 0 6px;font-size:1.15rem}
+.doc a{color:#22E584}.doc ul{padding-left:20px}.doc-date{margin:0 0 12px;font-size:12px;color:#94A3B8}
+.doc-mail a{display:inline-block;padding:12px 18px;border-radius:14px;font:700 1.1rem var(--head);background:#07100c;border:1px solid rgba(34,229,132,.45);text-decoration:none;word-break:break-all}
+.doc-404{text-align:center}.doc-big{margin:30px 0 0;font:900 5rem/1 var(--head);color:#d6aa5a}
+html body .doc a.doc-btn{display:inline-block;margin-right:14px;padding:12px 22px;border-radius:14px;font:800 14px var(--head);color:#03120C;background:#22E584;text-decoration:none}
+.site-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:20px auto 0;padding:14px 12px calc(86px + env(safe-area-inset-bottom,0px));max-width:720px;border-top:1px solid rgba(255,255,255,.1)}
+.site-foot a{display:flex;align-items:center;min-height:40px;padding:0 10px;font-size:13px;color:#94A3B8;text-decoration:none}.site-foot a:hover{color:#22E584}
+@media(min-width:701px){.site-foot{padding-bottom:20px}}
