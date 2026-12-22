@@ -112,6 +112,23 @@ function show(){
   else popBody.replaceChildren(...(planner?[planner]:[]));
   popBody.scrollTop=y;
 }
+// wide screens: purse and planner on the left, sold, stats and purse race on the right
+function miniPlan(){
+  const sq=teams[me].sq,bought=p=>p.how!=='Direct'&&p.how!=='Retained';
+  const rows=PR.map(([r,n])=>{const got=sq.filter(p=>(p.role||X[p.n])===r&&bought(p)).length,want=((plan[r+'_l']||{}).q||0)+((plan[r+'_o']||{}).q||0),b=plan['$'+r]||0;
+    return `<tr class="${want&&got>want?'over':''}"><th>${n}</th><td>${got}/${want}</td><td>${b?$(b):'-'}</td></tr>`}).join('');
+  return `<h4>My planner</h4><table class="s5-mini"><thead><tr><th></th><th>Bought / plan</th><th>Budget</th></tr></thead><tbody>${rows}</tbody></table><button type="button" class="s5-open">Open planner</button>`;
+}
+// each side column keeps its place when the game redraws; phones never build them
+const wide=matchMedia('(min-width:1000px)'),sideAt={left:0,right:0};
+wide.addEventListener('change',()=>{if(document.body.classList.contains('s5'))draw()});
+document.addEventListener('scroll',e=>{const c=e.target.classList;if(c?.contains('s5-aside'))sideAt[c.contains('left')?'left':'right']=e.target.scrollTop},true);
+function sides(){
+  const left=el(`<aside class="s5-aside left"><h4>Purse left</h4>${purseList()}${miniPlan()}</aside>`),right=el(`<aside class="s5-aside right">${feedList()}</aside>`);
+  right.append(statsBox());
+  left.querySelector('.s5-open').addEventListener('click',()=>open('plan'));
+  return[left,right];
+}
 function paintTiles(){
   const t=teams[me],n=Object.entries(plan).reduce((a,[k,v])=>a+(/_[lo]$/.test(k)?v.q||0:0),0),last=sold[sold.length-1];
   const text={purse:[$(t.purse),'all 8 teams'],plan:[n+' slot'+(n===1?'':'s'),'planned'],feed:[last?(last[1]==null?'Unsold':$(last[2])):queue.length+' left',last?last[0]:'no sale yet'],stats:[t.sq.length+'/20',t.sq.filter(p=>p.o).length+' overseas']};
@@ -179,6 +196,7 @@ function build(){
   paint();
   planner=app.querySelector('#sp');planner?.remove();
   paintTiles();paintProgress();show();
+  if(wide.matches){const[l,r]=sides(),at={...sideAt};wrap.append(l,r);l.scrollTop=at.left;r.scrollTop=at.right}
   queueMicrotask(fold); // after the pool and squads screens have drawn
   watcher?.disconnect();
   watcher=new IntersectionObserver(([e])=>document.body.classList.toggle('s5-scrolled',!e.isIntersecting&&e.boundingClientRect.top<0));

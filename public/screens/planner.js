@@ -89,12 +89,15 @@ function render(){
   </section>`;
 }
 
+// the desktop planner column scrolls by itself: keep its place when the game redraws
+let columnAt=0;
+document.addEventListener('scroll',e=>{if(e.target.classList?.contains('s4-plan'))columnAt=e.target.scrollTop},true);
 function build(){
   if(typeof me==='undefined'||me===null)return;
   const original=[...app.querySelectorAll('details')].find(d=>d.querySelector(':scope>summary')?.textContent.trim()==='Squad plan');
   const slot=app.querySelector('.s4-plan');
   if(slot){ // screen 4: always visible, also before retentions are confirmed
-    if(!slot.firstChild)slot.append(el(render()));
+    if(!slot.firstChild){slot.append(el(render()));const at=columnAt;queueMicrotask(()=>slot.scrollTop=at)}
     original?.remove();
   }else if(original)original.replaceWith(el(render()));
 }
