@@ -17,7 +17,7 @@ html body .sp-card h4{flex:1;margin:0;font:700 .95rem var(--head);color:#fff}
 .sp-card header .ico{width:26px;height:26px}
 .sp-names{display:flex;flex-wrap:wrap;gap:4px;min-height:22px;margin:6px 0 4px}
 .sp-names>span{padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.08);font-size:11px;color:#e2e8f0;white-space:nowrap}
-.sp-names em{font-size:11px;font-style:normal;color:#64748b}
+.sp-names em{font-size:11px;font-style:normal;color:#94A3B8}
 .sp-line{display:flex;align-items:center;gap:8px;min-height:40px;border-top:1px solid rgba(255,255,255,.07)}
 .sp-lab{flex:0 0 62px;font-size:12px;color:#94A3B8}
 .sp-count{flex:1;font:600 13px var(--head);color:#94A3B8;font-variant-numeric:tabular-nums}.sp-count b{font-size:16px;color:#fff}
@@ -48,7 +48,7 @@ html body .sp h5{margin:8px 0 6px;font:800 10px var(--head);letter-spacing:.14em
 .sp-slot{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:5px 6px;border-radius:10px;background:#0d1d15;border-left:3px solid #26382f}
 .sp-slot.over{border-left-color:#f87171}.sp-slot.under{border-left-color:#22E584}.sp-slot.met{border-left-color:#fff}
 .sp-num{flex:none;width:22px;font:800 11px var(--head);color:#d6aa5a}
-.sp-who{flex:1;min-width:0}.sp-who b{display:block;font:700 11px var(--head);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sp-who small{display:block;font-size:9.5px;color:#94A3B8}.sp-who em{font-size:11px;font-style:normal;color:#64748b}
+.sp-who{flex:1;min-width:0}.sp-who b{display:block;font:700 11px var(--head);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sp-who small{display:block;font-size:9.5px;color:#94A3B8}.sp-who em{font-size:11px;font-style:normal;color:#94A3B8}
 html body.pro-auction .sp-slot label{display:flex;flex:none;align-items:center;gap:3px;min-height:0;font-size:11px;color:#94A3B8}
 html body.pro-auction .sp-slot input[type=number]{width:52px}
 html body.pro-auction .sp-slot .sp-btn::after{inset:-4px -2px}

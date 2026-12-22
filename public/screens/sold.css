@@ -24,7 +24,7 @@
 .s6-back{margin:4px 0;color:#94A3B8}
 .s6-tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:6px;animation:s6-card .5s 1.5s both}
 .s6-tally div{padding:8px 4px;border-radius:14px;background:rgba(0,0,0,.75);border:1px solid rgba(34,229,132,.4)}.s6-tally small{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}
-.s6-tally b{font:800 1rem var(--head);color:#fff}.s6-tally s{display:block;font-size:11px;color:#64748b}
+.s6-tally b{font:800 1rem var(--head);color:#fff}.s6-tally s{display:block;font-size:11px;color:#94A3B8}
 #s6 .bit{position:absolute;top:-20px;width:9px;height:16px;border-radius:2px;animation:s6-fall linear both}
 @keyframes s6-in{from{opacity:0}}@keyframes s6-out{to{opacity:0}}@keyframes s6-spin{to{transform:rotate(360deg)}}
 @keyframes s6-hit{0%{transform:rotate(60deg)}55%{transform:rotate(68deg)}100%{transform:rotate(-14deg)}}
