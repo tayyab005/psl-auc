@@ -1,6 +1,6 @@
 /* Google Analytics, only after the visitor accepts. Put the Measurement ID below to switch it on. */
 (()=>{
-const GA_ID=''; // e.g. 'G-XXXXXXXXXX'
+const GA_ID='G-PLEYXK8RJ6';
 if(!GA_ID)return;
 const KEY='psl-consent';
 let choice;try{choice=localStorage.getItem(KEY)}catch(e){}
