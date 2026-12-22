@@ -6,7 +6,8 @@ const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();ret
 const slug=n=>n.toLowerCase().replace(/ /g,'-');
 const role=p=>p.role||X[p.n]||'?';
 const ICON={B:'bat',K:'gloves',A:'allrounder',F:'ball',S:'spin'};
-const CUP={'Islamabad United':'iu','Karachi Kings':'kk','Lahore Qalandars':'lq','Multan Sultans':'ms','Peshawar Zalmi':'pz','Quetta Gladiators':'qg'};
+// each champion shows the trophy from its latest title season
+const CUP={'Islamabad United':'s9','Karachi Kings':'s5','Lahore Qalandars':'s10','Multan Sultans':'s6','Peshawar Zalmi':'s11','Quetta Gladiators':'s4'};
 const rnd=i=>{const v=Math.sin(i*91.7)*43758.5453;return v-Math.floor(v)}; // never Math.random: the AI uses it
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mode='best',cardUrl='',cardBlob=null,drawn=0,revealed=false;
