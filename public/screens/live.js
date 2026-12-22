@@ -15,7 +15,7 @@ function makeStage(){
   const s=el(`<div class="s5-stage">
     <div class="s5-view"></div>
     <div class="s5-top"><span class="live">LIVE</span><span class="left"></span><button type="button" class="s5-icon full" aria-label="Full screen">⛶</button><button type="button" class="s5-icon more" aria-label="Menu" aria-expanded="false">⋯</button><div class="s5-menu" hidden></div></div>
-    <div class="s5-cams" role="group" aria-label="Camera">${[['tv','TV'],['seat','My seat'],['stage','Stage'],['top','Top']].map(([k,l])=>`<button type="button" data-view="${k}">${l}</button>`).join('')}<button type="button" data-gyro hidden>Tilt to look</button><button type="button" data-vr hidden>Enter VR</button></div>
+    <div class="s5-cams" role="group" aria-label="Camera">${[['tv','Auto'],['seat','My seat'],['stage','Stage'],['top','Top']].map(([k,l])=>`<button type="button" data-view="${k}">${l}</button>`).join('')}<button type="button" data-gyro hidden>Tilt to look</button><button type="button" data-vr hidden>Enter VR</button></div>
     <p class="s5-hint">Drag to look around</p>
     <div class="s5-draw"><button type="button" data-drawer="purse">Purse</button><button type="button" data-drawer="feed">Sold · Next</button></div>
     <div class="s5-lower"><div class="s5-who"><span class="s5-star"></span><div><b></b><small></small></div></div><div class="s5-price"><small></small><b></b><em></em></div></div>
