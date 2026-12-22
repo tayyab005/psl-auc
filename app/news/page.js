@@ -1,5 +1,5 @@
 import {articles,niceDate} from '../../lib/news';
-export const metadata={title:'PSL 12 News: signings, retentions and dates | PSL Fan Zone',description:'PSL 12 news for fans: direct signings, retentions, auction dates and announcements.',alternates:{canonical:'/news'}};
+export const metadata={title:'PSL 12 News: signings, retentions and dates | PSL Fan Zone',description:'PSL 12 news for fans: direct signings, retentions, auction dates and announcements.',alternates:{canonical:'/news',types:{'application/rss+xml':'/news/feed.xml'}}};
 export default function News(){return <>
   <header className="ph"><h1>PSL news</h1><p>Signings, retentions, dates and announcements.</p></header>
   <div className="news-list">{articles.map(a=><a key={a.slug} className="news-card" href={`/news/${a.slug}`}><time dateTime={a.date}>{niceDate(a.date)}</time><h2>{a.title}</h2><p>{a.summary}</p><span>Read →</span></a>)}

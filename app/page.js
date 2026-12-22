@@ -10,7 +10,7 @@ const champions=[[1,2016,'iu','islamabad-united'],[2,2017,'pz','peshawar-zalmi']
 const disclaimer='Disclaimer: PSL Fan Zone is an unofficial, fan-made community project and simulation tool. It is not affiliated with, endorsed by, or connected to the Pakistan Cricket Board (PCB), the Pakistan Super League (PSL), or any PSL franchises. All player names, team names, and related references belong to their respective owners and are used solely for informational and entertainment purposes.';
 export default function H(){const code=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
 return<>
-<JsonLd data={{'@context':'https://schema.org','@type':'WebSite',name:'PSL Fan Zone',url:siteUrl}}/>
+<JsonLd data={{'@context':'https://schema.org','@graph':[{'@type':'WebSite',name:'PSL Fan Zone',url:siteUrl},{'@type':'Organization',name:'PSL Fan Zone',url:siteUrl,logo:siteUrl+'/apple-touch-icon.png',email:'zonepslfan@gmail.com'}]}}/>
 <section className="hx">
  <div className="hx-scene" aria-hidden="true">{Array.from({length:14},(_,i)=><i key={i} style={{left:`${(i*37)%96+2}%`,top:`${48+(i*13)%18}%`,animationDelay:`${(i*.73)%5}s`}}/>)}</div>
  <p className="hx-brand">PSL <b>Fan Zone</b></p>
