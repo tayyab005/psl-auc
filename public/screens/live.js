@@ -22,7 +22,7 @@ function makeStage(){
     <div class="s5-view"></div>
     <div class="s5-tv" aria-live="off"></div>
     <ol class="s5-hist" aria-label="Bids on this player"></ol>
-    <div class="s5-top"><span class="live">LIVE</span><span class="left"></span><button type="button" class="s5-pause" aria-pressed="false" aria-label="Pause the bid timer">❚❚</button><button type="button" class="s5-icon full" aria-label="Full screen">⛶</button><button type="button" class="s5-icon more" aria-label="Menu" aria-expanded="false">⋯</button><div class="s5-menu" hidden></div></div>
+    <div class="s5-top"><span class="live">LIVE</span><span class="left"></span><button type="button" class="s5-findbtn" aria-label="Find a player">⌕</button><button type="button" class="s5-pause" aria-pressed="false" aria-label="Pause the bid timer" title="Keys: B bid · P pass · Space pause">❚❚</button><button type="button" class="s5-icon full" aria-label="Full screen">⛶</button><button type="button" class="s5-icon more" aria-label="Menu" aria-expanded="false">⋯</button><div class="s5-menu" hidden></div></div>
     <button type="button" class="s5-view-btn" aria-expanded="false">Camera</button><div class="s5-cams" role="group" aria-label="Camera">${[['tv','Auto'],['wide','All screens'],['seat','My seat'],['stage','Stage'],['top','Top']].map(([k,l])=>`<button type="button" data-view="${k}">${l}</button>`).join('')}<button type="button" data-gyro hidden>Tilt to look</button><button type="button" data-vr hidden>Enter VR</button></div>
     <p class="s5-hint">Drag to look around</p>
     <div class="s5-clock" aria-hidden="true"><small>Bid time</small><b></b><div><i></i></div></div>
@@ -51,6 +51,7 @@ function makeStage(){
     else if('flat' in b.dataset){flat=!flat;try{localStorage.setItem('psl12-3d',flat?'off':'')}catch(e){}
       stageEl=null;draw()}
     else if(b.classList.contains('s5-pause'))setPause(!held)
+    else if(b.classList.contains('s5-findbtn'))open('find')
     else if(b.classList.contains('full')){const on=document.body.classList.toggle('s5-full');b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Leave full screen':'Full screen')}
     else if(b.classList.contains('more')){const m=s.querySelector('.s5-menu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)}
   });
@@ -93,7 +94,7 @@ function statsBox(){
   </section>`);
 }
 
-const PANELS=[['purse','Purse left'],['plan','My planner'],['feed','Sold · Next'],['stats','My stats']];
+const PANELS=[['purse','Purse left'],['plan','My planner'],['feed','Sold · Next'],['stats','My stats'],['find','Find player']];
 const tiles=el(`<div class="s5-tabs">${PANELS.map(([k,l])=>`<button type="button" data-panel="${k}" aria-expanded="false"><span>${l}</span><b></b><small></small></button>`).join('')}</div>`);
 const pop=el('<div class="s5-pop" hidden><div class="s5-shade"></div><section role="dialog" aria-modal="false"><header><h3></h3><button type="button" class="s5-close" aria-label="Close">✕</button></header><div class="s5-popbody"></div></section></div>');
 document.body.append(pop);
@@ -109,6 +110,17 @@ tiles.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   else{tucked=!tucked;try{localStorage.setItem('psl12-btns',tucked?'off':'')}catch(x){}paintTuck()}});
 pop.addEventListener('click',e=>{if(e.target.closest('.s5-close,.s5-shade'))open(panel)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&panel)open(panel)});
+const finder=el('<div class="s5-find"><input type="search" placeholder="Type a player name" aria-label="Search for a player" autocomplete="off"><ol class="s5-side"></ol></div>');
+function paintFound(){
+  const q=finder.querySelector('input').value.trim().toLowerCase(),list=finder.querySelector('ol');
+  if(q.length<2){list.innerHTML='<li class="none">Type at least two letters.</li>';return}
+  const found=P.filter(p=>p.n.toLowerCase().includes(q)).slice(0,12);
+  list.innerHTML=found.map(p=>{const s=[...sold].reverse().find(x=>x[0]===p.n),held=teams.findIndex(t=>t.sq.some(x=>x.n===p.n)),at=queue.findIndex(x=>x.n===p.n);
+    const state=lot&&lot.n===p.n?'On the block now':held>=0?'With '+T[held][0]:at>=0?(at===0?'Up next':at+' lots before this one'):s?'Unsold':'Not in this auction';
+    return `<li><span><b>${p.n}${p.o?' ✈':''}</b><small>${RN[p.role]||'Role not listed'} · ${state}</small></span><button type="button" class="s5-watch" data-watch="${p.n.replace(/"/g,'&quot;')}" aria-pressed="${wl.includes(p.n)}" aria-label="Watch ${p.n}">${wl.includes(p.n)?'★':'☆'}</button></li>`}).join('')||'<li class="none">No player matches.</li>';
+}
+finder.querySelector('input').addEventListener('input',paintFound);
+finder.addEventListener('click',e=>{const b=e.target.closest('[data-watch]');if(b){wlt(b.dataset.watch);paintFound()}});
 const purseList=()=>`<ol class="s5-side">${teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.purse-a.t.purse).map(({t,i})=>`<li class="${i===me?'me':''} ${lot.who===i?'lead':''}" style="--team:${T[i][1]}"><img src="/home/${T[i][0].toLowerCase().replace(/ /g,'-')}.svg" alt=""><span><b>${T[i][0]}${i===me?' · you':''}</b><small>${t.sq.length}/20 · ✈ ${t.sq.filter(p=>p.o).length}</small></span><em>${$(t.purse)}</em></li>`).join('')}</ol>`;
 const feedList=()=>`<h4>Sold</h4><ol class="s5-side">${[...sold].reverse().slice(0,8).map(x=>`<li style="--team:${x[1]==null?'#475569':T[x[1]][1]}"><span><b>${x[0]}</b><small>${x[1]==null?'Unsold':T[x[1]][0]}</small></span><em>${x[1]==null?'-':$(x[2])}</em></li>`).join('')||'<li class="none">No player sold yet.</li>'}</ol><h4 class="next">Next up</h4><ol class="s5-side">${queue.slice(0,8).map(p=>`<li><span><b>${p.n}${p.o?' ✈':''}</b><small>${RN[p.role]||'Role not listed'}</small></span><em>${$(base(p.p))}</em></li>`).join('')||'<li class="none">Last lot.</li>'}</ol>`;
 function show(){
@@ -120,6 +132,7 @@ function show(){
   if(panel==='purse')popBody.innerHTML=purseList();
   else if(panel==='feed')popBody.innerHTML=feedList();
   else if(panel==='stats')popBody.replaceChildren(statsBox());
+  else if(panel==='find'){if(finder.parentNode!==popBody)popBody.replaceChildren(finder);paintFound()}
   else popBody.replaceChildren(...(planner?[planner]:[]));
   popBody.scrollTop=y;
 }
@@ -147,7 +160,7 @@ function sides(){
 }
 function paintTiles(){
   const t=teams[me],n=Object.entries(plan).reduce((a,[k,v])=>a+(/_[lo]$/.test(k)?v.q||0:0),0),last=sold[sold.length-1];
-  const text={purse:[$(t.purse),'all 8 teams'],plan:[n+' slot'+(n===1?'':'s'),'planned'],feed:[last?(last[1]==null?'Unsold':$(last[2])):queue.length+' left',last?last[0]:'no sale yet'],stats:[t.sq.length+'/20',t.sq.filter(p=>p.o).length+' overseas']};
+  const text={find:['Search','any player'],purse:[$(t.purse),'all 8 teams'],plan:[n+' slot'+(n===1?'':'s'),'planned'],feed:[last?(last[1]==null?'Unsold':$(last[2])):queue.length+' left',last?last[0]:'no sale yet'],stats:[t.sq.length+'/20',t.sq.filter(p=>p.o).length+' overseas']};
   tiles.querySelectorAll('[data-fold=".s8"] b').forEach(b=>b.textContent=queue.length+' left');tiles.querySelectorAll('[data-fold=".s9"] b').forEach(b=>b.textContent='8 teams');
   tiles.querySelectorAll('[data-panel]').forEach(b=>{const[v,note]=text[b.dataset.panel];b.querySelector('b').textContent=v;b.querySelector('small').textContent=note});
 }
@@ -188,11 +201,28 @@ function tickClock(){
   if(!paused&&!selling&&remain<=0&&lot){remain=BID_TIME;if(rival())log='';else sell();draw()}
 }
 setInterval(tickClock,100);
-const aprog=el('<div class="s5-aprog"><div><i></i><u></u></div><p></p></div>');
+// keyboard: B bids, P passes, space pauses
+addEventListener('keydown',e=>{
+  if(!document.body.classList.contains('s5')||panel||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  const xi=document.getElementById('pro-sheet');if(xi&&!xi.hidden)return;
+  if(e.target.closest?.('input,select,textarea,a,[contenteditable]'))return;
+  const k=e.key.toLowerCase(),press=s=>{const b=document.querySelector(s);if(b&&!b.disabled){e.preventDefault();b.click()}};
+  if(k==='b')press('#pro-dock button.k-bid');else if(k==='p')press('#pro-dock button.k-pass');
+  else if(k===' '){e.preventDefault();setPause(!held)}
+});
+const aprog=el('<div class="s5-aprog"><div><i></i><u></u></div><p></p><p class="s5-need" aria-live="polite"></p></div>');
+// a heads-up only: the same minimums the game reports at the end
+function paintNeed(){
+  const t=teams[me],n=t.sq.length,os=t.sq.filter(p=>p.o).length,need=[];
+  if(n<16)need.push(`${16-n} more players`);if(os<5)need.push(`${5-os} more foreign`);
+  if(!t.sq.some(p=>(p.role||X[p.n])==='K'))need.push('a wicketkeeper');
+  const spend=3650-(t.cap-t.purse);if(spend>0)need.push(`${$(spend)} more spending`);
+  const box=aprog.querySelector('.s5-need');box.textContent=need.length?'Still needed: '+need.join(' · '):'✓ Squad minimums met';box.classList.toggle('ok',!need.length);
+}
 function paintProgress(){
   const n=sold.filter(x=>x[1]!=null).length,u=sold.length-n,left=queue.length+1,total=sold.length+left;
   aprog.querySelector('i').style.width=n/total*100+'%';aprog.querySelector('u').style.width=u/total*100+'%';
-  aprog.querySelector('p').textContent=`Sold ${n} · Unsold ${u} · To go ${left}`;
+  aprog.querySelector('p:not(.s5-need)').textContent=`Sold ${n} · Unsold ${u} · To go ${left}`;
 }
 const crest=i=>`/home/${T[i][0].toLowerCase().replace(/ /g,'-')}.svg`;
 function paintTv(s,lead){
@@ -235,7 +265,7 @@ function build(){
   if(box.dataset.s5)return;
   box.dataset.s5=1;
   if(!stageEl||lastMe!==me){stageEl=makeStage();lastMe=me;view=firstView();panel='';paintCams()}
-  const wrap=el('<div class="s5-wrap"></div>');wrap.append(stageEl,aprog);box.prepend(wrap);if(wide.matches)wrap.append(tiles);else stageEl.append(tiles);
+  const wrap=el('<div class="s5-wrap"></div>');wrap.append(stageEl,aprog);paintNeed();box.prepend(wrap);if(wide.matches)wrap.append(tiles);else stageEl.append(tiles);
 
   // the watchlist star and the reset button keep their own handlers
   const star=box.querySelector('.pcard button.st');

@@ -288,3 +288,10 @@ html body.s5 table.s5-roles{display:table;width:100%;margin-top:8px;border-colla
 .s5-mytiles small{display:block;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8}.s5-mytiles b{display:block;font:700 .85rem var(--head);color:#fff;white-space:nowrap}
 .s5-mytiles .bad{border-color:#f87171;background:#220c0c}.s5-mytiles .bad b{color:#fca5a5}
 .s5-aside .s5-stats h3:first-of-type{margin-top:8px}
+
+.s5-need{margin:1px 0 0!important;font:700 10.5px var(--head)!important;color:#fbbf24!important;text-align:center}.s5-need.ok{color:#22E584!important}
+.s5-find input{width:100%;box-sizing:border-box;min-height:42px;margin:4px 0 8px;padding:0 12px;border-radius:12px;font-size:16px;color:#fff;background:#10261c;border:1px solid rgba(34,229,132,.4)}
+html body.pro-auction .s5-watch{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border:0;background:none;box-shadow:none;font-size:20px;color:#d6aa5a}
+@media(min-width:1000px){.s5-top .s5-findbtn{display:inline-block}}
+html body.s5.pro-auction .s5-top .s5-findbtn{width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;font-size:14px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.3);box-shadow:none;color:#fff}
+@media(max-width:999px){html body.s5 .s5-top .s5-findbtn{display:none}}

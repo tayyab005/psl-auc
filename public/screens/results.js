@@ -52,6 +52,17 @@ async function drawCard(box){
 }
 
 const shirt=(color,n)=>`<svg viewBox="0 0 48 46" aria-hidden="true"><path d="M15 3c2 4 16 4 18 0l13 8-5 10-6-3v24c0 2-20 3-22 0V18l-6 3-5-10z" fill="${color}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><text x="24" y="31" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Space Grotesk,Arial">${n}</text></svg>`;
+// best buy and biggest overpay compare what you paid with the player's previous fee
+function report(box){
+  const t=teams[me],buys=t.sq.filter(p=>p.how==='Auction').map(p=>({...p,was:(P.find(q=>q.n===p.n)||{}).p||p.p})).map(p=>({...p,x:p.p/p.was}));
+  const place=table().findIndex(r=>r.i===me)+1,short=t.sq.length<16||t.sq.filter(p=>p.o).length<5||t.cap-t.purse<3650;
+  const grades=['A+','A','B+','B','C+','C','D','D'],grade=grades[Math.min(7,place-1+(short?2:0))];
+  const best=[...buys].sort((a,b)=>a.x-b.x)[0],over=[...buys].sort((a,b)=>b.x-a.x)[0];
+  const card=(label,p,empty)=>`<div><small>${label}</small><b>${p?p.n:empty}</b><span>${p?`paid ${$(p.p)} · was ${$(p.was)}`:''}</span></div>`;
+  box.querySelector('.s10-report').innerHTML=`<div class="grade"><small>Grade</small><b>${grade}</b><span>Ranked ${place} of 8${short?' · missed a minimum':''}</span></div>${card('Best buy',best&&best.x<=1?best:null,'None below previous fee')}${card('Biggest overpay',over&&over.x>1?over:null,'No overpay')}`;
+}
+// the link carries names and prices only; the rating is worked out again by whoever opens it
+const squadLink=()=>location.origin+'/auction-room#squad='+encodeURIComponent([me,...teams[me].sq.map(p=>p.n+'~'+p.p)].join('|'));
 function paint(box){
   const x=ordered(chosen()),rt=x.length?rating(x):0,color=T[me][1],ranks=table(),place=ranks.findIndex(r=>r.i===me)+1,t=teams[me],bench=t.sq.filter(p=>!x.includes(p)).sort((a,b)=>b.p-a.p);
   const rows=[x.slice(0,2),x.slice(2,5),x.slice(5,7),x.slice(7,11)];let n=0;
@@ -62,6 +73,7 @@ function paint(box){
   box.querySelector('.s10-bench').innerHTML=bench.map(p=>`<li><span class="ico" data-i="${ICON[role(p)]||'unknown'}"></span><span>${p.n}${p.o?' ✈':''}</span><b>${$(p.p)}</b></li>`).join('')||'<li>No bench.</li>';
   box.querySelector('.s10-table').innerHTML=ranks.map((r,k)=>`<li class="${r.i===me?'me':''}" style="--team:${T[r.i][1]}"><i>${k+1}</i><img src="/home/${slug(T[r.i][0])}.svg" alt=""><span>${T[r.i][0]}</span><b>${r.r}</b></li>`).join('');
   box.querySelector('.s10-place').textContent=place===1?'Best squad in the league':`Ranked ${place} of 8`;
+  report(box);
   drawCard(box);
 }
 
@@ -89,14 +101,16 @@ function build(){
     ${mine()?'<div class="s10-modes"><button type="button" data-mode="best">Best XI</button><button type="button" data-mode="mine">My XI</button></div>':'<h3>Best XI</h3>'}
     <div class="s10-ground"></div>
     <details><summary>Bench</summary><ul class="s10-bench"></ul></details>
+    <h3>Report card</h3><div class="s10-report"></div>
     <h3>Share your squad</h3>
     <div class="s10-card"><img alt="Share card" hidden></div>
-    <div class="s10-send"><button type="button" class="s10-share" hidden>Share image</button><a class="s10-dl" download="psl12-squad.png">Download</a><a class="s10-wa" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div class="s10-send"><button type="button" class="s10-share" hidden>Share image</button><a class="s10-dl" download="psl12-squad.png">Download</a><a class="s10-wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="s10-link">Copy squad link</button></div>
     <p class="s10-note">WhatsApp opens with a message. Use "Share image" or attach the downloaded card to send the picture.</p>
     <h3>Final standings</h3><ol class="s10-table"></ol>
     <div class="s10-foot"></div></section>`);
   box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.mode){mode=b.dataset.mode;paint(box);wa(box)}
+    else if(b.classList.contains('s10-link')){try{await navigator.clipboard.writeText(squadLink());b.textContent='Link copied ✓'}catch(err){prompt('Copy your squad link',squadLink())}}
     else if(b.classList.contains('s10-share')&&cardBlob){try{await navigator.share({files:[new File([cardBlob],'psl12-squad.png',{type:'image/png'})],title:'My PSL 12 squad'})}catch(err){}}});
   if(note&&note.tagName==='P')box.querySelector('.s10-foot').append(note);
   box.querySelector('.s10-foot').append(again);
@@ -106,7 +120,7 @@ function build(){
   app.querySelectorAll(':scope>.row').forEach(r=>{if(r.textContent.trim()==='Start over')r.classList.add('s10-old')});
   paint(box);wa(box);if(!revealed){countUp(box);scrollTo(0,0)}revealed=true;
 }
-function wa(box){box.querySelector('.s10-wa').href='https://wa.me/?text='+encodeURIComponent(`My ${T[me][0]} squad rated ${rating(chosen())}/100 in the PSL 12 mock auction. Beat it: ${location.origin}`)}
+function wa(box){box.querySelector('.s10-wa').href='https://wa.me/?text='+encodeURIComponent(`My ${T[me][0]} squad rated ${rating(chosen())}/100 in the PSL 12 mock auction. Beat it: ${squadLink()}`)}
 new MutationObserver(build).observe(app,{childList:true});
 build();
 })();
