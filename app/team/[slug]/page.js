@@ -5,7 +5,7 @@ import {articles,niceDate} from '../../../lib/news';
 import {retainedBy} from '../../../lib/tracker';
 import stats from '../../../data/stats.json';
 import {siteUrl} from '../../../lib/site';
-export const dynamicParams=false;export const revalidate=60;
+export const dynamicParams=false;
 export const generateStaticParams=()=>teams.map(t=>({slug:t.slug}));
 export const generateMetadata=async({params})=>{const {slug}=await params,t=teams.find(x=>x.slug==slug);return{title:`${t.name} PSL 12 Retentions and Squad | PSL Fan Zone`,description:`${t.name} direct signings for PSL 12 (2027) and the 2026 squad with roles and prices.`,alternates:{canonical:`/team/${t.slug}`}}};
 export default async function P({params}){

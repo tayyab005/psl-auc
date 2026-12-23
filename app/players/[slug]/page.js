@@ -6,7 +6,6 @@ import {siteUrl} from '../../../lib/site';
 import {articles} from '../../../lib/news';
 import {PlayerCard} from '../../../components/cards';
 import JsonLd from '../../../components/JsonLd';
-export const revalidate=3600;
 // everyone in the player list, plus direct signings who were not in a 2026 squad
 async function everyone(){const list=await getPlayers(),have=new Set(list.map(p=>playerSlug(p.Player)));
   return [...list,...teams.flatMap(t=>t.direct.filter(d=>!have.has(playerSlug(d.name))).map(d=>({Player:d.name,signingOnly:true})))]}

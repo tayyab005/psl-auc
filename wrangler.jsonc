@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "psl-fan-zone",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // keep /auction.html as it is, so the /auction-room rewrite cannot loop
+  "assets": {"directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none"},
+  "observability": {"enabled": true}
+}
