@@ -167,8 +167,9 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b
 /* ---- My Team ---- */
 function myTeam(){if(location.hash!=='#myteam')return;
  if(live()){openSheet(true);return}
+ const built=app.querySelector('.s7-open');if(built){built.click();return}
  const t=app.querySelector('.col.me');if(t)t.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});else alert('Pick a team and start the auction to see your squad.')}
 addEventListener('hashchange',myTeam);
 document.querySelector('a[data-myteam]')?.addEventListener('click',()=>{if(location.hash==='#myteam')myTeam()});
-if(location.hash==='#myteam')setTimeout(myTeam,50);
+if(location.hash==='#myteam')document.readyState==='complete'?setTimeout(myTeam,50):addEventListener('load',()=>setTimeout(myTeam,50));
 })();

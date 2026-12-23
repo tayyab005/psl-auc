@@ -6,7 +6,7 @@ export default function Privacy(){return <Page title="Privacy policy" updated="2
   <h2>Saved on your device</h2>
   <p>Your browser stores your auction, playing XI, planner budgets and settings such as sound and 3D, so you can continue later. This stays on your device and is not sent to us. It also keeps copies of pages and game files so the site can open without internet. Clearing your browser data removes it all.</p>
   <h2>Services that receive technical data</h2>
-  <ul><li><b>Hosting (Vercel):</b> like any web host, it processes your IP address, browser type and the pages requested to deliver and protect the site.</li><li><b>Google Fonts:</b> your browser loads fonts from Google, which receives your IP address.</li></ul>
+  <ul><li><b>Hosting (Cloudflare):</b> like any web host, it processes your IP address, browser type and the pages requested to deliver and protect the site.</li><li><b>Google Fonts:</b> your browser loads fonts from Google, which receives your IP address.</li></ul>
   <h2>Analytics and advertising</h2>
   <p>We may use Google Analytics to count visits and see which pages and features are used. It loads only if you press Accept in the banner, and Google then sets cookies and receives technical data such as your IP address. To withdraw consent, clear this site's data in your browser.</p>
   <p>We do not currently show ads. If we add them, we will update this page first.</p>
