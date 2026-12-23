@@ -36,10 +36,15 @@ const words = s => new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(' '
 const same = (a, b) => { const x = words(a), y = words(b); const n = [...x].filter(w => y.has(w)).length; return n >= 3 && n / Math.min(x.size, y.size) >= 0.6; };
 const mentions = (title, list) => list.some(k => new RegExp(`(^|[^a-z])${k}`, 'i').test(title));
 
+// "PSL" is also South Africa's football league. A story must not come from football, and unless
+// it is from a Pakistani outlet its headline or publisher must show that it is about cricket.
+export const isCricket = (i, s) => !mentions(`${i.title} ${i.source}`, s.otherSport || [])
+  && (!s.cricketClues || (s.trustedFeeds || []).includes(i.source) || mentions(`${i.title} ${i.source}`, s.cricketClues));
+
 export function choose(items, settings, known, now = Date.now()) {
   const chosen = [];
   const sorted = items.filter(i => i.title.length >= 25 && i.title.length <= 200 && /^https:\/\/[^\s"<>]+$/.test(i.link) && !isNaN(i.date)
-    && now - i.date < settings.maxAgeHours * 3600e3 && mentions(i.title, settings.mustMention))
+    && now - i.date < settings.maxAgeHours * 3600e3 && mentions(i.title, settings.mustMention) && isCricket(i, settings))
     .map(i => ({...i, label: Object.keys(settings.important).find(k => mentions(i.title, settings.important[k])) || ''}))
     .sort((a, b) => !!b.label - !!a.label || /news\.google/.test(a.link) - /news\.google/.test(b.link) || b.date - a.date);
   for (const i of sorted) {
@@ -77,6 +82,8 @@ function known(root) {
 async function main() {
   const root = process.cwd(), dry = process.argv.includes('--dry-run');
   const settings = JSON.parse(fs.readFileSync(path.join(root, 'data/news-sources.json'), 'utf8'));
+  // a player's name in a headline is a cricket clue too
+  settings.cricketClues?.push(...JSON.parse(fs.readFileSync(path.join(root, 'data/players.json'), 'utf8')).players.map(p => p.Player));
   const items = [];
   let working = 0;
   for (const feed of settings.feeds) {

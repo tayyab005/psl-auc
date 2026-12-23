@@ -7,6 +7,9 @@
   {"name": "Business Recorder", "url": "https://www.brecorder.com/feeds/latest-news"}
  ],
  "mustMention": ["PSL", "Pakistan Super League", "Islamabad United", "Karachi Kings", "Lahore Qalandars", "Multan Sultans", "Peshawar Zalmi", "Quetta Gladiators", "Hyderabad Kingsmen", "Rawalpindiz"],
+ "trustedFeeds": ["ProPakistani", "Dawn", "Business Recorder"],
+ "cricketClues": ["cricket", "PCB", "Pakistan", "Pakistan Super League", "Islamabad", "Karachi", "Lahore", "Multan", "Peshawar", "Quetta", "Hyderabad", "Rawalpindi", "Qalandars", "Zalmi", "Gladiators", "Sultans", "Kingsmen", "wicket", "batter", "bowler", "all-rounder", "innings", "IPL", "BBL", "T20"],
+ "otherSport": ["soccer", "football", "Soccer Laduma", "KickOff", "iDiski", "FARPost", "Premiership", "Betway", "Bafana", "Kaizer Chiefs", "Orlando Pirates", "Mamelodi", "Sundowns", "AmaZulu", "Stellenbosch", "Sekhukhune", "SuperSport United"],
  "important": {"Retention": ["retain", "retention", "released"], "Coach": ["coach", "mentor"], "Signing": ["signing", "signs", "signed", "trade"]},
  "maxPerRun": 5,
  "maxAgeHours": 36
