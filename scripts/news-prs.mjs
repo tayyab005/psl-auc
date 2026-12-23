@@ -18,7 +18,7 @@ for (const f of found) {
     run('git', ['commit', '-q', '-m', title]);
     run('git', ['push', '-q', '-f', 'origin', branch]);
     run('gh', ['pr', 'create', '--head', branch, '--base', 'main', '--title', title, '--body',
-      `${f.note ? `> **${safe(f.note)}**\n\n` : ''}**${safe(a.title)}**\n\n${safe(a.summary)}\n\n${a.body.map(safe).join('\n\n')}\n\n---\nHeadline: ${safe(f.headline)}\nSource: ${safe(a.sources[0].name)} ${a.sources[0].url}\nDate: ${a.date}\n\nCheck names and figures against the source.\n\n- **Merge** to publish.\n- **Close** to reject; it will not be offered again.`]);
+      `${f.note ? `> **${safe(f.note)}**\n\n` : ''}## ${safe(a.title)}\n\n_${safe(a.summary)}_\n\n${a.body.map(safe).join('\n\n')}\n\n---\n**Merge** to publish, **close** to reject. Check names and figures first.\n\nReference: [${safe(a.sources[0].name)}](${a.sources[0].url}) · ${a.date}\nHeadline: ${safe(f.headline)}`]);
     console.log('opened', title);
   } catch (e) { failed++; console.log('could not open', title, e.message.split('\n')[0]); }
   run('git', ['checkout', '-q', '--detach', base]);

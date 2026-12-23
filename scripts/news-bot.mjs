@@ -56,8 +56,8 @@ export function article(item, written) {
   const slug = (written?.title || item.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70).replace(/-$/, '') + '-' + idOf(item.link).slice(0, 5);
   return {slug, title: written?.title || item.title, date: item.date.toISOString().slice(0, 10), draft: false, headline: item.title,
     ...(written ? {} : {thin: true}),
-    summary: written?.summary || `${item.source} reports: ${item.title}`,
-    body: written?.body || [`${item.source} reported: "${item.title}".`, 'Read the full report at the source below.'],
+    summary: written?.summary || item.title,
+    body: written?.body || [`${item.title} (reported by ${item.source}).`],
     sources: [{name: item.source, url: item.link}]};
 }
 
@@ -108,6 +108,8 @@ async function main() {
         if (written.skip) { console.log(`skip (not PSL news) ${i.title}`); seen.push(i.link); continue; }
       } catch (e) { written = undefined; note = 'The draft failed its checks (' + e.message.slice(0, 160) + '), so this is the headline only.'; }
     }
+    // without a written article only retention and coaching news is worth your time
+    if (!written && ai.provider() && !dry && !['Retention', 'Coach'].includes(i.label)) { console.log(`skip (could not write it) ${i.title} | ${note}`); continue; }
     const o = {id: idOf(i.link), label: i.label, note, headline: i.title, file: `data/news/${i.date.toISOString().slice(0, 10)}-${idOf(i.link)}.json`, article: article(i, written)};
     out.push(o);
     console.log(`- ${o.label ? `[${o.label}] ` : ''}${o.article.title} (${i.source})${note ? ' | ' + note : ''}`);
