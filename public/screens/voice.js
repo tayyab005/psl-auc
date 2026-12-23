@@ -70,7 +70,7 @@ function button(){
   const b=document.createElement('button');b.type='button';b.className='s5-voice';b.textContent='🎙';paint(b);
   b.addEventListener('click',()=>{
     on=!on;try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}
-    paint(b);
+    paint(b);window.track?.('commentary',{state:on?'on':'off'});
     if(!on){hush();return}
     wake();
     if(window.proSound?.on===false)document.getElementById('pro-mute')?.click(); // asking for commentary means you want sound

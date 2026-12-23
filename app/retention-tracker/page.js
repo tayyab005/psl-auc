@@ -1,10 +1,11 @@
+import Crumbs from '../../components/Crumbs';
 import {teams} from '../../lib/data';
 import {money,crest} from '../../components/cards';
 import {articles,niceDate} from '../../lib/news';
 import {playerSlug} from '../../lib/slug';
 import {updated,retainedBy,signingSource} from '../../lib/tracker';
 import JsonLd from '../../components/JsonLd';
-export const metadata={title:'PSL 12 Retention List and Direct Signings Tracker by Team | PSL Fan Zone',description:'PSL 12 (2027) retained players and direct signings for all eight teams, with sources, spend, places left and the retention deadline.',alternates:{canonical:'/retention-tracker'}};
+export const metadata={title:'PSL 12 Retention List and Direct Signings by Team | PSL Fan Zone',description:'PSL 12 (2027) retained players and direct signings for all eight teams, with sources, spend, places left and the retention deadline.',alternates:{canonical:'/retention-tracker'}};
 const FAQ=[
   ['When is the PSL 12 retention deadline?','Reports give 13 January 2027 as the deadline for teams to finalise retentions.'],
   ['When is the PSL 12 player auction?','The auction is reported to be on 23 January 2027.'],
@@ -15,7 +16,7 @@ function Row({p,price}){const s=price===undefined?p.source:signingSource(p.name)
 export default function R(){
   const rows=teams.map(t=>({...t,kept:retainedBy(t.slug),spend:t.direct.reduce((n,d)=>n+d.price,0)})),top=Math.max(...rows.map(t=>t.spend),1);
   const count=rows.reduce((n,t)=>n+t.direct.length,0),kept=rows.reduce((n,t)=>n+t.kept.length,0),news=articles.filter(a=>/retain|retention|signing/i.test(a.title+' '+a.summary)).slice(0,4);
-  return <><JsonLd data={{'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}}/>
+  return <><Crumbs trail={[['Retention tracker','/retention-tracker']]}/><JsonLd data={{'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}}/>
     <header className="ph"><h1>PSL 12 retention tracker</h1><p>Retained players and direct signings announced for 2027. Each team has 7 places, with at most 4 retained.</p><p className="rt-date">Last updated {updated}</p></header>
     <div className="rt-sum four"><div><b>{kept}</b><small>Retained</small></div><div><b>{count}</b><small>Direct signings</small></div><div><b>{money(rows.reduce((n,t)=>n+t.spend,0))}</b><small>Direct spend</small></div><div><b>{8*7-count-kept}</b><small>Places left</small></div></div>
     <nav className="rt-jump" aria-label="Jump to a team">{rows.map(t=><a key={t.slug} href={`#${t.slug}`} style={{'--team':t.color}}>{t.name}</a>)}</nav>

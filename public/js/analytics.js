@@ -1,5 +1,7 @@
 /* Google Analytics, only after the visitor accepts. Put the Measurement ID below to switch it on. */
 (()=>{
+// notes which features are used; does nothing unless analytics was accepted and loaded
+window.track=(name,params)=>{if(window.gtag)window.gtag('event',name,params||{})};
 const GA_ID='G-PLEYXK8RJ6';
 if(!GA_ID)return;
 const KEY='psl-consent';

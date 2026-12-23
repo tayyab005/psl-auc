@@ -15,7 +15,7 @@ async function open(){
       const all=document.createElement('a');all.className='ft-all';all.href='/features';all.textContent='See all features →';menu.append(all);loaded=true;
     }catch(e){location.href='/features';return}
   }
-  menu.hidden=false;b.setAttribute('aria-expanded','true');
+  menu.hidden=false;b.setAttribute('aria-expanded','true');window.track?.('features_open');
 }
 b.addEventListener('click',()=>menu.hidden?open():close());
 document.addEventListener('click',e=>{if(!menu.hidden&&!b.contains(e.target)&&(!menu.contains(e.target)||e.target.closest('a')))close()});

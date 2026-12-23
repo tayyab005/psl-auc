@@ -285,6 +285,13 @@
     "list": []
    },
    {
+    "h": "Spoken commentary",
+    "p": [
+     "Press the microphone button at the top of the auction screen to hear each player, bid and sale called out, including unsold players. It is off until you switch it on, and the sound button mutes it."
+    ],
+    "list": []
+   },
+   {
     "h": "Unsold players",
     "p": [
      "A player with no bids is marked unsold. When the main list is finished, unsold players return in a second round."

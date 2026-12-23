@@ -110,7 +110,7 @@ function build(){
     <div class="s10-foot"></div></section>`);
   box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.mode){mode=b.dataset.mode;paint(box);wa(box)}
-    else if(b.classList.contains('s10-link')){try{await navigator.clipboard.writeText(squadLink());b.textContent='Link copied ✓'}catch(err){prompt('Copy your squad link',squadLink())}}
+    else if(b.classList.contains('s10-link')){window.track?.('share',{method:'squad_link'});try{await navigator.clipboard.writeText(squadLink());b.textContent='Link copied ✓'}catch(err){prompt('Copy your squad link',squadLink())}}
     else if(b.classList.contains('s10-share')&&cardBlob){try{await navigator.share({files:[new File([cardBlob],'psl12-squad.png',{type:'image/png'})],title:'My PSL 12 squad'})}catch(err){}}});
   if(note&&note.tagName==='P')box.querySelector('.s10-foot').append(note);
   box.querySelector('.s10-foot').append(again);
