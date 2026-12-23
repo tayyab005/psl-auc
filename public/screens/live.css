@@ -310,3 +310,5 @@ html body .s5-stage .s5-menu[hidden]{display:none}
 html body .s5-stage .s5-menu>*{flex:none}
 html body.s5.pro-auction .s5-menu>button{min-height:38px}
 html body .s5-stage .s5-top{z-index:8}
+html body.s5.pro-auction .s5-top .s5-voice{width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;font-size:14px;line-height:1;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.3);box-shadow:none;filter:grayscale(1);opacity:.75}
+html body.s5.pro-auction .s5-top .s5-voice[aria-pressed=true]{filter:none;opacity:1;background:#163a29;border-color:#22E584}
