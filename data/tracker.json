@@ -13,6 +13,10 @@
    {
     "name": "Arafat Minhas",
     "source": "br_ms"
+   },
+   {
+    "name": "Steve Smith",
+    "source": "arab"
    }
   ]
  },
@@ -30,6 +34,10 @@
   "Aaron Hardie": "nat"
  },
  "sources": {
+  "arab": {
+   "name": "Arab News",
+   "url": "https://www.arabnews.pk/pakistan/australias-smith-retained-by-psl-franchise-multan-sultans-3010896"
+  },
   "br_ms": {
    "name": "Business Recorder",
    "url": "https://brecorder.com/news/40454631/psl-12-multan-sultans-retain-sahibzada-farhan-after-impressive-debut-season"

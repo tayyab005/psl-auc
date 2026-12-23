@@ -8,6 +8,6 @@ module.exports={
  outputFileTracingIncludes:{'/*':['./data/**/*']},
  // large files that rarely change: keep for a week, then refresh quietly in the background
  async headers(){return[{source:'/:path*',headers:security},...['/models/:path*','/vendor/:path*','/home/:path*'].map(source=>({source,headers:[{key:'Cache-Control',value:'public, max-age=604800, stale-while-revalidate=2592000'}]}))]},
- async redirects(){return['/auction.html','/auction','/auction-v2.html'].map(source=>({source,destination:'/auction-room',permanent:false}))},
+ async redirects(){return['/auction.html','/auction','/auction-v2.html'].map(source=>({source,destination:'/auction-room',permanent:false})).concat({source:'/news/australia-s-smith-retained-by-psl-franchise-multan-sultans-158b9',destination:'/news/steve-smith-signs-three-year-deal-with-multan-sultans-8f958',permanent:true})},
  async rewrites(){return[{source:'/auction-room',destination:'/auction.html'}]}
 };
