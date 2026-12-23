@@ -229,7 +229,7 @@ html body .tv-player h2{margin:0;font:900 clamp(1.15rem,6cqw,2.4rem) var(--head)
 .tv-race{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;text-align:center}.tv-race div{display:flex;align-items:flex-end;height:clamp(22px,11cqh,90px);border-radius:5px;background:#10261c;overflow:hidden}.tv-race i{display:block;width:100%;background:var(--team)}
 .tv-race span{display:block;font:700 10px var(--head);color:#fff}.tv-race b{display:block;font:600 9.5px var(--head);color:#cbd5e1}
 .tv-race li.lead div{outline:2px solid #fff}.tv-race li.me span{color:#22E584}
-@media(min-width:701px){.s5-stage.flat .s5-tv{padding:10px 24px 16px}.tv-av{width:84px;height:84px;font-size:28px}.tv-stats{grid-template-columns:repeat(6,1fr)}.tv-stats b{font-size:17px}.tv-hist li{font-size:14px}.s5-stage.flat .s5-clock{width:130px;right:200px;top:8px}.s5-stage.flat .s5-view-btn{display:none}}
+@media(min-width:701px){.s5-stage.flat .s5-tv{padding:10px 24px 16px}.tv-av{width:84px;height:84px;font-size:28px}.tv-stats{grid-template-columns:repeat(6,1fr)}.tv-stats b{font-size:17px}.tv-hist li{font-size:14px}.s5-stage.flat .s5-clock{width:130px;right:16px;top:60px}.s5-stage.flat .s5-view-btn{display:none}}
 @container (max-height:420px){.tv-hist li:nth-child(n+3),.tv-race b{display:none}.tv-av{width:40px;height:40px;font-size:14px}}
 /* phones and tablets: the buttons live on the screen */
 @media(max-width:999px){
