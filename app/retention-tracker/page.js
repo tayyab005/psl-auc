@@ -5,7 +5,7 @@ import {articles,niceDate} from '../../lib/news';
 import {playerSlug} from '../../lib/slug';
 import {updated,retainedBy,signingSource} from '../../lib/tracker';
 import JsonLd from '../../components/JsonLd';
-export const metadata={title:'PSL 12 Retention List and Direct Signings by Team | PSL Fan Zone',description:'PSL 12 (2027) retained players and direct signings for all eight teams, with sources, spend, places left and the retention deadline.',alternates:{canonical:'/retention-tracker'}};
+export const metadata={title:'PSL 12 Retentions and Direct Signings by Team | PSL Fan Zone',description:'PSL 12 retention list for PSL fans: retained players and direct signings for all eight teams, with spend, sources and the deadline.',alternates:{canonical:'/retention-tracker'}};
 const FAQ=[
   ['When is the PSL 12 retention deadline?','Reports give 13 January 2027 as the deadline for teams to finalise retentions.'],
   ['When is the PSL 12 player auction?','The auction is reported to be on 23 January 2027.'],
