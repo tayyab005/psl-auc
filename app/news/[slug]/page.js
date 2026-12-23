@@ -7,7 +7,7 @@ export const dynamicParams=false;
 export const generateStaticParams=()=>articles.map(a=>({slug:a.slug}));
 const find=async params=>{const {slug}=await params;return articles.find(a=>a.slug===slug)};
 export async function generateMetadata({params}){const a=await find(params);if(!a)return{};
-  return{title:`${a.title} | PSL Fan Zone`,description:a.summary,alternates:{canonical:`/news/${a.slug}`},openGraph:{type:'article',title:a.title,description:a.summary,publishedTime:a.date,images:['/og.jpg']}}}
+  return{...(a.thin?{robots:{index:false,follow:true}}:{}),title:`${a.title} | PSL Fan Zone`,description:a.summary,alternates:{canonical:`/news/${a.slug}`},openGraph:{type:'article',title:a.title,description:a.summary,publishedTime:a.date,images:['/og.jpg']}}}
 export default async function Article({params}){const a=await find(params);if(!a)notFound();
   return <article className="doc">
     <JsonLd data={{'@context':'https://schema.org','@type':'NewsArticle',headline:a.title,description:a.summary,datePublished:a.date,image:[`${siteUrl}/og.jpg`],author:{'@type':'Organization',name:'PSL Fan Zone'},publisher:{'@type':'Organization',name:'PSL Fan Zone'},mainEntityOfPage:`${siteUrl}/news/${a.slug}`}}/>
