@@ -5,7 +5,8 @@ const app=document.getElementById('app');if(!app)return;
 const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 const code=n=>n==='Rawalpindiz'?'RZ':n.split(' ').map(w=>w[0]).join('').slice(0,2);
 const ICON={B:'bat',K:'gloves',A:'allrounder',F:'ball',S:'spin'};
-let arena,stageEl,panel='',view='tv',soldCount=null,lastMe=null,watcher;
+const firstView=()=>matchMedia('(max-width:700px)').matches?'wide':'tv';
+let arena,stageEl,panel='',view=firstView(),soldCount=null,lastMe=null,watcher;
 
 // the game's own 3D hall is replaced by this one, so keep it closed and idle
 hallSync=function(){const w=document.getElementById('hall');if(w)w.hidden=true};
@@ -19,14 +20,16 @@ let flat=false;try{flat=localStorage.getItem('psl12-3d')==='off'}catch(e){}
 function makeStage(){
   const s=el(`<div class="s5-stage">
     <div class="s5-view"></div>
-    <div class="s5-top"><span class="live">LIVE</span><span class="left"></span><button type="button" class="s5-icon full" aria-label="Full screen">⛶</button><button type="button" class="s5-icon more" aria-label="Menu" aria-expanded="false">⋯</button><div class="s5-menu" hidden></div></div>
-    <button type="button" class="s5-view-btn" aria-expanded="false">Camera</button><div class="s5-cams" role="group" aria-label="Camera">${[['tv','Auto'],['seat','My seat'],['stage','Stage'],['top','Top']].map(([k,l])=>`<button type="button" data-view="${k}">${l}</button>`).join('')}<button type="button" data-gyro hidden>Tilt to look</button><button type="button" data-vr hidden>Enter VR</button></div>
+    <div class="s5-tv" aria-live="off"></div>
+    <ol class="s5-hist" aria-label="Bids on this player"></ol>
+    <div class="s5-top"><span class="live">LIVE</span><span class="left"></span><button type="button" class="s5-pause" aria-pressed="false" aria-label="Pause the bid timer">❚❚</button><button type="button" class="s5-icon full" aria-label="Full screen">⛶</button><button type="button" class="s5-icon more" aria-label="Menu" aria-expanded="false">⋯</button><div class="s5-menu" hidden></div></div>
+    <button type="button" class="s5-view-btn" aria-expanded="false">Camera</button><div class="s5-cams" role="group" aria-label="Camera">${[['tv','Auto'],['wide','All screens'],['seat','My seat'],['stage','Stage'],['top','Top']].map(([k,l])=>`<button type="button" data-view="${k}">${l}</button>`).join('')}<button type="button" data-gyro hidden>Tilt to look</button><button type="button" data-vr hidden>Enter VR</button></div>
     <p class="s5-hint">Drag to look around</p>
     <div class="s5-clock" aria-hidden="true"><small>Bid time</small><b></b><div><i></i></div></div>
         <div class="s5-lower"><div class="s5-who"><span class="s5-star"></span><div><b></b><small></small></div></div><div class="s5-price"><small></small><b></b><em></em></div></div>
   </div>`);
   const attach=()=>{
-    s.classList.remove('flat','loading');s.querySelector('.s5-view').append(arena.canvas);arena.view('tv');
+    s.classList.remove('flat','loading');s.querySelector('.s5-view').append(arena.canvas);arena.view(view);
     arena.vrReady.then(ok=>{s.querySelector('[data-vr]').hidden=!ok});
     s.querySelector('[data-gyro]').hidden=!(window.DeviceOrientationEvent&&matchMedia('(pointer: coarse)').matches);
   };
@@ -47,6 +50,7 @@ function makeStage(){
     else if('vr' in b.dataset)arena.enterVR();
     else if('flat' in b.dataset){flat=!flat;try{localStorage.setItem('psl12-3d',flat?'off':'')}catch(e){}
       stageEl=null;draw()}
+    else if(b.classList.contains('s5-pause'))setPause(!held)
     else if(b.classList.contains('full')){const on=document.body.classList.toggle('s5-full');b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Leave full screen':'Full screen')}
     else if(b.classList.contains('more')){const m=s.querySelector('.s5-menu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)}
   });
@@ -78,9 +82,10 @@ function statsBox(){
       ${tile('Purse left',$(mine.purse),mine.cap>4500?$(mine.cap)+' cap, 5.5 cr held for signings':'of '+$(mine.cap))}
       ${tile('Max next bid',max>0?$(max):'-','keeps room for 16',max<=0?'bad':'')}
       ${tile('Squad',n+' / 20',n<16?(16-n)+' more to reach 16':'minimum met')}
-      ${tile('Overseas',os+' / 7',os<5?(5-os)+' more to reach 5':'minimum met',os>=7?'bad':'')}
+      ${tile('Local',n-os,'Pakistani players')}
+      ${tile('Foreign',os+' / 7',os<5?(5-os)+' more to reach 5':'minimum met',os>=7?'bad':'')}
     </div>
-    <div class="s5-roles">${PR.map(([r,name])=>`<div><span class="ico" data-i="${ICON[r]}" aria-hidden="true"></span><b>${mine.sq.filter(p=>(p.role||X[p.n])===r).length}</b><small>${name}</small></div>`).join('')}</div>
+    <table class="s5-roles"><thead><tr><th>Role</th><th>Local</th><th>Foreign</th><th>All</th></tr></thead><tbody>${PR.map(([r,name])=>{const of=mine.sq.filter(p=>(p.role||X[p.n])===r),o=of.filter(p=>p.o).length;return `<tr><th>${name}</th><td>${of.length-o}</td><td>${o}</td><td><b>${of.length}</b></td></tr>`}).join('')}</tbody></table>
     <h3>Purse race</h3>
     <ol class="s5-race">${teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.purse-a.t.purse).map(({t,i})=>`<li class="${i===me?'me':''}" style="--team:${T[i][1]}"><span>${code(T[i][0])}</span><div><i style="width:${t.purse/top*100}%"></i></div><b>${$(t.purse)}</b><small>${t.sq.length}/20 · ✈ ${t.sq.filter(p=>p.o).length}</small></li>`).join('')}</ol>
     <h3>Biggest buys</h3>
@@ -95,14 +100,20 @@ document.body.append(pop);
 const popBody=pop.querySelector('.s5-popbody');
 let planner=null;
 function open(name){panel=name===panel?'':name;show();popBody.scrollTop=0}
-tiles.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.panel)});
+tiles.append(el('<button type="button" data-fold=".s8"><span>Player pool</span><b></b></button>'),el('<button type="button" data-fold=".s9"><span>All squads</span><b></b></button>'),el('<button type="button" class="s5-hide"></button>'));
+let tucked=false;try{tucked=localStorage.getItem('psl12-btns')==='off'}catch(e){}
+const paintTuck=()=>{tiles.classList.toggle('tucked',tucked);const b=tiles.querySelector('.s5-hide');b.textContent=tucked?'☰ Show':'✕ Hide';b.setAttribute('aria-expanded',!tucked)};
+paintTuck();
+tiles.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.panel)open(b.dataset.panel);else if(b.dataset.fold)goFold(b.dataset.fold);
+  else{tucked=!tucked;try{localStorage.setItem('psl12-btns',tucked?'off':'')}catch(x){}paintTuck()}});
 pop.addEventListener('click',e=>{if(e.target.closest('.s5-close,.s5-shade'))open(panel)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&panel)open(panel)});
 const purseList=()=>`<ol class="s5-side">${teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.purse-a.t.purse).map(({t,i})=>`<li class="${i===me?'me':''} ${lot.who===i?'lead':''}" style="--team:${T[i][1]}"><img src="/home/${T[i][0].toLowerCase().replace(/ /g,'-')}.svg" alt=""><span><b>${T[i][0]}${i===me?' · you':''}</b><small>${t.sq.length}/20 · ✈ ${t.sq.filter(p=>p.o).length}</small></span><em>${$(t.purse)}</em></li>`).join('')}</ol>`;
 const feedList=()=>`<h4>Sold</h4><ol class="s5-side">${[...sold].reverse().slice(0,8).map(x=>`<li style="--team:${x[1]==null?'#475569':T[x[1]][1]}"><span><b>${x[0]}</b><small>${x[1]==null?'Unsold':T[x[1]][0]}</small></span><em>${x[1]==null?'-':$(x[2])}</em></li>`).join('')||'<li class="none">No player sold yet.</li>'}</ol><h4 class="next">Next up</h4><ol class="s5-side">${queue.slice(0,8).map(p=>`<li><span><b>${p.n}${p.o?' ✈':''}</b><small>${RN[p.role]||'Role not listed'}</small></span><em>${$(base(p.p))}</em></li>`).join('')||'<li class="none">Last lot.</li>'}</ol>`;
 function show(){
   const on=!!panel&&document.body.classList.contains('s5');pop.hidden=!on;document.body.dataset.panel=on?panel:'';
-  tiles.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',b.dataset.panel===panel));
+  tiles.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-expanded',b.dataset.panel===panel));
   if(!on)return;
   const y=popBody.scrollTop;
   pop.querySelector('h3').textContent=PANELS.find(p=>p[0]===panel)[1];
@@ -115,9 +126,14 @@ function show(){
 // wide screens: purse and planner on the left, sold, stats and purse race on the right
 function miniPlan(){
   const sq=teams[me].sq,bought=p=>p.how!=='Direct'&&p.how!=='Retained';
-  const rows=PR.map(([r,n])=>{const got=sq.filter(p=>(p.role||X[p.n])===r&&bought(p)).length,want=((plan[r+'_l']||{}).q||0)+((plan[r+'_o']||{}).q||0),b=plan['$'+r]||0;
-    return `<tr class="${want&&got>want?'over':''}"><th>${n}</th><td>${got}/${want}</td><td>${b?$(b):'-'}</td></tr>`}).join('');
-  return `<h4>My planner</h4><table class="s5-mini"><thead><tr><th></th><th>Bought / plan</th><th>Budget</th></tr></thead><tbody>${rows}</tbody></table><button type="button" class="s5-open">Open planner</button>`;
+  const sum={l:[0,0],o:[0,0]};
+  const rows=PR.map(([r,n])=>{const b=plan['$'+r]||0,cell=side=>{const got=sq.filter(p=>(p.role||X[p.n])===r&&bought(p)&&!!p.o===(side==='o')).length,want=(plan[r+'_'+side]||{}).q||0;sum[side][0]+=got;sum[side][1]+=want;return `<td class="${want&&got>want?'over':want&&got===want?'met':''}">${got}/${want}</td>`};
+    return `<tr><th>${n}</th>${cell('l')}${cell('o')}<td>${b?$(b):'-'}</td></tr>`}).join('');
+  const t=teams[me],os=sq.filter(p=>p.o).length;
+  let max=t.purse-Math.max(0,15-sq.length)*60;if(max<0||!can(me,Math.min(max,price())))max=can(me,price())?max:0;
+  const budget=PR.reduce((a,[r])=>a+(plan['$'+r]||0),0),spent=PR.reduce((a,[r])=>a+sq.filter(p=>(p.role||X[p.n])===r&&bought(p)).reduce((x,p)=>x+p.p,0),0),free=t.purse-Math.max(0,budget-spent);
+  const tile=(l,v,bad)=>`<div class="${bad?'bad':''}"><small>${l}</small><b>${v}</b></div>`;
+  return `<h4>My planner · bought / planned</h4><div class="s5-mytiles">${tile('Purse left',$(t.purse))}${tile('Max next bid',max>0?$(max):'-',max<=0)}${tile('Budgeted',$(budget))}${tile('Free after plan',free<0?'-'+$(-free):$(free),free<0)}${tile('Squad',sq.length+' / 20')}${tile('Local · Foreign',(sq.length-os)+' · '+os+'/7')}</div><table class="s5-mini"><thead><tr><th></th><th>Local</th><th>Foreign</th><th>Budget</th></tr></thead><tbody>${rows}<tr class="sum"><th>Total</th><td>${sum.l[0]}/${sum.l[1]}</td><td>${sum.o[0]}/${sum.o[1]}</td><td></td></tr></tbody></table><button type="button" class="s5-open">Open planner</button>`;
 }
 // each side column keeps its place when the game redraws; phones never build them
 const wide=matchMedia('(min-width:1000px)'),sideAt={left:0,right:0};
@@ -125,35 +141,68 @@ wide.addEventListener('change',()=>{if(document.body.classList.contains('s5'))dr
 document.addEventListener('scroll',e=>{const c=e.target.classList;if(c?.contains('s5-aside'))sideAt[c.contains('left')?'left':'right']=e.target.scrollTop},true);
 function sides(){
   const left=el(`<aside class="s5-aside left"><h4>Purse left</h4>${purseList()}${miniPlan()}</aside>`),right=el(`<aside class="s5-aside right">${feedList()}</aside>`);
-  right.append(statsBox());
+  const more=statsBox();more.querySelectorAll('h3:first-of-type,.s5-tiles,.s5-roles').forEach(n=>n.remove());right.append(more);
   left.querySelector('.s5-open').addEventListener('click',()=>open('plan'));
   return[left,right];
 }
 function paintTiles(){
   const t=teams[me],n=Object.entries(plan).reduce((a,[k,v])=>a+(/_[lo]$/.test(k)?v.q||0:0),0),last=sold[sold.length-1];
   const text={purse:[$(t.purse),'all 8 teams'],plan:[n+' slot'+(n===1?'':'s'),'planned'],feed:[last?(last[1]==null?'Unsold':$(last[2])):queue.length+' left',last?last[0]:'no sale yet'],stats:[t.sq.length+'/20',t.sq.filter(p=>p.o).length+' overseas']};
-  tiles.querySelectorAll('button').forEach(b=>{const[v,note]=text[b.dataset.panel];b.querySelector('b').textContent=v;b.querySelector('small').textContent=note});
+  tiles.querySelectorAll('[data-fold=".s8"] b').forEach(b=>b.textContent=queue.length+' left');tiles.querySelectorAll('[data-fold=".s9"] b').forEach(b=>b.textContent='8 teams');
+  tiles.querySelectorAll('[data-panel]').forEach(b=>{const[v,note]=text[b.dataset.panel];b.querySelector('b').textContent=v;b.querySelector('small').textContent=note});
 }
 // player pool and all squads start closed; open them with their own bar
-const folds={'.s8':['Player pool, sold and watchlist',false],'.s9':['All squads',false]};
+const folds={'.s8':['Player pool',false],'.s9':['All squads',false]};
 function fold(){
   if(!document.body.classList.contains('s5'))return;
+  let row=app.querySelector('.s5-folds');
   Object.entries(folds).forEach(([sel,f])=>{const box=app.querySelector(sel);if(!box||box.dataset.fold)return;box.dataset.fold=1;
-    const bar=el(`<button type="button" class="s5-fold" aria-expanded="${f[1]}"><span>${f[0]}</span><i></i></button>`);box.hidden=!f[1];box.before(bar);if(f[1])box.paintNow?.();
+    if(!row){row=el('<div class="s5-folds"></div>');box.before(row)}
+    const bar=el(`<button type="button" class="s5-fold" data-box="${sel}" aria-expanded="${f[1]}"><span>${f[0]}</span><i></i></button>`);box.hidden=!f[1];row.append(bar);if(f[1])box.paintNow?.();
     bar.addEventListener('click',()=>{f[1]=!f[1];box.hidden=!f[1];if(f[1])box.paintNow?.();bar.setAttribute('aria-expanded',f[1])})});
 }
-// bid timer: visual only, it restarts with each bid and never sells anyone
-let clockKey='',clockAt=0;
-const aprog=el('<div class="s5-aprog"><div><i></i><u></u></div><p></p></div>');
-setInterval(()=>{
+// from the screen's own buttons: open that list and go to it
+function goFold(sel){const bar=app.querySelector(`.s5-fold[data-box="${sel}"]`),box=app.querySelector(sel);if(!bar||!box)return;
+  if(box.hidden)bar.click();document.body.classList.remove('s5-full');box.scrollIntoView({behavior:'smooth',block:'start'})}
+// bid time: when it runs out the next team bids, or the player is sold (the game's own rival() and sell())
+const BID_TIME=10000;
+let clockKey='',remain=BID_TIME,tickAt=Date.now();
+// coming back to a saved auction starts paused, so nothing sells while you find your place
+let held=typeof stage!=='undefined'&&stage==='auction'&&!!lot;
+function setPause(on){held=on;tickClock()}
+function reading(){
+  if(panel||(typeof ask!=='undefined'&&ask))return true;
+  const xi=document.getElementById('pro-sheet');if(xi&&!xi.hidden)return true;
+  return document.body.classList.contains('s5-scrolled')&&[...app.querySelectorAll('.s8,.s9')].some(b=>!b.hidden);
+}
+function tickClock(){
+  const now=Date.now(),step=Math.min(500,now-tickAt);tickAt=now;
   if(!stageEl?.isConnected||!document.body.classList.contains('s5'))return;
-  const left=Math.max(0,10000-(Date.now()-clockAt)),c=stageEl.querySelector('.s5-clock');
-  c.querySelector('i').style.width=left/100+'%';c.querySelector('b').textContent=left?Math.ceil(left/1000)+'s':'Time up';c.classList.toggle('hot',left<=5000);
-},100);
+  const paused=held||reading()||document.hidden,selling=!!document.getElementById('s6');
+  if(!paused&&!selling)remain=Math.max(0,remain-step);
+  window.s5Left=remain;
+  const c=stageEl.querySelector('.s5-clock'),b=stageEl.querySelector('.s5-pause');
+  c.querySelector('i').style.width=remain/BID_TIME*100+'%';c.querySelector('small').textContent=paused?'Paused':'Bid time';
+  c.querySelector('b').textContent=paused?'❚❚':Math.ceil(remain/1000)+'s';c.classList.toggle('hot',!paused&&remain<=5000);c.classList.toggle('held',paused);
+  b.textContent=held?'▶':'❚❚';b.setAttribute('aria-label',held?'Resume the bid timer':'Pause the bid timer');b.setAttribute('aria-pressed',held);
+  if(!paused&&!selling&&remain<=0&&lot){remain=BID_TIME;if(rival())log='';else sell();draw()}
+}
+setInterval(tickClock,100);
+const aprog=el('<div class="s5-aprog"><div><i></i><u></u></div><p></p></div>');
 function paintProgress(){
   const n=sold.filter(x=>x[1]!=null).length,u=sold.length-n,left=queue.length+1,total=sold.length+left;
   aprog.querySelector('i').style.width=n/total*100+'%';aprog.querySelector('u').style.width=u/total*100+'%';
   aprog.querySelector('p').textContent=`Sold ${n} · Unsold ${u} · To go ${left}`;
+}
+const crest=i=>`/home/${T[i][0].toLowerCase().replace(/ /g,'-')}.svg`;
+function paintTv(s,lead){
+  const t=teams[me],os=t.sq.filter(p=>p.o).length,top=Math.max(...teams.map(x=>x.purse),1);
+  const max=Math.max(0,t.purse-Math.max(0,15-t.sq.length)*60),stat=(l,v)=>`<div><small>${l}</small><b>${v}</b></div>`;
+  stageEl.querySelector('.s5-tv').innerHTML=`<div class="tv-player"><span class="tv-av">${lot.n.split(' ').map(w=>w[0]).join('').slice(0,2)}</span><div><small>${cat(lot.p)} · ${RN[lot.role]||'Role not listed'} · ${lot.o?'Foreign ✈':'Local'}</small><h2>${lot.n}</h2><p>Base ${$(lot.base)} · Previous ${$(lot.p)}</p></div></div>
+    <div class="tv-bid"><div><small>${lot.bid?'Current bid':'Opening price'}</small><b>${s.price}</b></div><div class="tv-lead">${lead?`<img src="${crest(lot.who)}" alt=""><span>${lot.who===me?'You are leading':lead[0]}</span>`:'<span>No bids yet</span>'}</div></div>
+    <ol class="tv-hist">${[...lot.hist].reverse().slice(0,7).map(([i,v])=>`<li style="--team:${T[i][1]}"><span>${T[i][0]}${i===me?' (you)':''}</span><b>${$(v)}</b></li>`).join('')||'<li class="none">Waiting for the first bid</li>'}</ol>
+    <div class="tv-stats">${stat('Your purse',$(t.purse))}${stat('Max bid',max?$(max):'-')}${stat('Squad',t.sq.length+'/20')}${stat('Local',t.sq.length-os)}${stat('Foreign',os+'/7')}${stat('Bids',lot.hist.length)}</div>
+    <ol class="tv-race">${teams.map((x,i)=>`<li class="${i===me?'me':''} ${lot.who===i?'lead':''}" style="--team:${T[i][1]}"><span>${code(T[i][0])}</span><div><i style="height:${x.purse/top*100}%"></i></div><b>${(x.purse/100).toFixed(1)}</b></li>`).join('')}</ol>`;
 }
 function paint(){
   const s=snapshot(),lead=lot.who!=null?T[lot.who]:null;
@@ -167,7 +216,9 @@ function paint(){
   p.querySelector('b').textContent=s.price;
   p.querySelector('em').textContent=lead?(lot.who===me?'You are leading':lead[0]):'No bids yet';
   arena?.update(s);
-  const key=`${lot.n}|${round}|${lot.hist.length}`;if(key!==clockKey){clockKey=key;clockAt=Date.now()}
+  const key=`${lot.n}|${round}|${lot.hist.length}`;if(key!==clockKey){clockKey=key;remain=BID_TIME;tickAt=Date.now()}
+  paintTv(s,lead);
+  stageEl.querySelector('.s5-hist').innerHTML=[...lot.hist].reverse().slice(0,7).map(([t,v])=>`<li class="${t===me?'me':''}" style="--team:${T[t][1]}"><span>${code(T[t][0])}</span><b>${$(v)}</b></li>`).join('');
   if(soldCount!==null&&sold.length===soldCount+1){
     const [name,team,amount]=sold[sold.length-1],none=team==null;
     arena?.result({team,soldTitle:none?'UNSOLD':team===me?'YOURS!':'SOLD!',soldText:none?name:`${name} · ${$(amount)}`,soldSub:none?'':T[team][0],soldColor:none?'#475569':T[team][1],soldSubColor:'#fff'});
@@ -183,8 +234,8 @@ function build(){
   if(!on){document.body.classList.remove('s5-scrolled','s5-full');panel='';show();soldCount=null;return}
   if(box.dataset.s5)return;
   box.dataset.s5=1;
-  if(!stageEl||lastMe!==me){stageEl=makeStage();lastMe=me;view='tv';panel='';paintCams()}
-  const wrap=el('<div class="s5-wrap"></div>');wrap.append(stageEl,aprog,tiles);box.prepend(wrap);
+  if(!stageEl||lastMe!==me){stageEl=makeStage();lastMe=me;view=firstView();panel='';paintCams()}
+  const wrap=el('<div class="s5-wrap"></div>');wrap.append(stageEl,aprog);box.prepend(wrap);if(wide.matches)wrap.append(tiles);else stageEl.append(tiles);
 
   // the watchlist star and the reset button keep their own handlers
   const star=box.querySelector('.pcard button.st');

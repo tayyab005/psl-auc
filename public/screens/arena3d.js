@@ -245,6 +245,7 @@ cv.addEventListener('webglcontextrestored',()=>setTimeout(()=>{reflections();if(
 const eye=new T3.Vector3(0,10,17),look=new T3.Vector3(0,3,-8),goalEye=eye.clone(),goalLook=look.clone();
 let yaw=0,pitch=0,zoom=0,view='tv',dirty=true,speed=.045;
 function setView(v){view=v;shot=null;tables.forEach(t=>{if(t&&t.mine)t.crew.visible=v!=='seat'});yaw=0;pitch=0;zoom=0;hold=0;next=0;speed=.07;
+ if(v==='wide'){goalEye.set(0,5.4,7);goalLook.set(0,3.5,-11)}
  if(v==='seat'){goalEye.set(0,4.5,11.4);goalLook.set(0,1.7,-6)}
  if(v==='stage'){goalEye.set(0,4.2,2.4);goalLook.set(0,3.9,-13)}
  if(v==='top'){goalEye.set(0,14.5,6.5);goalLook.set(0,0,-.5)}
@@ -329,7 +330,9 @@ function size(){const w=cv.parentElement?.clientWidth||0,h=cv.parentElement?.cli
 function step(t){
  const directed=view==='tv'&&direct(t);
  if(!directed){eye.lerp(goalEye,speed);look.lerp(goalLook,speed)}
- size();cam.fov=(cam.aspect<.75?70:cam.aspect<1.2?56:44)+zoom+(directed?zoomShot:0);cam.updateProjectionMatrix();
+ size();cam.fov=(cam.aspect<.75?70:cam.aspect<1.2?56:44)+zoom+(directed?zoomShot:0);
+ if(view==='wide')cam.fov=Math.min(88,Math.max(34,2*Math.atan(12.9/18/cam.aspect)*180/Math.PI))+zoom;
+ cam.updateProjectionMatrix();
  if(!xrSession)aim();
  // a soft light on whatever the camera is framing
  face_light.position.lerpVectors(look,eye,.55);face_light.position.y+=.9;face_light.intensity=directed&&shot&&eye.distanceTo(look)<6?.55:0;
