@@ -4,7 +4,7 @@ import Champions from '../components/Champions';
 import JsonLd from '../components/JsonLd';
 import {siteUrl} from '../lib/site';
 import {articles,niceDate} from '../lib/news';
-export const metadata={title:'PSL 12 Mock Auction 2027: build your squad | PSL Fan Zone',description:'Free PSL 12 mock auction 2027: bid with live commentary, build your squad, and follow retentions, direct signings and PSL news.',alternates:{canonical:'/'}};
+export const metadata={title:'PSL Fan Zone: PSL 12 mock auction, news and teams',description:'Free PSL 12 mock auction 2027: bid with live commentary, build your squad, and follow retentions, direct signings and PSL news.',alternates:{canonical:'/'}};
 const champions=[[1,2016,'iu','islamabad-united'],[2,2017,'pz','peshawar-zalmi'],[3,2018,'iu','islamabad-united'],[4,2019,'qg','quetta-gladiators'],[5,2020,'kk','karachi-kings'],[6,2021,'ms','multan-sultans'],[7,2022,'lq','lahore-qalandars'],[8,2023,'lq','lahore-qalandars'],[9,2024,'iu','islamabad-united'],[10,2025,'lq','lahore-qalandars'],[11,2026,'pz','peshawar-zalmi']].reverse();
 const disclaimer='Disclaimer: PSL Fan Zone is an unofficial, fan-made community project and simulation tool. It is not affiliated with, endorsed by, or connected to the Pakistan Cricket Board (PCB), the Pakistan Super League (PSL), or any PSL franchises. All player names, team names, and related references belong to their respective owners and are used solely for informational and entertainment purposes.';
 export default function H(){const code=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
