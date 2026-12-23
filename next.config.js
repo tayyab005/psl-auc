@@ -4,6 +4,8 @@ const policy=["default-src 'self'","script-src 'self' 'unsafe-inline' 'unsafe-ev
 const security=Object.entries({'Content-Security-Policy':policy,'X-Content-Type-Options':'nosniff','X-Frame-Options':'SAMEORIGIN','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()'}).map(([key,value])=>({key,value}));
 module.exports={
  poweredByHeader:false,
+ // pages that refresh on the server need the news files too
+ outputFileTracingIncludes:{'/*':['./data/**/*']},
  // large files that rarely change: keep for a week, then refresh quietly in the background
  async headers(){return[{source:'/:path*',headers:security},...['/models/:path*','/vendor/:path*','/home/:path*'].map(source=>({source,headers:[{key:'Cache-Control',value:'public, max-age=604800, stale-while-revalidate=2592000'}]}))]},
  async redirects(){return['/auction.html','/auction','/auction-v2.html'].map(source=>({source,destination:'/auction-room',permanent:false}))},

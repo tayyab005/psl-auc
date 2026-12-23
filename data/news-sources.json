@@ -1,0 +1,13 @@
+{
+ "feeds": [
+  {"name": "Google News", "url": "https://news.google.com/rss/search?q=%22PSL%22+cricket+when:2d&hl=en-PK&gl=PK&ceid=PK:en"},
+  {"name": "Google News", "url": "https://news.google.com/rss/search?q=Pakistan+Super+League+retention+OR+coach+when:2d&hl=en-PK&gl=PK&ceid=PK:en"},
+  {"name": "ProPakistani", "url": "https://propakistani.pk/category/sports/feed/"},
+  {"name": "Dawn", "url": "https://www.dawn.com/feeds/sport"},
+  {"name": "Business Recorder", "url": "https://www.brecorder.com/feeds/latest-news"}
+ ],
+ "mustMention": ["PSL", "Pakistan Super League", "Islamabad United", "Karachi Kings", "Lahore Qalandars", "Multan Sultans", "Peshawar Zalmi", "Quetta Gladiators", "Hyderabad Kingsmen", "Rawalpindiz"],
+ "important": {"Retention": ["retain", "retention", "released"], "Coach": ["coach", "mentor"], "Signing": ["signing", "signs", "signed", "trade"]},
+ "maxPerRun": 5,
+ "maxAgeHours": 36
+}
