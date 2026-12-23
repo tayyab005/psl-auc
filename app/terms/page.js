@@ -1,6 +1,6 @@
 import Page from '../../components/Page';
 import {email} from '../../lib/contact';
-export const metadata={title:'Terms of Use | PSL Fan Zone',description:'The terms for using PSL Fan Zone.',alternates:{canonical:'/terms'}};
+export const metadata={title:'Terms of Use | PSL Fan Zone',description:'The terms for using PSL Fan Zone, a free and unofficial fan-made PSL mock auction and information site.',alternates:{canonical:'/terms'}};
 export default function Terms(){return <Page title="Terms of use" updated="22 December 2026">
   <p>By using PSL Fan Zone you agree to these terms. If you do not agree, please do not use the site.</p>
   <h2>For entertainment</h2>

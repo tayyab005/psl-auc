@@ -53,3 +53,34 @@ html body.pro-auction .sp-slot label{display:flex;flex:none;align-items:center;g
 html body.pro-auction .sp-slot input[type=number]{width:52px}
 html body.pro-auction .sp-slot .sp-btn::after{inset:-4px -2px}
 html body.pro-auction .sp-slot label input[type=number]{width:60px;padding:0 2px}
+
+/* planner: a summary table, then one card per role with a local and a foreign stepper */
+.sp-split{width:100%;border-collapse:collapse;text-align:center;background:#0a1a12;border-radius:12px;overflow:hidden}
+.sp-split th,.sp-split td{padding:6px 3px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sp-split thead th{font:700 9px var(--head);letter-spacing:.08em;text-transform:uppercase;color:#94A3B8}
+.sp-split tbody th{text-align:left;padding-left:10px;font:700 12px var(--head);color:#d6aa5a}.sp-split td{font:800 15px var(--head);color:#fff}
+.sp-split tr.over td:nth-child(4){color:#fca5a5}.sp-split tr.under td:nth-child(4){color:#22E584}
+.sp-money{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0 2px;text-align:center}
+.sp-money span{padding:5px 2px;border-radius:9px;background:#07100c;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#94A3B8}
+.sp-money b{display:block;font:700 13px var(--head);letter-spacing:0;text-transform:none;color:#fff;white-space:nowrap}.sp-money b.red,.sp-row .red{color:#fca5a5}.sp-row .green{color:#22E584}
+.sp-warn{margin:4px 0;padding:6px 10px;border-radius:9px;background:#220c0c;border:1px solid #f87171;font-size:11.5px;color:#fecaca}
+.sp .sp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:6px;margin-top:6px;align-items:start}
+.sp-row{padding:8px;border-radius:12px;background:#07100c;border:1px solid rgba(255,255,255,.1)}
+.sp-row header{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.sp-row header b{font:800 13px var(--head);color:#fff}.sp-row header small{font-size:10px;color:#94A3B8}
+.sp-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sp-cell{padding:4px 6px 5px;border-radius:10px;background:#10261c;border:1px solid transparent;text-align:center}
+.sp-cell.over{border-color:#f87171;background:#220c0c}.sp-cell.met{border-color:#22E584}
+.sp-cell>small{display:block;font:700 9px var(--head);letter-spacing:.1em;text-transform:uppercase;color:#d6aa5a}
+.sp-cell>div{display:flex;align-items:center;justify-content:space-between;margin:2px 0}
+.sp-cell b{font:800 20px var(--head);color:#fff}.sp-cell>span{display:block;font-size:9.5px;color:#94A3B8;white-space:nowrap}
+html body.pro-auction .sp .sp-cell .sp-btn{width:32px;min-width:32px;height:32px;min-height:32px}
+html body.pro-auction .sp .sp-btn:disabled{opacity:.25}
+html body.pro-auction .sp button.sp-role{display:block;width:100%;min-height:30px;height:30px;margin:6px 0 0;padding:0;border-radius:8px;border:1px solid rgba(214,170,90,.45);background:none;box-shadow:none;font:700 11px var(--head);color:#d6aa5a}
+html body.pro-auction .sp button.sp-role[aria-expanded=true]{background:#d6aa5a;color:#03120C}
+.sp-detail{margin-top:5px}
+html body .sp .sp-detail .sp-slot{margin:0 0 3px;padding:3px 5px;gap:4px}
+html body .sp .sp-detail .sp-who b{font-size:10.5px}
+html body.pro-auction .sp .sp-detail .sp-btn{width:28px;min-width:28px;height:28px;min-height:28px}
+html body.pro-auction .sp .sp-detail input[type=number]{width:52px;min-height:28px;height:28px}
+.sp-names{margin:5px 0 0}

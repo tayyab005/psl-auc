@@ -1,0 +1,50 @@
+{
+ "updated": "23 December 2026",
+ "retained": {
+  "multan-sultans": [
+   {
+    "name": "Sahibzada Farhan",
+    "source": "br_ms"
+   },
+   {
+    "name": "Ashton Turner",
+    "source": "br_ms"
+   },
+   {
+    "name": "Arafat Minhas",
+    "source": "br_ms"
+   }
+  ]
+ },
+ "signingSource": {
+  "Daryl Mitchell": "br_ds",
+  "Wanindu Hasaranga": "br_ds",
+  "Will Sutherland": "br_ds",
+  "Lance Morris": "br_ms",
+  "Jake Fraser-McGurk": "br_ms",
+  "Matt Henry": "ary",
+  "Adil Rashid": "ary",
+  "Lockie Ferguson": "ary",
+  "Kamindu Mendis": "ary",
+  "Matthew Short": "ary",
+  "Aaron Hardie": "nat"
+ },
+ "sources": {
+  "br_ms": {
+   "name": "Business Recorder",
+   "url": "https://brecorder.com/news/40454631/psl-12-multan-sultans-retain-sahibzada-farhan-after-impressive-debut-season"
+  },
+  "br_ds": {
+   "name": "Business Recorder",
+   "url": "https://www.brecorder.com/news/40453747/lahore-qalandars-quetta-gladiators-announce-direct-signings-for-psl-12"
+  },
+  "ary": {
+   "name": "ARY News",
+   "url": "https://arynews.tv/psl-franchises-allowed-additional-direct-signings-for-season-12"
+  },
+  "nat": {
+   "name": "The Nation",
+   "url": "https://www.nation.com.pk/09-Dec-2026/pcb-approves-direct-signings-opens-trade-window-psl-12"
+  }
+ }
+}

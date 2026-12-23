@@ -32,62 +32,60 @@ function data(){
   });
   return{sq,purse,rows};
 }
-// picked above plan is red, below plan is green, exactly on plan is a steady tick; no plan, no dot
-const state=(have,want)=>!want?'none':have>want?'over':have<want?'under':'met';
-const dot=(s,label)=>s==='none'?'<i class="sp-dot none"></i>':`<i class="sp-dot ${s}" role="img" aria-label="${label}: ${s==='over'?'above plan':s==='under'?'below plan':'on plan'}"></i>`;
-const worst=list=>list.includes('over')?'over':list.includes('under')?'under':list.includes('met')?'met':'none';
+// bought above plan is red, below plan is green, exactly on plan is a steady tick
+const state=(have,want)=>!want?(have?'over':'none'):have>want?'over':have<want?'under':'met';
+const LABEL={l:'Local',o:'Foreign'};
+const opened=new Set(); // roles whose budgets are showing; kept across redraws
 
-function side(x,sideKey,label){
-  const buys=sideKey==='l'?x.buysL:x.buysO,want=sideKey==='l'?x.planL:x.planO;
-  const rows=places(x.r,sideKey).map((b,i)=>{const got=buys[i],s=got&&b?(got.p>b?'over':got.p<b?'under':'met'):'none';
-    return `<div class="sp-slot ${s}"><span class="sp-num">${sideKey==='l'?'L':'O'}${i+1}</span>
-      <span class="sp-who">${got?`<b>${got.n}</b><small>Bought ${$(got.p)}</small>`:'<em>Open</em>'}</span>
-      <button type="button" class="sp-btn minus" onclick="slotAdd('${x.r}','${sideKey}',${i},-25)" aria-label="${x.name} ${label} slot ${i+1}: less budget"></button>
-      <label><input type="number" inputmode="decimal" min="0" step="0.25" value="${b/100}" onchange="slotSet('${x.r}','${sideKey}',${i},this.value*100)" aria-label="${x.name} ${label} slot ${i+1} budget in crore"><span>cr</span></label>
-      <button type="button" class="sp-btn plus" onclick="slotAdd('${x.r}','${sideKey}',${i},25)" aria-label="${x.name} ${label} slot ${i+1}: more budget"></button></div>`}).join('');
-  const st=state(buys.length,want);
-  return `<div class="sp-line"><span class="sp-lab">${label}</span>${dot(st,label)}<span class="sp-count"><b>${want}</b> planned${buys.length?` · ${buys.length} bought`:''}</span>
-    <button type="button" class="sp-btn minus" onclick="slotStep('${x.r}','${sideKey}',-1)" aria-label="${x.name} ${label}: plan one fewer"></button><button type="button" class="sp-btn plus" onclick="slotStep('${x.r}','${sideKey}',1)" aria-label="${x.name} ${label}: plan one more"></button></div>${rows}`;
+function slotRows(x,side){
+  const buys=side==='l'?x.buysL:x.buysO,label=LABEL[side];
+  return places(x.r,side).map((b,i)=>{const got=buys[i],s=got&&b?(got.p>b?'over':got.p<b?'under':'met'):'none';
+    return `<div class="sp-slot ${s}"><span class="sp-who"><b>${label} ${i+1}</b><small>${got?`${got.n} · ${$(got.p)}`:'not bought yet'}</small></span>
+      <button type="button" class="sp-btn minus" onclick="slotAdd('${x.r}','${side}',${i},-25)" aria-label="${x.name} ${label} ${i+1}: lower budget"></button>
+      <label><input type="number" inputmode="decimal" min="0" step="0.25" value="${b/100}" onchange="slotSet('${x.r}','${side}',${i},this.value*100)" aria-label="${x.name} ${label} ${i+1}: budget in crore"><span>cr</span></label>
+      <button type="button" class="sp-btn plus" onclick="slotAdd('${x.r}','${side}',${i},25)" aria-label="${x.name} ${label} ${i+1}: raise budget"></button></div>`}).join('');
 }
-function card(x){
-  const s=state(x.spent,x.budget),left=x.budget-x.spent;
-  const overall=worst([s,state(x.buysL.length,x.planL),state(x.buysO.length,x.planO)]);
-  const pct=x.budget?Math.min(100,x.spent/x.budget*100):0;
-  return `<article class="sp-card ${overall}">
-    <header><span class="ico" data-i="${ICON[x.r]}" aria-hidden="true"></span><h4>${x.name}</h4>${dot(overall,x.name)}</header>
-    <p class="sp-names">${x.players.map(p=>`<span>${p.n}${p.o?' ✈':''}</span>`).join('')||'<em>No one yet</em>'}</p>
-    ${side(x,'l','Local')}
-    ${side(x,'o','Overseas')}
-    <div class="sp-bar ${s}"><i style="width:${pct}%"></i></div>
-    <p class="sp-sum">Budget <b>${$(x.budget)}</b> · spent <b>${$(x.spent)}</b>${x.budget?` · ${left<0?`<span class="red">over by ${$(-left)}</span>`:`<span class="green">${$(left)} left</span>`}`:''}</p>
+function cell(x,side){
+  const got=(side==='l'?x.buysL:x.buysO).length,want=side==='l'?x.planL:x.planO,label=LABEL[side];
+  const s=state(got,want),note=!want&&!got?'none planned':got>want?`${got} bought, ${got-want} extra`:got===want?`${got} bought ✓`:`${got} bought, ${want-got} left`;
+  return `<div class="sp-cell ${s}"><small>${label}</small><div>
+    <button type="button" class="sp-btn minus" onclick="slotStep('${x.r}','${side}',-1)" aria-label="${x.name} ${label}: plan one fewer" ${want?'':'disabled'}></button>
+    <b aria-label="${want} planned">${want}</b>
+    <button type="button" class="sp-btn plus" onclick="slotStep('${x.r}','${side}',1)" aria-label="${x.name} ${label}: plan one more"></button></div><span>${note}</span></div>`;
+}
+function row(x){
+  const left=x.budget-x.spent,open=opened.has(x.r),planned=x.planL+x.planO;
+  return `<article class="sp-row">
+    <header><b>${x.name}</b><small>${x.players.length} in squad${x.budget?` · <span class="${left<0?'red':'green'}">${left<0?'over by '+$(-left):$(left)+' of '+$(x.budget)+' left'}</span>`:''}</small></header>
+    <div class="sp-pair">${cell(x,'l')}${cell(x,'o')}</div>
+    ${planned||x.players.length?`<button type="button" class="sp-role" data-open="${x.r}" aria-expanded="${open}">${planned?'Set price for each player':'See players'}</button>`:''}
+    <div class="sp-detail" data-detail="${x.r}" ${open?'':'hidden'}>
+      ${slotRows(x,'l')}${slotRows(x,'o')}
+      ${x.players.length?`<p class="sp-names">${x.players.map(p=>`<span>${p.n} · ${p.o?'Foreign':'Local'}${p.how==='Direct'||p.how==='Retained'?` · ${p.how}`:''}</span>`).join('')}</p>`:''}
+    </div>
   </article>`;
 }
 function render(){
   const {sq,purse,rows}=data();
-  const planned=rows.reduce((a,x)=>a+x.planL+x.planO,0),os=sq.filter(p=>p.o).length;
+  const planL=rows.reduce((a,x)=>a+x.planL,0),planO=rows.reduce((a,x)=>a+x.planO,0);
+  const bought=sq.filter(p=>p.how!=='Direct'&&p.how!=='Retained'),gotL=bought.filter(p=>!p.o).length,gotO=bought.length-gotL;
+  const os=sq.filter(p=>p.o).length,keptO=os-gotO;
   const budget=rows.reduce((a,x)=>a+x.budget,0),spent=rows.reduce((a,x)=>a+x.spent,0),free=purse-Math.max(0,budget-spent);
-  const signed=sq.filter(p=>p.how==='Direct'||p.how==='Retained'),kept=sq.filter(p=>p.how==='Retained').length;
   const other=sq.filter(p=>!'BKAFS'.includes((p.role||X[p.n])||'-'));
-  const tile=(label,value,note,bad)=>`<div class="${bad?'bad':''}"><small>${label}</small><b>${value}</b><span>${note}</span></div>`;
+  const line=(name,got,want,total)=>`<tr class="${state(got,want)}"><th>${name}</th><td>${want}</td><td>${got}</td><td>${got>want?'+'+(got-want):want-got}</td><td>${total}</td></tr>`;
   return `<section class="sp" id="sp">
-    <header class="sp-head"><h3>Squad planner</h3><p><i class="sp-dot under"></i>below plan <i class="sp-dot over"></i>above plan <i class="sp-dot met"></i>on plan</p></header>
-    <h5>Your squad, with retentions and signings</h5>
-    <div class="sp-tiles">
-      ${tile('Squad',sq.length+' / 20',`${kept} retained · ${signed.length-kept} signed`)}
-      ${tile('Overseas',os+' / 7','min 5',os>7)}
-      ${tile('Purse left',$(purse),'to spend')}
-    </div>
-    <h5>Your plan, auction buys only</h5>
-    <div class="sp-tiles">
-      ${tile('Slots planned',planned,`${sq.length+planned} with your squad`,sq.length+planned>20)}
-      ${tile('Budgeted',$(budget),'across your slots')}
-      ${tile('Free after plan',free<0?'-'+$(-free):$(free),free<0?'over your purse':'unplanned',free<0)}
-    </div>
-    <div class="sp-cards">${rows.map(card).join('')}</div>
+    <header class="sp-head"><h3>Squad planner</h3><p>Choose how many to buy, then set prices</p></header>
+    <table class="sp-split"><thead><tr><th></th><th>Planned</th><th>Bought</th><th>To buy</th><th>In squad</th></tr></thead>
+      <tbody>${line('Local',gotL,planL,sq.length-os)}${line('Foreign',gotO,planO,os+' / 7')}</tbody></table>
+    <p class="sp-money"><span>Purse <b>${$(purse)}</b></span><span>Planned spend <b>${$(budget)}</b></span><span>Free <b class="${free<0?'red':''}">${free<0?'-'+$(-free):$(free)}</b></span></p>
+    ${keptO+Math.max(planO,gotO)>7?`<p class="sp-warn">Your plan needs ${keptO+Math.max(planO,gotO)} foreign players. The limit is 7.</p>`:''}
+    <div class="sp-cards">${rows.map(row).join('')}</div>
     ${other.length?`<p class="sp-note">No role listed: ${other.map(p=>p.n).join(', ')}</p>`:''}
-    <p class="sp-note">Retained and signed players count in your squad totals, not in your plan.</p>
   </section>`;
 }
+document.addEventListener('click',e=>{const b=e.target.closest?.('.sp [data-open]');if(!b)return;
+  const r=b.dataset.open,on=!opened.has(r);on?opened.add(r):opened.delete(r);
+  b.setAttribute('aria-expanded',on);b.closest('.sp').querySelector(`[data-detail="${r}"]`).hidden=!on});
 
 // the desktop planner column scrolls by itself: keep its place when the game redraws
 let columnAt=0;

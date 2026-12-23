@@ -5,12 +5,12 @@ import JsonLd from '../components/JsonLd';
 import {siteUrl} from '../lib/site';
 import {articles,niceDate} from '../lib/news';
 export const revalidate=3600;
-export const metadata={title:'PSL 12 Mock Auction 2027: build your squad | PSL Fan Zone',description:'Free PSL 12 mock auction with retentions, direct signings, team purses, squads and PSL news.',alternates:{canonical:'/'}};
+export const metadata={title:'PSL 12 Mock Auction 2027: build your squad | PSL Fan Zone',description:'Free PSL 12 mock auction 2027: bid with live commentary, build your squad, and follow retentions, direct signings and PSL news.',alternates:{canonical:'/'}};
 const champions=[[1,2016,'iu','islamabad-united'],[2,2017,'pz','peshawar-zalmi'],[3,2018,'iu','islamabad-united'],[4,2019,'qg','quetta-gladiators'],[5,2020,'kk','karachi-kings'],[6,2021,'ms','multan-sultans'],[7,2022,'lq','lahore-qalandars'],[8,2023,'lq','lahore-qalandars'],[9,2024,'iu','islamabad-united'],[10,2025,'lq','lahore-qalandars'],[11,2026,'pz','peshawar-zalmi']].reverse();
 const disclaimer='Disclaimer: PSL Fan Zone is an unofficial, fan-made community project and simulation tool. It is not affiliated with, endorsed by, or connected to the Pakistan Cricket Board (PCB), the Pakistan Super League (PSL), or any PSL franchises. All player names, team names, and related references belong to their respective owners and are used solely for informational and entertainment purposes.';
 export default function H(){const code=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
 return<>
-<JsonLd data={{'@context':'https://schema.org','@graph':[{'@type':'WebSite',name:'PSL Fan Zone',url:siteUrl},{'@type':'Organization',name:'PSL Fan Zone',url:siteUrl,logo:siteUrl+'/apple-touch-icon.png',email:'zonepslfan@gmail.com'}]}}/>
+<JsonLd data={{'@context':'https://schema.org','@graph':[{'@type':'WebSite',name:'PSL Fan Zone',url:siteUrl},{'@type':'Organization',name:'PSL Fan Zone',url:siteUrl,logo:siteUrl+'/apple-touch-icon.png',email:'zonepslfan@gmail.com'},{'@type':'WebApplication',name:'PSL 12 Mock Auction',url:siteUrl+'/auction-room',applicationCategory:'GameApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'PKR'}}]}}/>
 <section className="hx">
  <div className="hx-scene" aria-hidden="true">{Array.from({length:14},(_,i)=><i key={i} style={{left:`${(i*37)%96+2}%`,top:`${48+(i*13)%18}%`,animationDelay:`${(i*.73)%5}s`}}/>)}</div>
  <p className="hx-brand">PSL <b>Fan Zone</b></p>
