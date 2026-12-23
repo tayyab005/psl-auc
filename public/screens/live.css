@@ -312,3 +312,46 @@ html body.s5.pro-auction .s5-menu>button{min-height:38px}
 html body .s5-stage .s5-top{z-index:8}
 html body.s5.pro-auction .s5-top .s5-voice{width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;font-size:14px;line-height:1;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.3);box-shadow:none;filter:grayscale(1);opacity:.75}
 html body.s5.pro-auction .s5-top .s5-voice[aria-pressed=true]{filter:none;opacity:1;background:#163a29;border-color:#22E584}
+
+/* phones held sideways: one slim row of bid buttons, the room on the left, the lot on the right */
+@media(orientation:landscape) and (max-height:500px) and (max-width:999px){
+  html body.pro-auction #pro-dock:not([hidden]):not(.min){display:flex;align-items:center;gap:6px;max-width:none;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));border-radius:14px 14px 0 0}
+  html body.pro-auction #pro-dock:not(.min) .pro-line{order:2;flex:none;gap:4px}
+  html body.pro-auction #pro-dock:not(.min) .pro-handle,html body.pro-auction #pro-dock .pro-adslot{display:none}
+  html body.pro-auction #pro-dock:not(.min) .pro-bids{flex:1;min-width:0;display:grid;grid-template-columns:2.2fr repeat(3,1fr) 1.1fr 1fr;gap:5px}
+  html body.pro-auction #pro-dock .pro-bids button[class]{grid-column:auto!important;min-height:40px!important;height:40px;font-size:12px;white-space:nowrap}
+  html body.pro-auction #pro-dock .pro-bids button.k-bid{font-size:14px}
+  html body.pro-auction #pro-dock .pro-bids button.k-pass{order:5}html body.pro-auction #pro-dock .pro-bids button.k-jump{order:3}html body.pro-auction #pro-dock .pro-bids button.k-sold{order:6}
+
+  html body.s5.pro-auction .s5-wrap{display:block;height:auto;min-height:0;max-height:none}
+  html body.s5.pro-auction .s5-wrap .s5-stage{display:grid;grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto auto minmax(0,1fr) auto;gap:4px 6px;padding:0 6px 0 0;min-height:0;max-height:none;height:calc(100svh - var(--navh,60px) - var(--dockh,60px) - 6px)}
+  html body.s5-full.pro-auction .s5-wrap .s5-stage{height:auto}
+  html body.s5 .s5-stage .s5-view{position:relative;inset:auto;grid-column:1;grid-row:1/-1;min-height:0}
+  html body.s5 .s5-stage .s5-canvas{position:absolute;inset:0}
+  html body .s5-stage .s5-top{right:246px}
+  html body.s5.pro-auction .s5-view-btn{right:252px;top:52px}
+  html body.s5 .s5-stage .s5-cams{right:252px;top:88px;gap:3px}
+  html body.s5.pro-auction .s5-stage .s5-cams button{min-height:28px}
+  html body.s5 .s5-stage:not(.flat) .s5-lower{position:static;grid-column:2;grid-row:1;width:auto;margin:4px 0 0;padding:4px 8px}
+  html body.s5 .s5-stage:not(.flat) .s5-clock{position:static;grid-column:2;grid-row:2;width:auto;padding:3px 8px}
+  html body.s5 .s5-stage .s5-clock b{font-size:1rem}
+  html body.s5 .s5-stage:not(.flat) .s5-hist{position:static;grid-column:2;grid-row:3;display:block;width:auto;min-height:0;margin:0;overflow:hidden}
+  html body.s5 .s5-stage .s5-hist li{display:flex;margin:0 0 2px;font-size:10px;padding:1px 6px}
+  html body.s5 .s5-stage .s5-tabs{position:static;grid-column:2;grid-row:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:auto;margin:0 0 4px;padding:0}
+  html body.s5.pro-auction .s5-stage .s5-tabs button{min-height:30px;min-width:0;padding:1px}
+  html body.s5 .s5-stage .s5-tabs span{font-size:7px;letter-spacing:0}.s5-stage .s5-tabs b{font-size:10px}
+  html body.s5 .s5-stage .s5-tabs button.s5-hide,html body.s5 .s5-stage .s5-tabs [data-fold]{display:none}
+  html body.s5 .s5-stage::after{display:none}
+  html body.s5 .s5-stage.flat .s5-tv{position:relative;inset:auto;grid-column:1;grid-row:1/-1;margin:48px 0 0;padding:2px 10px 4px;justify-content:flex-start}
+  html body.s5 .s5-stage.flat .s5-clock{position:static;grid-column:2;grid-row:2;width:auto;padding:3px 8px}
+  html body.s5 .s5-stage.flat .tv-stats,html body.s5 .s5-stage.flat .tv-race,html body.s5 .s5-stage.flat .tv-hist li:nth-child(n+3){display:none}
+  html body .s5-stage.flat .tv-player h2{font-size:1.2rem}
+  html body.s5 .s5-stage.flat .tv-player{padding-right:0}.s5-stage.flat .tv-av{width:40px;height:40px;font-size:14px}
+  html body.s5 .s5-stage.flat .tv-bid{padding:4px 12px}.s5-stage.flat .tv-bid b{font-size:1.8rem}.s5-stage.flat .tv-lead img{width:26px;height:31px}
+  html body .s5-stage .s5-menu{top:48px;right:8px;width:310px;max-height:calc(100svh - var(--navh,60px) - var(--dockh,60px) - 58px);display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px}
+  html body.s5 .s5-stage .s5-menu .s5-times{grid-column:1/-1}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:620px){
+  html body.pro-auction .pro-nav a{padding:0 4px;font-size:11.5px}html body.pro-auction .pro-nav a[data-icon]::before,html body.pro-auction .pro-nav #ft-btn::before{display:none}
+  html body.pro-auction .pro-nav #ft-btn{padding:0 4px;font-size:11.5px}
+}
