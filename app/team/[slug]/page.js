@@ -2,7 +2,7 @@ import {teams,getPlayers} from '../../../lib/data';
 import {ROLES,PlayerCard,money,crest} from '../../../components/cards';
 import JsonLd from '../../../components/JsonLd';
 import {articles,niceDate} from '../../../lib/news';
-import {retainedBy} from '../../../lib/tracker';
+import {retainedBy,updated} from '../../../lib/tracker';
 import stats from '../../../data/stats.json';
 import {siteUrl} from '../../../lib/site';
 export const dynamicParams=false;
@@ -21,6 +21,7 @@ export default async function P({params}){
     <JsonLd data={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Home','/'],['Teams','/teams'],[t.name,`/team/${t.slug}`]].map(([name,u],i)=>({'@type':'ListItem',position:i+1,name,item:siteUrl+u}))}}/>
     <header className="th"><a className="th-back" href="/teams">← All teams</a><img src={crest(t.name)} alt=""/><h1>{t.name}</h1>
       <div className="th-stats"><div><b>{all.length}</b><small>2026 squad</small></div><div><b>{all.filter(p=>p.Overseas==='Yes').length}</b><small>Overseas</small></div><div><b>{money(spend)}</b><small>Direct signings</small></div></div></header>
+    <p className="muted">{kept.length?`${t.name} have retained ${kept.map(p=>p.name).join(', ')} for PSL 12.`:`${t.name} have no retentions in our tracker yet.`}{t.direct.length>0&&` Direct signings: ${t.direct.map(d=>d.name).join(', ')}.`} Last updated {updated}.</p>
     <h2 className="sec">PSL 12 squad so far</h2>
     <div className="rt-sum four"><div><b>{so.length}/7</b><small>Places filled</small></div><div><b>{so.filter(p=>p.foreign).length}</b><small>Foreign</small></div><div><b>{so.filter(p=>!p.foreign).length}</b><small>Local</small></div><div><b>{7-so.length}</b><small>Places left</small></div></div>
     <div className="tm-roles">{ROLES.map(([r,ic,l])=><div key={r} className={so.some(p=>p.role===r)?'':'none'}><img src={`/icons/${ic}.svg`} alt=""/><b>{so.filter(p=>p.role===r).length}</b><small>{l}</small></div>)}</div>
