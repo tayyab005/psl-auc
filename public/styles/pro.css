@@ -516,3 +516,10 @@ body.pro-auction .pro-nav #ft-btn{gap:4px}body.pro-auction .pro-nav #ft-btn::bef
 @media(max-width:410px){html body.pro-auction .pro-nav #ft-btn{flex:none;padding:0 2px;font-size:11px}}
 @media(max-width:410px){html body.pro-auction .pro-nav a{padding:0 2px;font-size:11.5px}html body.pro-auction .pro-nav #pro-mute{width:36px;min-width:36px;flex:none}html body.pro-auction .pro-nav .pro-logo{width:36px;font-size:11px}}
 @media(max-width:340px){html body.pro-auction .pro-nav a,html body.pro-auction .pro-nav #ft-btn{font-size:10.5px;padding:0 1px}html body.pro-auction .pro-nav .pro-logo{display:none}}
+/* brand logo in the top bar; the words stay in the page for screen readers */
+html body .pro-nav a.pro-logo[href]{flex:none;width:128px;height:30px;padding:0;font-size:0;line-height:0;background:url(/logo.svg) left center/contain no-repeat}
+@media(max-width:700px){html body .pro-nav a.pro-logo[href]{width:40px;background-image:url(/logo-mark.svg)}}
+@media(min-width:701px) and (max-width:1100px){html body .pro-nav a.pro-logo[href]{width:44px;background-image:url(/logo-mark.svg)}}
+@media(max-width:410px){html body.pro-auction .pro-nav a.pro-logo[href]{width:36px}}
+/* a small mark above the name on the home page */
+html body .hx-brand::before{content:'';display:block;width:52px;height:28px;margin:0 auto 4px;background:url(/logo-mark.svg) center/contain no-repeat}
