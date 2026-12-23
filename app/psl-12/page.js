@@ -5,7 +5,7 @@ import {articles,niceDate} from '../../lib/news';
 import {playerSlug} from '../../lib/slug';
 import {retainedBy,updated} from '../../lib/tracker';
 import JsonLd from '../../components/JsonLd';
-export const metadata={title:'PSL 12 (2027): Dates, Teams and Auction | PSL Fan Zone',description:'PSL 12 guide: season dates, the eight teams, direct signings, retention deadline, player auction date and latest news.',alternates:{canonical:'/psl-12'}};
+export const metadata={title:'PSL 12 (2027): Start Date, Auction Date and Teams | PSL Fan Zone',description:'When does PSL 12 start? PSL dates for fans: season from 18 March 2027, PSL auction date, retention deadline, teams and signings.',alternates:{canonical:'/psl-12'}};
 // short, direct answers to the questions people ask; the same text is given to search engines
 const kept=teams.map(t=>({name:t.name,players:retainedBy(t.slug).map(p=>p.name)})).filter(t=>t.players.length);
 const ANSWERS=[
