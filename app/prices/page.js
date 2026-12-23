@@ -5,7 +5,6 @@ import {playerSlug} from '../../lib/slug';
 import JsonLd from '../../components/JsonLd';
 import {siteUrl} from '../../lib/site';
 export const metadata={title:'Most Expensive PSL Players by Role: price guide | PSL Fan Zone',description:'The most expensive PSL players by last price: batters, wicketkeepers, all-rounders, fast bowlers and spinners.',alternates:{canonical:'/prices'}};
-export const revalidate=60;
 export default async function P(){
   const all=(await getPlayers()).slice().sort((a,b)=>b.LastPSLPrice-a.LastPSLPrice);
   const table=(title,list)=><section key={title} className="pg"><h2>{title}</h2><ol>{list.map(p=><li key={p.Player}><span><a href={`/players/${playerSlug(p.Player)}`}>{p.Player}</a><small>{p.Team2026}{p.Overseas==='Yes'?' · foreign':''}</small></span><b>{money(p.LastPSLPrice)}</b></li>)}</ol></section>;

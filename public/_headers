@@ -1,0 +1,13 @@
+# Headers for files Cloudflare serves directly. Keep in step with next.config.js.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' blob: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+/models/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/vendor/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/home/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

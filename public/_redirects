@@ -1,0 +1,2 @@
+# Cloudflare: show the auction game at its public address (the same rewrite next.config.js does elsewhere)
+/auction-room /auction.html 200

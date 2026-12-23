@@ -1,8 +1,10 @@
 'use client';
-import {useState} from 'react';
+import {useState,useEffect} from 'react';
 import {ROLES,PlayerCard} from '../../components/cards';
-export default function PlayerList({players,teams,start}){
-  const [f,setF]=useState({q:'',team:start.team||'',role:start.role||'',cat:start.cat||'',os:start.os||''}),[sort,setSort]=useState('last'),[limit,setLimit]=useState(24);
+export default function PlayerList({players,teams}){
+  const [f,setF]=useState({q:'',team:'',role:'',cat:'',os:''}),[sort,setSort]=useState('last'),[limit,setLimit]=useState(24);
+  // filters from a shared link, such as /players?team=Karachi+Kings
+  useEffect(()=>{const u=new URLSearchParams(location.search),from=Object.fromEntries(['team','role','cat','os'].filter(k=>u.get(k)).map(k=>[k,u.get(k)]));if(Object.keys(from).length)setF(f=>({...f,...from}))},[]);
   const set=(k,v)=>{setF({...f,[k]:f[k]===v?'':v});setLimit(24)};
   const list=players.filter(p=>(!f.q||p.Player.toLowerCase().includes(f.q.trim().toLowerCase()))&&(!f.team||p.Team2026===f.team)&&(!f.role||p.Role===f.role)&&(!f.cat||p.Category===f.cat)&&(!f.os||p.Overseas===f.os))
     .sort((a,b)=>sort==='name'?a.Player.localeCompare(b.Player):sort==='base'?b.BasePrice-a.BasePrice:b.LastPSLPrice-a.LastPSLPrice);

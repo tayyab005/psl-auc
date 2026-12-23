@@ -1,1 +1,22 @@
-{"name":"psl12-mock-auction","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"next":"16.5.3","react":"19.3.1","react-dom":"19.3.1"},"devDependencies":{"@anthropic-ai/sdk":"^1.25.0"}}
+{
+  "name": "psl12-mock-auction",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare deploy"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@opennextjs/cloudflare": "^1.21.2",
+    "wrangler": "^4.177.0"
+  }
+}
