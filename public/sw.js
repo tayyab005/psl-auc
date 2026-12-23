@@ -1,7 +1,7 @@
 /* Offline support. The internet always comes first, so nobody is stuck on an old version;
    the saved copy is used only when a request fails. */
-const CACHE='psl-v1';
-const START=['/auction-room','/vendor/three.min.js','/js/sound.js','/js/effects.js','/styles/pro.css',
+const CACHE='psl-v2';
+const START=['/auction-room','/vendor/three.min.js','/js/sound.js','/js/effects.js','/styles/pro.css','/js/features.js','/features.json','/screens/extras.js','/js/pwa.js','/js/analytics.js',
   ...['keep.js','welcome.js','flag.js','teams.js','setup.js','planner.js','arena3d.js','live.js','sheet.js','results.js','squadlink.js','squads.js','pool.js','sold.js',
       'flag.css','live.css','planner.css','pool.css','results.css','setup.css','sheet.css','sold.css','squads.css','teams.css','welcome.css'].map(f=>'/screens/'+f)];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(START.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});

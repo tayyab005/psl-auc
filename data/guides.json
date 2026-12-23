@@ -277,9 +277,10 @@
     "list": []
    },
    {
-    "h": "The bid time bar",
+    "h": "The bid timer",
     "p": [
-     "A bar in the corner of the auction view counts down after each bid. It is there for atmosphere and pace only. It never sells a player by itself."
+     "A timer counts down after each bid. When it ends, the next computer team bids, or the player is sold to the current leader (or goes unsold if nobody has bid).",
+     "Choose 5, 10 or 20 seconds in the auction menu. It pauses when you press Pause, open your stats, planner or squads, or leave the tab. A computer keyboard also works: B to bid, P to pass, space to pause."
     ],
     "list": []
    },
@@ -698,7 +699,7 @@
    {
     "h": "If it runs slowly",
     "p": [
-     "The room lowers its quality by itself on slower phones. You can also open the menu and choose \"Turn 3D off\". The auction works the same without it."
+     "The room lowers its quality by itself on slower phones, and very weak phones or data saver start on a 2D screen. In the menu you can switch 3D on or off. The auction works the same without it."
     ],
     "list": []
    },
@@ -747,7 +748,7 @@
    ],
    [
     "Why do I see a picture instead of the room?",
-    "3D is turned off, or your browser cannot run it. The auction still works fully."
+    "3D is turned off, your phone or connection is on the light setting, or your browser cannot run it. The auction still works fully."
    ]
   ]
  },
@@ -853,8 +854,8 @@
      "The buttons stay at the bottom within reach."
     ],
     "list": [
-     "Tap the four boxes under the view for purse, planner, sold list and stats.",
-     "Close the bid panel for a bigger view.",
+     "Use the buttons under the room for purse, planner, sold list, stats, player search, pool and squads.",
+     "Press Hide if you want them out of the way.",
      "Turn 3D off if the phone gets warm."
     ]
    },
@@ -866,7 +867,7 @@
     "list": [
      "The auction itself: squads, purses, sold players and the next lot.",
      "Your playing XI and planner budgets.",
-     "Sound, bid panel and 3D settings."
+     "Your past results and your settings: sound, timer, bid panel and 3D."
     ]
    },
    {
@@ -891,7 +892,7 @@
    ],
    [
     "Do I need to install an app?",
-    "No. It runs in the browser."
+    "No. It runs in the browser. You can install it if you like, and the auction then also opens without internet after one visit."
    ],
    [
     "Will an update erase my auction?",

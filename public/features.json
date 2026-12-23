@@ -1,0 +1,87 @@
+[
+ {
+  "title": "Play",
+  "items": [
+   [
+    "Mock auction",
+    "Bid against 7 computer teams",
+    "/auction-room"
+   ],
+   [
+    "Squad planner",
+    "Plan buys and prices",
+    "/auction-room"
+   ],
+   [
+    "My Team",
+    "Squad, XI and ratings",
+    "/auction-room#myteam"
+   ],
+   [
+    "Report card",
+    "Grade and share your squad",
+    "/auction-room"
+   ]
+  ]
+ },
+ {
+  "title": "News",
+  "items": [
+   [
+    "PSL news",
+    "Signings and dates, with sources",
+    "/news"
+   ],
+   [
+    "Retention tracker",
+    "Retained and signed, by team",
+    "/retention-tracker"
+   ],
+   [
+    "PSL 12 guide",
+    "Dates, teams, deadline",
+    "/psl-12"
+   ]
+  ]
+ },
+ {
+  "title": "Explore",
+  "items": [
+   [
+    "Teams",
+    "Squads and gaps",
+    "/teams"
+   ],
+   [
+    "Players",
+    "Roles and prices",
+    "/players"
+   ],
+   [
+    "Compare players",
+    "Two players side by side",
+    "/compare"
+   ],
+   [
+    "Price guide",
+    "Top prices by role",
+    "/prices"
+   ]
+  ]
+ },
+ {
+  "title": "Learn",
+  "items": [
+   [
+    "How it works",
+    "Auction guides",
+    "/how-it-works"
+   ],
+   [
+    "Install the app",
+    "Home screen, plays offline",
+    "/features#install"
+   ]
+  ]
+ }
+]

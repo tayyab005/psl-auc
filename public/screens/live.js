@@ -14,7 +14,9 @@ hallSync=function(){const w=document.getElementById('hall');if(w)w.hidden=true};
 const oldHall=document.querySelector('#hv canvas');
 if(oldHall){(oldHall.getContext('webgl2')||oldHall.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext();oldHall.remove()}
 // you can switch the 3D room off on a phone that struggles
-let flat=false;try{flat=localStorage.getItem('psl12-3d')==='off'}catch(e){}
+// with no choice made, weak phones and slow or data-saving connections start on the 2D screen
+const net=navigator.connection||{},slowDevice=!!net.saveData||/(^|-)(2g|3g)$/.test(net.effectiveType||'')||(navigator.deviceMemory||8)<=2;
+let flat=slowDevice;try{const v=localStorage.getItem('psl12-3d');if(v)flat=v==='off'}catch(e){}
 
 /* ---------- the stage is built once and moved into each redraw, so the 3D view never restarts ---------- */
 function makeStage(){
@@ -48,15 +50,22 @@ function makeStage(){
     else if(b.dataset.view){view=b.dataset.view;arena.view(view);paintCams();s.classList.remove('cam-open')}
     else if('gyro' in b.dataset){b.classList.toggle('on',await arena.gyro())}
     else if('vr' in b.dataset)arena.enterVR();
-    else if('flat' in b.dataset){flat=!flat;try{localStorage.setItem('psl12-3d',flat?'off':'')}catch(e){}
+    else if('flat' in b.dataset){flat=!flat;try{localStorage.setItem('psl12-3d',flat?'off':'on')}catch(e){}
       stageEl=null;draw()}
     else if(b.classList.contains('s5-pause'))setPause(!held)
     else if(b.classList.contains('s5-findbtn'))open('find')
+    else if(b.dataset.time){BID_TIME=+b.dataset.time;remain=BID_TIME;try{localStorage.setItem('psl12-bidtime',BID_TIME)}catch(x){}paintSettings()}
+    else if('sound' in b.dataset){document.getElementById('pro-mute')?.click();paintSettings()}
+    else if('tourbtn' in b.dataset){s.querySelector('.s5-menu').hidden=true;window.s5Tour?.()}
     else if(b.classList.contains('full')){const on=document.body.classList.toggle('s5-full');b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Leave full screen':'Full screen')}
     else if(b.classList.contains('more')){const m=s.querySelector('.s5-menu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)}
   });
   s.addEventListener('pointerdown',e=>{if(e.target.tagName==='CANVAS')s.classList.add('touched')});
   return s;
+}
+function paintSettings(){
+  stageEl?.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.time===BID_TIME));
+  const snd=stageEl?.querySelector('[data-sound]');if(snd)snd.textContent=window.proSound?.on===false?'Turn sound on':'Turn sound off';
 }
 const paintCams=()=>stageEl.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
 
@@ -178,12 +187,14 @@ function fold(){
 function goFold(sel){const bar=app.querySelector(`.s5-fold[data-box="${sel}"]`),box=app.querySelector(sel);if(!bar||!box)return;
   if(box.hidden)bar.click();document.body.classList.remove('s5-full');box.scrollIntoView({behavior:'smooth',block:'start'})}
 // bid time: when it runs out the next team bids, or the player is sold (the game's own rival() and sell())
-const BID_TIME=10000;
+const TIMES=[5000,10000,20000];
+let BID_TIME=10000;try{const v=+localStorage.getItem('psl12-bidtime');if(TIMES.includes(v))BID_TIME=v}catch(e){}
 let clockKey='',remain=BID_TIME,tickAt=Date.now();
 // coming back to a saved auction starts paused, so nothing sells while you find your place
 let held=typeof stage!=='undefined'&&stage==='auction'&&!!lot;
 function setPause(on){held=on;tickClock()}
 function reading(){
+  if(document.getElementById('tour'))return true;
   if(panel||(typeof ask!=='undefined'&&ask))return true;
   const xi=document.getElementById('pro-sheet');if(xi&&!xi.hidden)return true;
   return document.body.classList.contains('s5-scrolled')&&[...app.querySelectorAll('.s8,.s9')].some(b=>!b.hidden);
@@ -193,7 +204,7 @@ function tickClock(){
   if(!stageEl?.isConnected||!document.body.classList.contains('s5'))return;
   const paused=held||reading()||document.hidden,selling=!!document.getElementById('s6');
   if(!paused&&!selling)remain=Math.max(0,remain-step);
-  window.s5Left=remain;
+  window.s5Left=remain;window.s5Total=BID_TIME;
   const c=stageEl.querySelector('.s5-clock'),b=stageEl.querySelector('.s5-pause');
   c.querySelector('i').style.width=remain/BID_TIME*100+'%';c.querySelector('small').textContent=paused?'Paused':'Bid time';
   c.querySelector('b').textContent=paused?'❚❚':Math.ceil(remain/1000)+'s';c.classList.toggle('hot',!paused&&remain<=5000);c.classList.toggle('held',paused);
@@ -203,7 +214,7 @@ function tickClock(){
 setInterval(tickClock,100);
 // keyboard: B bids, P passes, space pauses
 addEventListener('keydown',e=>{
-  if(!document.body.classList.contains('s5')||panel||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  if(!document.body.classList.contains('s5')||panel||document.getElementById('tour')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
   const xi=document.getElementById('pro-sheet');if(xi&&!xi.hidden)return;
   if(e.target.closest?.('input,select,textarea,a,[contenteditable]'))return;
   const k=e.key.toLowerCase(),press=s=>{const b=document.querySelector(s);if(b&&!b.disabled){e.preventDefault();b.click()}};
@@ -273,7 +284,9 @@ function build(){
   const menu=stageEl.querySelector('.s5-menu');menu.replaceChildren();menu.hidden=true;
   const over=app.querySelector('button[onclick="ask=1;draw()"]');
   if(over){over.textContent='Start over';menu.append(over)}
-  menu.append(el(`<button type="button" data-flat>${flat?'Turn 3D on':'Turn 3D off'}</button>`));
+  menu.append(el(`<button type="button" data-flat>${flat?'Turn 3D on':'Turn 3D off'}</button>`),el('<button type="button" data-sound></button>'),
+    el(`<div class="s5-times" role="group" aria-label="Bid timer"><small>Bid timer</small>${TIMES.map(v=>`<button type="button" data-time="${v}">${v/1000}s</button>`).join('')}</div>`),el('<button type="button" data-tourbtn>Show the guide</button>'));
+  paintSettings();
   paint();
   planner=app.querySelector('#sp');planner?.remove();
   paintTiles();paintProgress();show();

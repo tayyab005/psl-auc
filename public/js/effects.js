@@ -97,8 +97,8 @@ function countUp(node,from,to){cancelAnimationFrame(raf);if(from===to||calm)retu
 
 /* pace clock: visual and audio only */
 function tick(){const c=app.querySelector('.pro-score .clock');if(!c||!live())return;
- const left=window.s5Left??Math.max(0,10000-(Date.now()-clockAt)),s=Math.ceil(left/1000);
- c.querySelector('.fg').style.strokeDashoffset=(1-left/10000)*119.4;c.querySelector('b').textContent=s;c.classList.toggle('hot',s<=5);
+ const total=window.s5Total||10000,left=window.s5Left??Math.max(0,total-(Date.now()-clockAt)),s=Math.ceil(left/1000);
+ c.querySelector('.fg').style.strokeDashoffset=(1-left/total)*119.4;c.querySelector('b').textContent=s;c.classList.toggle('hot',s<=5);
  const id=clockAt+s;if(s>0&&s<=5&&id!==lastTick){lastTick=id;snd('tick')}}
 setInterval(tick,250);
 

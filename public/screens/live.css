@@ -295,3 +295,18 @@ html body.pro-auction .s5-watch{width:40px;min-width:40px;height:40px;min-height
 @media(min-width:1000px){.s5-top .s5-findbtn{display:inline-block}}
 html body.s5.pro-auction .s5-top .s5-findbtn{width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;font-size:14px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.3);box-shadow:none;color:#fff}
 @media(max-width:999px){html body.s5 .s5-top .s5-findbtn{display:none}}
+
+.s5-times{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.s5-times small{grid-column:1/-1;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#94A3B8;text-align:center}
+html body.s5.pro-auction .s5-times button{min-width:0;min-height:34px;padding:0;border-radius:9px;font:700 12px var(--head);box-shadow:none}
+html body.s5.pro-auction .s5-times button[aria-pressed=true]{color:#03120C;background:#22E584;border-color:#22E584}
+.s5-menu{max-height:70%;overflow-y:auto}
+#tour{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.75)}
+#tour section{width:min(360px,100%);padding:18px;border-radius:20px;background:#04120c;border:2px solid #22E584;text-align:center;color:#fff}
+#tour small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#d6aa5a}html body #tour h2{margin:6px 0;font:800 1.3rem var(--head);color:#fff}#tour p{margin:0 0 14px;font-size:14px;color:#cbd5e1}
+#tour div{display:flex;gap:8px}html body.pro-auction #tour button{flex:1;min-height:46px;border-radius:12px;font:800 14px var(--head)}html body.pro-auction #tour button.go{color:#03120C;background:#22E584;border-color:#22E584}
+/* the menu sits above everything on the screen and never shrinks to one button */
+html body .s5-stage .s5-menu{position:absolute;right:8px;top:52px;z-index:9;max-height:360px;max-height:min(360px,60vh);width:180px;box-sizing:border-box}
+html body .s5-stage .s5-menu[hidden]{display:none}
+html body .s5-stage .s5-menu>*{flex:none}
+html body.s5.pro-auction .s5-menu>button{min-height:38px}
+html body .s5-stage .s5-top{z-index:8}

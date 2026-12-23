@@ -1,0 +1,37 @@
+{
+ "stats": {
+  "Babar Azam": "588 runs, avg 73.5, SR 145.91",
+  "Kusal Mendis": "550 runs, avg 55, SR 168.2",
+  "Fakhar Zaman": "401 runs, avg 57.29, SR 151.89",
+  "Usman Khan": "389 runs, avg 35.36, SR 162.76",
+  "Sahibzada Farhan": "380 runs, avg 42.22, SR 166.67",
+  "Steve Smith": "380 runs, avg 34.55, SR 161.7",
+  "Shan Masood": "367 runs, avg 45.88, SR 158.19",
+  "Sameer Minhas": "349 runs, avg 38.78, SR 155.8",
+  "Marnus Labuschagne": "344 runs, avg 28.67, SR 130.3",
+  "Rilee Rossouw": "317 runs, avg 39.63, SR 142.79",
+  "Devon Conway": "315 runs, avg 35, SR 129.1",
+  "Hassan Nawaz": "291 runs, avg 32.33, SR 134.1",
+  "Sufiyan Muqeem": "22 wickets, avg 14.4, econ 7.2",
+  "Mohammad Ali": "20 wickets",
+  "Shadab Khan": "17 wickets",
+  "Hunain Shah": "17 wickets",
+  "Shaheen Afridi": "16+ wickets",
+  "Hassan Ali": "15+ wickets"
+ },
+ "extraRoles": {
+  "Matt Henry": "F",
+  "Adil Rashid": "S",
+  "Pathum Nissanka": "B",
+  "Liam Livingstone": "A",
+  "Kamindu Mendis": "A",
+  "Lance Morris": "F",
+  "Lockie Ferguson": "F",
+  "Wanindu Hasaranga": "A",
+  "Will Sutherland": "A",
+  "Matthew Short": "A",
+  "Jonny Bairstow": "K",
+  "Mitchell Marsh": "A",
+  "Jake Fraser-McGurk": "B"
+ }
+}
