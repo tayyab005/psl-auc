@@ -14,7 +14,7 @@ export default async function Article({params}){const a=await find(params);if(!a
     <p><a href="/news">← All news</a></p><h1>{a.title}</h1><p className="doc-date"><time dateTime={a.date}>{niceDate(a.date)}</time></p>
     {a.body.map((t,i)=><p key={i}>{t}</p>)}
     {a.signings&&teams.map(t=><section key={t.slug}><h2><a href={`/team/${t.slug}`}>{t.name}</a></h2><ul>{t.direct.map(d=><li key={d.name}>{d.name}: {lakh(d.price)}</li>)}</ul></section>)}
-    {a.sources.length>0&&<><h2>Sources</h2><ul>{a.sources.map(s=><li key={s.url}><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></>}
     <p>Teams: {teams.filter(t=>(a.title+' '+a.summary+' '+a.body.join(' ')).includes(t.name)).map(t=><span key={t.slug}><a href={`/team/${t.slug}`}>{t.name}</a> · </span>)}<a href="/retention-tracker">Retention tracker</a></p>
     <p><a href="/psl-12">PSL 12 guide: dates, teams and direct signings</a></p>
+    {a.sources.length>0&&<p className="doc-ref">Reference: {a.sources.map((s,i)=><span key={s.url}>{i>0&&', '}<a href={s.url} rel="nofollow noopener">{s.name}</a></span>)}</p>}
   </article>}
