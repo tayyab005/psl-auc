@@ -97,3 +97,31 @@ html body .rt-col h3{margin:10px 0 2px;font:800 10px var(--head);letter-spacing:
 .ft-grid a{display:block;padding:8px 10px;margin:4px 0;border-radius:12px;background:#07100c;text-decoration:none}.ft-grid a b{display:block;font:700 14px var(--head);color:#22E584}.ft-grid a span{font-size:12px;color:#cbd5e1}
 .tm-roles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:720px;margin:0 auto 8px;text-align:center}.tm-roles div{padding:8px 2px;border-radius:12px;background:#07100c;border:1px solid rgba(34,229,132,.35)}.tm-roles div.none{opacity:.5;border-color:rgba(255,255,255,.12)}.tm-roles img{width:24px;height:24px}.tm-roles b{display:block;font:800 1.1rem var(--head);color:#fff}.tm-roles small{font-size:9px;color:#94A3B8}
 html body .doc .doc-ref{margin:28px 0 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.08);text-align:right;font-size:11px;color:#64748B}html body .doc .doc-ref a{color:#94A3B8;text-decoration:underline}
+
+/* My XI and the auction planner */
+.xi{max-width:760px;margin:0 auto}
+.xi-src{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px}.xi-src .teams{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;width:100%}
+.xi-score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--team) 60%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--team) 36%,#000),#000 70%)}
+.xi-score h2{margin:0;font:800 1.15rem var(--head);color:#fff}.xi-verdict{margin:2px 0 6px;font:800 13px var(--head);letter-spacing:.08em;text-transform:uppercase;color:#FFD76A}
+.xi-ring{display:grid;place-content:center;width:104px;height:104px;border-radius:50%;text-align:center;background:radial-gradient(closest-side,#03120C 78%,transparent 80% 100%),conic-gradient(#22E584 calc(var(--v)*1%),#15291f 0)}
+.xi-ring b{font:900 2.1rem var(--head);color:#fff;line-height:1}.xi-ring small{font-size:10px;color:#94A3B8}
+.xi-bar{display:grid;grid-template-columns:62px minmax(0,1fr) 26px;gap:8px;align-items:center;margin-top:3px;font:600 11px var(--head);color:#cbd5e1}.xi-bar i{height:8px;border-radius:9px;overflow:hidden;background:#15291f}.xi-bar u{display:block;height:100%;background:#22E584;text-decoration:none;transition:width .35s}.xi-bar em{font-style:normal;text-align:right;color:#fff}
+.xi-actions{display:flex;gap:8px;margin:10px 0}.xi-actions button{flex:1;min-height:48px;border-radius:14px;font:800 14px var(--head);color:#fff;background:#12241b;border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.xi-actions .xi-go{color:#03120C;border:0;background:linear-gradient(180deg,#7DFFC0,#22E584 45%,#13B866)}.xi-actions button:disabled{opacity:.4;cursor:default}
+.xi-order,.xi-targets{margin:0;padding:0;list-style:none}
+.xi-order li,.xi-targets li{display:flex;align-items:center;gap:8px;margin:5px 0;padding:6px 8px;border-radius:14px;background:#07100c;border:1px solid rgba(34,229,132,.22)}
+.xi-order li.open{border-color:#d6aa5a}.xi-order li.empty{border-style:dashed;opacity:.65;min-height:44px}
+.xi-no{flex:none;width:24px;font:900 15px var(--head);color:#22E584;text-align:center}.xi-order img,.xi-targets img,.xi-bench img{flex:none;width:26px;height:26px}
+.xi-name{flex:1;min-width:0;font:700 14px var(--head);color:#fff;overflow-wrap:anywhere}.xi-name small,.xi-bench small{display:block;font:500 10.5px var(--body);color:#94A3B8}
+.xi-order button,.xi-targets button{flex:none;width:32px;height:36px;padding:0;border-radius:9px;font:800 14px var(--head);color:#fff;background:#12241b;border:1px solid rgba(255,255,255,.16);cursor:pointer}.xi-order button:disabled{opacity:.25}
+.xi-order .xi-cap[aria-pressed=true]{color:#03120C;background:#d6aa5a;border-color:#d6aa5a}
+.xi-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0;padding:0;list-style:none}.xi-checks li{padding:4px 10px;border-radius:99px;font:600 11px var(--head);border:1px solid}.xi-checks .ok{color:#22E584;border-color:rgba(34,229,132,.45)}.xi-checks .no{color:#fbbf24;border-color:rgba(251,191,36,.45)}
+.xi-note{min-height:18px;margin:4px 0;text-align:center;font-size:13px;color:#FFD76A;overflow-wrap:anywhere}
+.xi-bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.xi-bench button{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 10px;border-radius:14px;text-align:left;font:700 13.5px var(--head);color:#fff;background:#0b1a13;border:1px solid rgba(255,255,255,.12);cursor:pointer}
+.xi-bench button span{flex:1;min-width:0}.xi-bench button>b{font:700 20px var(--body);color:#22E584}.xi-bench button[aria-pressed=true]{border-color:#22E584;background:#123526}
+.xi-targets li>b{flex:none;min-width:74px;text-align:center;font:800 12.5px var(--head);color:#fff}
+.xi-find input{width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border-radius:12px;font-size:16px;color:#fff;background:#10261c;border:1px solid rgba(34,229,132,.4)}.xi-find>div{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.xi-rival{padding:10px 14px;border-radius:14px;text-align:center;color:#fff;background:#1d1706;border:1px solid #d6aa5a}.xi-rival small{display:block;margin-top:4px;font-size:11px;color:#94A3B8}
+.rt-sum .xi-bad{border-color:#f87171;background:#220c0c}
+@media(max-width:480px){.xi-src .teams{grid-template-columns:repeat(4,minmax(0,1fr))}.xi-score{gap:10px;padding:10px}.xi-ring{width:84px;height:84px}.xi-ring b{font-size:1.7rem}.xi-order button{width:29px}}

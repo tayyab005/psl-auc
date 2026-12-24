@@ -35,7 +35,7 @@ export default async function P({params}){
     {[...ROLES.map(([r,ic,l])=>[l,ic,all.filter(p=>p.Role===r)]),['Role not listed','unknown',other]].filter(g=>g[2].length).map(([l,ic,list])=>
       <section key={l}><h3 className="grp"><img src={`/icons/${ic}.svg`} alt=""/>{l}<i>{list.length}</i></h3><div className="pc-grid">{list.map(p=><PlayerCard key={p.Player} p={p} color={t.color}/>)}</div></section>)}
     {news.length>0&&<><h2 className="sec">{t.name} news</h2><ul className="rt-news">{news.map(a=><li key={a.slug}><a href={`/news/${a.slug}`}>{a.title}</a> <small>{niceDate(a.date)}</small></li>)}</ul></>}
-    <p className="muted"><a href={`/retention-tracker#${t.slug}`}>{t.name} on the retention tracker</a> · <a href="/psl-12">PSL 12 guide</a> · <a href="/auction-room">Play the mock auction</a></p>
+    <p className="muted"><a href={`/retention-tracker#${t.slug}`}>{t.name} on the retention tracker</a> · <a href="/psl-12">PSL 12 guide</a> · <a href="/auction-room">Play the mock auction</a> · <a href={`/planner#t=${t.slug}`}>Plan their auction</a> · <a href="/my-xi">Pick your XI</a></p>
     <a className="btn" href="#">Buy Jersey</a>
   </div>;
 }
