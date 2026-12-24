@@ -86,7 +86,7 @@ async function gemini(prompt, system = RULES, schema = SCHEMA) {
 }
 
 const TEAMS = ['Islamabad United', 'Karachi Kings', 'Lahore Qalandars', 'Multan Sultans', 'Peshawar Zalmi', 'Quetta Gladiators', 'Hyderabad Kingsmen', 'Rawalpindiz'];
-const plain = s => String(s).toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9| ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const plain = s => String(s).toLowerCase().replace(/['\u2019]s\b/g, '').replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9| ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const has = (text, name) => ` ${text} `.includes(` ${plain(name)} `);
 // reject anything that does not fit, above all facts that are not in the report
 export function check(a, source, players = []) {

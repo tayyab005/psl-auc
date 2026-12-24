@@ -10,7 +10,7 @@ const saved=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){r
 export default function XiBuilder({players,teams}){
   const [src,setSrc]=useState(null),[ids,setIds]=useState([]),[cap,setCap]=useState(''),[auction,setAuction]=useState(null),[rival,setRival]=useState(null),[note,setNote]=useState('');
   const team=src==='auction'?teams[auction?.index]:teams.find(t=>t.slug===src);
-  const squad=useMemo(()=>src==='auction'?(auction?.squad||[]).map(p=>({...p,id:players.find(q=>q.n===p.n)?.id||p.n})):players.filter(p=>p.team===team?.name||team?.direct.some(d=>d.name===p.n)),[src,auction,team,players]);
+  const squad=useMemo(()=>src==='auction'?(auction?.squad||[]).map(p=>({...p,id:players.find(q=>q.n===p.n)?.id||p.n})):players.filter(p=>team?.direct.some(d=>d.name===p.n)||(p.team===team?.name&&!teams.some(t=>t.direct.some(d=>d.name===p.n)))),[src,auction,team,players]);
   const xi=ids.map(i=>squad.find(p=>p.id===i)).filter(Boolean),score=rating(xi),bench=squad.filter(p=>!ids.includes(p.id)).sort((a,b)=>b.p-a.p);
 
   // open on a friend's shared XI, else the last one used, else the auction squad
@@ -29,7 +29,7 @@ export default function XiBuilder({players,teams}){
   const drop=id=>{setIds(ids.filter(i=>i!==id));setNote('')};
   const move=(i,d)=>{const a=xi.map(p=>p.id),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setIds(a)};
   const auto=()=>{const best=autoPick(squad);setIds(best.map(p=>p.id));setCap(best.reduce((a,b)=>b.p>a.p?b:a,best[0])?.id||'');setNote('')};
-  const link=()=>`${location.origin}/my-xi#t=${team.slug}&xi=${xi.map(p=>p.id).join(',')}`;
+  const link=()=>src==='auction'?`${location.origin}/my-xi`:`${location.origin}/my-xi#t=${team.slug}&xi=${xi.map(p=>p.id).join(',')}`;
   const share=async()=>{const done=await shareCard({team,xi,cap,score,verdict:verdict(score,xi.length),link:link()});setNote(done)};
   const copy=async()=>{try{await navigator.clipboard.writeText(link());setNote('Link copied. Send it and ask them to beat your XI.')}catch(e){setNote(link())}};
   if(!team)return <header className="ph"><h1>My XI</h1><p>Loading your squad…</p></header>;
@@ -54,7 +54,7 @@ export default function XiBuilder({players,teams}){
       :<li key={i} className="empty"><span className="xi-no">{i+1}</span><span className="xi-name">{i<2?'Opener':'Empty'}<small>Choose from the squad below</small></span></li>})}</ol>
     <ul className="xi-checks">{checks(xi).map(([ok,t])=><li key={t} className={ok?'ok':'no'}>{ok?'✓':'•'} {t}</li>)}</ul>
     <p className="xi-note" aria-live="polite">{note}</p>
-    <div className="xi-actions"><button type="button" className="xi-go" disabled={xi.length<11} onClick={share}>Share my XI card</button><button type="button" disabled={xi.length<11} onClick={copy}>Copy challenge link</button></div>
+    <div className="xi-actions"><button type="button" className="xi-go" disabled={xi.length<11} onClick={share}>Share my XI card</button>{src!=='auction'&&<button type="button" disabled={xi.length<11} onClick={copy}>Copy challenge link</button>}</div>
     <h2 className="sec">Squad ({bench.length} on the bench)</h2>
     <div className="xi-bench">{bench.map(p=><button key={p.id} type="button" onClick={()=>add(p)}><img src={`/icons/${ICON[p.r]}.svg`} alt=""/><span>{p.n}{p.o&&' ✈'}<small>{ROLE[p.r]} · {money(p.p)}</small></span><b aria-hidden="true">+</b></button>)}</div>
     {!squad.length&&<p className="muted">No squad yet. Choose a team above.</p>}

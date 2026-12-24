@@ -12,7 +12,7 @@ const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const money=v=>v>=100?`${+(v/100).toFixed(2)} crore`:`${v} lakh`;
 const line=(text,...clips)=>({text,clips});
 const Ctx=window.AudioContext||window.webkitAudioContext,cache=new Map();
-let ctx=null,playing=[],turn=0,gain=null,endsAt=0,protect=false;
+let ctx=null,playing=[],turn=0,gain=null,endsAt=0,safe=0;
 const wake=()=>{if(!ctx&&Ctx)ctx=new Ctx();if(ctx?.state==='suspended')ctx.resume()};
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{if(on)wake()},{capture:true,passive:true}));
 function load(id){
@@ -21,7 +21,7 @@ function load(id){
 }
 // fade out what is playing instead of chopping a word in half
 function fade(at){if(!gain)return;const g=gain,old=playing;g.gain.setValueAtTime(1,at);g.gain.linearRampToValueAtTime(0,at+.12);old.forEach(s=>{try{s.stop(at+.14)}catch(e){}});playing=[];gain=null}
-function hush(){turn++;if(ctx)fade(ctx.currentTime);endsAt=0;protect=false;synth?.cancel()}
+function hush(){turn++;if(ctx)fade(ctx.currentTime);endsAt=0;safe=0;synth?.cancel()}
 function speak(lines){
   if(!synth||!window.SpeechSynthesisUtterance)return;
   const voices=synth.getVoices(),voice=voices.find(v=>/en[-_]GB/i.test(v.lang)&&v.localService)||voices.find(v=>/^en/i.test(v.lang));
@@ -36,11 +36,11 @@ async function say(lines){
   if(sounds.some(b=>!b))return speak(lines);
   // a sale is always heard in full; anything else may finish its last moment, otherwise it fades out
   const now=ctx.currentTime,left=endsAt-now;let at=now+.04;
-  if(left>0&&(protect||left<1.1))at=endsAt+.02;else if(left>0){fade(now);at=now+.13}
+  if(left>0&&(now<safe||left<1.1))at=endsAt+.02;else if(left>0){fade(now);at=now+.13}
   if(at>now+.2)playing=playing.slice();else if(!gain)playing=[];
   const g=ctx.createGain();g.connect(ctx.destination);gain=g;
   playing=playing.concat(sounds.map(b=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(g);s.start(at);at+=b.duration-.03;return s}));
-  endsAt=at;protect=lines.some(l=>l.clips.includes('sold')||l.clips.includes('nosale')||l.clips.includes('done'));
+  endsAt=at;if(lines.some(l=>l.clips.includes('sold')||l.clips.includes('nosale')||l.clips.includes('done')))safe=at;
 }
 const api=window.proVoice={log:[]};
 

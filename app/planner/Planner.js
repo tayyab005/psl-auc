@@ -13,7 +13,7 @@ export default function Planner({players,teams}){
   const live=src==='auction';
   const byName=n=>players.find(p=>p.n===n);
   const signed=useMemo(()=>live||!team?[]:team.direct.map(d=>({...byName(d.name),price:d.price})),[src,team]);
-  const own=useMemo(()=>live||!team?[]:players.filter(p=>p.team===team.name&&!team.direct.some(d=>d.name===p.n)).sort((a,b)=>b.p-a.p),[src,team]);
+  const own=useMemo(()=>live||!team?[]:players.filter(p=>p.team===team.name&&!teams.some(t=>t.direct.some(d=>d.name===p.n))).sort((a,b)=>b.p-a.p),[src,team]);
   const kept=live?[]:keep.map(byName).filter(Boolean);
   const fixed=live?(auction?.squad||[]).map(p=>({...p,price:p.p})):[...signed,...kept.map(p=>({...p,price:p.p}))];
   const wanted=Object.entries(targets).map(([n,price])=>({...byName(n),price})).filter(p=>p.n&&!fixed.some(f=>f.n===p.n));

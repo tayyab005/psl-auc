@@ -24,7 +24,7 @@ export default function Room({teams}){
     const lines=[];
     for(const e of fresh){if(e.type==='lot')bidders.current=new Set();const l=lineFor(e,bidders.current);if(e.type==='bid')bidders.current.add(e.team);if(l)lines.push(l)}
     // after a burst, say only the latest two things
-    if(soundRef.current&&lines.length&&lines.length<8)voice.current.say(lines.slice(-2));
+    if(soundRef.current&&lines.length)voice.current.say(lines.slice(-2));
   };
   // connect, and come back after a dropped line
   useEffect(()=>{
@@ -64,7 +64,7 @@ export default function Room({teams}){
   const create=async()=>{if(!name.trim())return setError('Type your name first.');setBusy(true);voice.current.wake();
     try{const r=await fetch('/api/mp/create',{method:'POST'}),d=await r.json();if(!r.ok||!d.code)setError(d.error||'Could not make a room.');else{window.track?.('mp_create');join(d.code)}}
     catch(e){setError('Multiplayer is not available on this address.')}setBusy(false)};
-  const quit=()=>{ws.current?.close();setJoined(false);setS(null);setCode(null);history.replaceState(null,'','/multiplayer')};
+  const quit=()=>{send({t:'quit'});ws.current?.close();setJoined(false);setS(null);setCode(null);history.replaceState(null,'','/multiplayer')};
   const invite=async()=>{const url=`${location.origin}/multiplayer?room=${code}`;
     try{if(navigator.share){await navigator.share({title:'PSL auction room',text:`Join my PSL 12 auction room ${code}. Bid against me:`,url});return}}catch(e){if(e.name==='AbortError')return}
     try{await navigator.clipboard.writeText(url);setError('Link copied. Send it to your friends.')}catch(e){setError(url)}};
