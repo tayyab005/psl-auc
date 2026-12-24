@@ -12,14 +12,16 @@ const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const money=v=>v>=100?`${+(v/100).toFixed(2)} crore`:`${v} lakh`;
 const line=(text,...clips)=>({text,clips});
 const Ctx=window.AudioContext||window.webkitAudioContext,cache=new Map();
-let ctx=null,playing=[],turn=0;
+let ctx=null,playing=[],turn=0,gain=null,endsAt=0,protect=false;
 const wake=()=>{if(!ctx&&Ctx)ctx=new Ctx();if(ctx?.state==='suspended')ctx.resume()};
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{if(on)wake()},{capture:true,passive:true}));
 function load(id){
   if(!cache.has(id))cache.set(id,fetch(`/voice/${id}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).catch(()=>{cache.delete(id);return null}));
   return cache.get(id);
 }
-function hush(){turn++;playing.forEach(s=>{try{s.stop()}catch(e){}});playing=[];synth?.cancel()}
+// fade out what is playing instead of chopping a word in half
+function fade(at){if(!gain)return;const g=gain,old=playing;g.gain.setValueAtTime(1,at);g.gain.linearRampToValueAtTime(0,at+.12);old.forEach(s=>{try{s.stop(at+.14)}catch(e){}});playing=[];gain=null}
+function hush(){turn++;if(ctx)fade(ctx.currentTime);endsAt=0;protect=false;synth?.cancel()}
 function speak(lines){
   if(!synth||!window.SpeechSynthesisUtterance)return;
   const voices=synth.getVoices(),voice=voices.find(v=>/en[-_]GB/i.test(v.lang)&&v.localService)||voices.find(v=>/^en/i.test(v.lang));
@@ -27,13 +29,18 @@ function speak(lines){
 }
 async function say(lines){
   if(!on||!lines.length||document.hidden||window.proSound?.on===false)return;
-  hush();const mine=turn;wake(); // never fall behind: newer news replaces older
+  const mine=++turn;synth?.cancel();wake(); // never fall behind: only the newest news waits its turn
   api.log.push(...lines.map(l=>l.text));api.log.splice(0,api.log.length-20);
   const sounds=ctx?await Promise.all(lines.flatMap(l=>l.clips).map(load)):[null];
   if(mine!==turn)return;
   if(sounds.some(b=>!b))return speak(lines);
-  let at=ctx.currentTime+.05;
-  playing=sounds.map(b=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(at);at+=b.duration+.06;return s});
+  // a sale is always heard in full; anything else may finish its last moment, otherwise it fades out
+  const now=ctx.currentTime,left=endsAt-now;let at=now+.04;
+  if(left>0&&(protect||left<1.1))at=endsAt+.02;else if(left>0){fade(now);at=now+.13}
+  if(at>now+.2)playing=playing.slice();else if(!gain)playing=[];
+  const g=ctx.createGain();g.connect(ctx.destination);gain=g;
+  playing=playing.concat(sounds.map(b=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(g);s.start(at);at+=b.duration-.03;return s}));
+  endsAt=at;protect=lines.some(l=>l.clips.includes('sold')||l.clips.includes('nosale')||l.clips.includes('done'));
 }
 const api=window.proVoice={log:[]};
 
@@ -78,6 +85,12 @@ function button(){
   });
   more.closest('.s5-top').insertBefore(b,app.querySelector('.s5-top .full'));
 }
+/* the auctioneer's call as the bid timer runs out */
+let called='';
+setInterval(()=>{if(!on||!lot||stage!=='auction'||!lot.hist.length||document.querySelector('.s5-clock.held'))return;
+  const s=parseInt(document.querySelector('.s5-clock b')?.textContent,10);if(!(s>0&&s<=3))return;
+  const step=s>1?'once':'twice',key=`${lot.n}|${lot.hist.length}|${step}`;if(key===called||(ctx&&endsAt-ctx.currentTime>.6))return;called=key;
+  say([step==='once'?line('Going once.','once'):line('Going twice.','twice')])},250);
 new MutationObserver(()=>{button();if(typeof stage!=='undefined'&&stage!=='auction'&&stage!=='done')hush()}).observe(app,{childList:true,subtree:true});
 button();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
