@@ -126,3 +126,10 @@ html body .doc .doc-ref{margin:28px 0 0;padding-top:8px;border-top:1px solid rgb
 .rt-sum .xi-bad{border-color:#f87171;background:#220c0c}
 @media(max-width:480px){.xi-src .teams{grid-template-columns:repeat(4,minmax(0,1fr))}.xi-score{gap:10px;padding:10px}.xi-ring{width:84px;height:84px}.xi-ring b{font-size:1.7rem}.xi-order button{width:29px}}
 .xi-from{display:block;font-size:11px;color:#94A3B8}
+
+/* news pictures */
+.nw-art{margin:12px 0;border-radius:16px;overflow:hidden}.nw-art>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 18%;background:#07100c}
+.nw-art figcaption{padding:6px 2px 0;font-size:11px;line-height:1.4;color:#94A3B8}.nw-art figcaption a{color:#94A3B8;text-decoration:underline}
+.nw-own{display:flex;align-items:center;justify-content:center;gap:22px;aspect-ratio:16/6;background:linear-gradient(120deg,var(--a),#03120C 50%,var(--b));border:1px solid rgba(34,229,132,.25)}
+.nw-own>img{width:auto;height:62%;max-width:44%;aspect-ratio:auto;object-fit:contain;background:none}
+.nw-art.small{margin:0 0 8px}.nw-art.small>img{aspect-ratio:16/9}.nw-own.small>img{aspect-ratio:auto;height:58%}

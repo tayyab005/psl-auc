@@ -8,6 +8,7 @@ import path from 'path';
 import crypto from 'crypto';
 import {execFileSync} from 'child_process';
 import {pathToFileURL} from 'url';
+import {imageFor} from '../lib/news-image.mjs';
 
 const entities = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '-', mdash: '-', hellip: '...', rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"'};
 const decode = s => s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => {
@@ -83,7 +84,10 @@ async function main() {
   const root = process.cwd(), dry = process.argv.includes('--dry-run');
   const settings = JSON.parse(fs.readFileSync(path.join(root, 'data/news-sources.json'), 'utf8'));
   // a player's name in a headline is a cricket clue too
-  settings.cricketClues?.push(...JSON.parse(fs.readFileSync(path.join(root, 'data/players.json'), 'utf8')).players.map(p => p.Player));
+  const players = JSON.parse(fs.readFileSync(path.join(root, 'data/players.json'), 'utf8')).players.map(p => p.Player);
+  settings.cricketClues?.push(...players);
+  const library = JSON.parse(fs.readFileSync(path.join(root, 'data/news-images.json'), 'utf8'));
+  for (const name of Object.keys(library)) if (!players.includes(name)) players.push(name);
   const items = [];
   let working = 0;
   for (const feed of settings.feeds) {
@@ -111,13 +115,15 @@ async function main() {
       const text = await ai.reportText(i);
       if (text.length < 300) note = 'The full report could not be read, so this is the headline only.';
       else try {
-        written = await ai.write(i, text);
+        written = await ai.write(i, text, players);
         if (written.skip) { console.log(`skip (not PSL news) ${i.title}`); seen.push(i.link); continue; }
       } catch (e) { written = undefined; note = 'The draft failed its checks (' + e.message.slice(0, 160) + '), so this is the headline only.'; }
     }
     // without a written article only retention and coaching news is worth your time
     if (!written && ai.provider() && !dry && !['Retention', 'Coach'].includes(i.label)) { console.log(`skip (could not write it) ${i.title} | ${note}`); continue; }
     const o = {id: idOf(i.link), label: i.label, note, headline: i.title, file: `data/news/${i.date.toISOString().slice(0, 10)}-${idOf(i.link)}.json`, article: article(i, written)};
+    const photo = written && imageFor(o.article, library);
+    if (photo) { o.article.image = photo.name; o.photo = photo; }
     out.push(o);
     console.log(`- ${o.label ? `[${o.label}] ` : ''}${o.article.title} (${i.source})${note ? ' | ' + note : ''}`);
     if (!dry) fs.writeFileSync(path.join(root, o.file), JSON.stringify(o.article, null, 1) + '\n');
