@@ -1,5 +1,5 @@
 {
- "updated": "23 December 2026",
+ "updated": "24 December 2026",
  "retained": {
   "multan-sultans": [
    {
@@ -21,6 +21,7 @@
   ]
  },
  "signingSource": {
+  "David Warner": "ci",
   "Daryl Mitchell": "br_ds",
   "Wanindu Hasaranga": "br_ds",
   "Will Sutherland": "br_ds",
@@ -34,6 +35,10 @@
   "Aaron Hardie": "nat"
  },
  "sources": {
+  "ci": {
+   "name": "Cricinfo",
+   "url": "https://www.cricinfo.com/story/psl-2027-david-warner-joins-rawalpindiz-in-one-year-deal-worth-usd-400-000-1568216"
+  },
   "arab": {
    "name": "Arab News",
    "url": "https://www.arabnews.pk/pakistan/australias-smith-retained-by-psl-franchise-multan-sultans-3010896"
