@@ -125,3 +125,4 @@ html body .doc .doc-ref{margin:28px 0 0;padding-top:8px;border-top:1px solid rgb
 .xi-rival{padding:10px 14px;border-radius:14px;text-align:center;color:#fff;background:#1d1706;border:1px solid #d6aa5a}.xi-rival small{display:block;margin-top:4px;font-size:11px;color:#94A3B8}
 .rt-sum .xi-bad{border-color:#f87171;background:#220c0c}
 @media(max-width:480px){.xi-src .teams{grid-template-columns:repeat(4,minmax(0,1fr))}.xi-score{gap:10px;padding:10px}.xi-ring{width:84px;height:84px}.xi-ring b{font-size:1.7rem}.xi-order button{width:29px}}
+.xi-from{display:block;font-size:11px;color:#94A3B8}

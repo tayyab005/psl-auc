@@ -17,7 +17,7 @@ export default function XiBuilder({players,teams}){
   useEffect(()=>{const a=myAuction();setAuction(a);
     const q=new URLSearchParams(location.hash.slice(1)),t=q.get('t'),list=(q.get('xi')||'').split(',').filter(Boolean);
     if(t&&teams.some(x=>x.slug===t)){const theirs=list.map(i=>players.find(p=>p.id===i)).filter(Boolean).slice(0,11);
-      if(theirs.length){setRival({score:rating(theirs),names:theirs.map(p=>p.n),team:t})}setSrc(t);setIds([]);return}
+      if(theirs.length){setRival({score:rating(theirs),names:theirs.map(p=>p.n),team:t})}const mine=saved()[t];setSrc(t);setIds(mine?.ids||[]);setCap(mine?.cap||'');history.replaceState(null,'',location.pathname);return}
     const s=saved(),last=s.last;
     if(last&&(last==='auction'?a:teams.some(x=>x.slug===last))){setSrc(last);setIds(s[last]?.ids||[]);setCap(s[last]?.cap||'')}
     else setSrc(a?'auction':teams[0].slug);
@@ -42,7 +42,7 @@ export default function XiBuilder({players,teams}){
     {rival&&rival.team===src&&<p className="xi-rival" role="status"><b>A friend’s XI scored {rival.score}.</b> {xi.length<11?'Pick your eleven and beat it.':score>rival.score?`You win: ${score} to ${rival.score}! 🏆`:score===rival.score?'Level. One change could do it.':`You are ${rival.score-score} short. Try again.`}<small>Their XI: {rival.names.join(', ')}</small></p>}
     <section className="xi-score">
       <div className="xi-ring" style={{'--v':score}}><b>{score}</b><small>/100</small></div>
-      <div><h2>{src==='auction'?team.name:`${team.name} 2026`}</h2><p className="xi-verdict">{verdict(score,xi.length)}</p>
+      <div><h2>{team.name}</h2>{src!=='auction'&&<small className="xi-from">2026 squad and new signings</small>}<p className="xi-verdict">{verdict(score,xi.length)}</p>
         {strength(xi).map(([l,v])=><div key={l} className="xi-bar"><span>{l}</span><i><u style={{width:`${v}%`}}/></i><em>{v}</em></div>)}</div>
     </section>
     <div className="xi-actions"><button type="button" className="xi-go" onClick={auto}>Auto pick best XI</button><button type="button" onClick={()=>{setIds([]);setCap('')}}>Clear</button></div>

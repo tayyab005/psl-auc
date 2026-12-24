@@ -40,7 +40,7 @@ export default function Planner({players,teams}){
       {auction&&!auction.done&&<button type="button" className="chip" aria-pressed={live} onClick={()=>choose('auction')}>My auction</button>}
       <div className="teams">{teams.map(t=><button key={t.slug} type="button" className="tchip" style={{'--team':t.color}} aria-pressed={src===t.slug} aria-label={t.name} title={t.name} onClick={()=>choose(t.slug)}><img src={crest(t.name)} alt=""/></button>)}</div>
     </div>
-    <div className="rt-sum four"><div><b>{money(start)}</b><small>{live?'Purse now':'Auction purse'}</small></div><div><b>{money(spend)}</b><small>Targets</small></div><div className={left<0?'xi-bad':''}><b>{left<0?'−'+money(-left):money(left)}</b><small>Left over</small></div><div><b>{squad.length}/20</b><small>Squad</small></div></div>
+    <div className="rt-sum four"><div><b>{money(start)}</b><small>{live?'Purse now':'Auction purse'}</small></div><div><b>{spend?money(spend):'Rs 0'}</b><small>Targets</small></div><div className={left<0?'xi-bad':''}><b>{left<0?'−'+money(-left):money(left)}</b><small>Left over</small></div><div><b>{squad.length}/20</b><small>Squad</small></div></div>
     <ul className="xi-checks">{checks.map(([ok,t])=><li key={t} className={ok?'ok':'no'}>{ok?'✓':'•'} {t}</li>)}</ul>
     <p className="xi-note" aria-live="polite">{note}</p>
     {live?<p className="muted">Your auction squad so far is counted. Planning here does not change the auction.</p>:<>
