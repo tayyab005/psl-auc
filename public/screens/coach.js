@@ -26,7 +26,7 @@ function paint(){
   let h=0;for(const n of document.querySelectorAll('#pro-dock,.s4-dock,#ad-sticky')){const r=n.getBoundingClientRect();if(r.height&&r.top<innerHeight&&r.bottom>innerHeight-90)h=Math.max(h,innerHeight-r.top)}
   btn.style.bottom=panel.style.bottom='';if(h){btn.style.bottom=Math.round(h)+8+'px';panel.style.bottom=Math.round(h)+58+'px'}
   if(panel.hidden)return;
-  const tips=off?[]:M.tips(s.c.squad,s.c.purse,s.c.spent),sug=!s.live&&s.c.keep?M.retention(s.c.keep.options,s.c.keep.direct):null;
+  const tips=off?[]:M.tips(s.c.squad,s.c.purse,s.c.spent),sug=!s.live&&s.c.keep?M.retention(s.c.keep.options,s.c.keep.direct,s.c.keep.top):null;
   const html=`<header><b>🧢 Your manager</b><button type="button" data-x aria-label="Close">✕</button></header>
     ${s.risk?`<p class="risk">⚠ ${s.risk}</p>`:''}
     ${a?`<p class="lot"><b>${lot.n}:</b> ${a.max?`bid up to ${M.money(a.max)}.`:'let him go.'} ${a.reason}</p>`:''}

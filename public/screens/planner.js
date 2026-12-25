@@ -20,7 +20,7 @@ function context(){
     const at=held(n);if(at>=0)return{state:'gone',to:T[at][0]};
     return pool.some(p=>p.n===n)?{state:'open'}:{state:'unsold'};
   };
-  const keep=!live&&!rc?{options:lst(me).map(p=>shape({...p,p:rp(p)})).sort((a,b)=>b.p-a.p),picked:[...ret],direct:ds.map(x=>x.split(':')[0]),toggle:n=>toggle(n)}:null;
+  const keep=!live&&!rc?{options:lst(me).map(p=>shape({...p,p:rp(p)})).sort((a,b)=>b.p-a.p),picked:[...ret],top:P.filter(p=>p.old===me&&isTop(p)).map(p=>p.n),direct:ds.map(x=>x.split(':')[0]),toggle:n=>toggle(n)}:null;
   return{key:'auction-'+me,squad,purse,spent,pool,everyone,status,keep};
 }
 window.psl12Context=context;

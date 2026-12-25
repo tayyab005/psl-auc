@@ -47,7 +47,7 @@ function advise(player,sq,purse,spent){
   return{max,level:role||q>=78?'go':'maybe',reason:(why.slice(0,2).join(', ')||'fair value at this price').replace(/^./,c=>c.toUpperCase())+'.'};
 }
 /* who to keep: the best value, with different jobs, without using too much purse */
-function retention(options,direct){
+function retention(options,direct,top=[]){
   const room=Math.min(4,7-direct.length),kept=[];let spend=0;
   const score=p=>S.quality(p)*2-S.worth(p)/28-(kept.filter(k=>k.r===p.r).length*14);
   const list=[...options];
@@ -55,6 +55,10 @@ function retention(options,direct){
     const p=list.filter(x=>!kept.includes(x)&&spend+x.p<=2600&&S.quality(x)>=55&&!(x.o&&kept.filter(k=>k.o).length>=2)).sort((a,b)=>score(b)-score(a))[0];
     if(!p)break;kept.push(p);spend+=p.p;
   }
+  // with all 7 places used, one big buy from last auction has to be left out
+  const held=n=>direct.includes(n)||kept.some(k=>k.n===n);
+  if(kept.length+direct.length>=7&&top.length&&top.every(held)){// drop a kept big buy if there is one; otherwise the big buys are all signed already, so keep one fewer
+    const i=kept.map(k=>top.includes(k.n)).lastIndexOf(true);const[out]=kept.splice(i>=0?i:kept.length-1,1);spend-=out?.p||0}
   return{names:kept.map(p=>p.n),spend,reason:kept.length?`Keeps a strong core of ${kept.length} for ${money(spend)} and leaves enough to shop.`:'Nobody here is worth keeping at his price.'};
 }
 const STRATEGIES={

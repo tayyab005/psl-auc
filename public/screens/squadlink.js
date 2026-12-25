@@ -9,7 +9,7 @@ function known(n){const p=P.find(q=>q.n===n);if(p)return p;
 function read(){
   const m=location.hash.match(/^#squad=(.{1,2000})$/);if(!m)return null;
   try{const [team,...list]=decodeURIComponent(m[1]).split('|'),i=+team;if(!T[i])return null;
-    const sq=list.slice(0,20).map(x=>{const[n,price]=x.split('~'),p=known(n),v=+price;return p&&v>=0&&v<=5000?{...p,p:v}:null}).filter(Boolean);
+    const sq=list.slice(0,20).map(x=>{const[n,price,how]=x.split('~'),p=known(n),v=+price;return p&&v>=0&&v<=5000?{...p,p:v,how:{A:'Auction',R:'Retained',D:'Direct'}[how]}:null}).filter(Boolean);
     return sq.length?{i,sq}:null}catch(e){return null}
 }
 function show(){

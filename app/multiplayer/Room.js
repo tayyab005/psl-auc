@@ -23,13 +23,13 @@ export default function Room({teams}){
   useEffect(()=>{
     if(!s||!code)return;const mine=s.you?.team;
     const hours={lobby:24,retain:4,auction:4,done:1}[s.phase];
-    rememberRoom(code,{team:mine,phase:s.phase,startAt:s.startAt||0,until:Date.now()+hours*3600000});
+    rememberRoom(code,{team:mine,phase:s.phase,startAt:s.startAt||0,until:Math.max(Date.now()+hours*3600000,s.phase==='lobby'&&s.startAt?s.startAt+7200000:0)});
     if(s.phase==='done'&&mine!=null){
       const table=leaderboard(s),r=table.find(x=>x.i===mine),winner=s.players.find(p=>p.team===table[0].i)?.name||`${T[table[0].i][0]} (computer)`;
       addResult({sig:`mp-${code}-${mine}-${r.sq.map(p=>p.n+p.p).join()}`,team:mine,rating:r.score,place:r.place,lost:r.lost.length>0,mode:'multi',at:new Date().toISOString().slice(0,10),xi:r.s.xi.map(p=>p.n),grade:'',why:`${r.why} Winner: ${winner}.`});
       window.track?.('mp_finished',{players:s.players.length,quick:s.quick?1:0});
     }
-  },[s?.phase,code]);
+  },[s?.phase,s?.startAt,code]);
 
   useEffect(()=>{voice.current=makeVoice();const c=new URLSearchParams(location.search).get('room');if(c)setCode(c.toUpperCase().slice(0,5));setName(store.get('psl12-mp-name')||'');
     const off=store.get('psl12-voice')==='off';setSound(!off);soundRef.current=!off;return()=>voice.current.stop()},[]);
@@ -177,7 +177,7 @@ function Retain({s,T,send,host,mine,secs,brain}){
   const r=s.retain,[pick,setPick]=useState(null),sel=pick??s.you.keep??r?.announced??[],done=!!s.you.keep&&pick==null;
   if(!r)return <p className="muted">The players are choosing their retentions… {secs}s</p>;
   const cost=r.options.filter(p=>sel.includes(p.n)).reduce((a,p)=>a+p.p,0);
-  const advice=brain&&s.coach?window.PSLManager.retention(r.options.map(p=>({...p,r:p.role||'?'})),r.direct):null;
+  const advice=brain&&s.coach?window.PSLManager.retention(r.options.map(p=>({...p,r:p.role||'?'})),r.direct,r.top):null;
   return <section>
     <h2 className="sec">Retain your players · {s.paused?'paused':`${secs}s`}</h2>
     <p className="muted">Keep up to 4 from 2026. Already signed directly: {r.direct.join(', ')||'none'}. Chosen: {sel.length}/4, {money(cost||0)}.</p>

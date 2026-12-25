@@ -24,7 +24,7 @@ function html(ctx){
   const mood=danger?['bad','Auction at risk']:over?['warn','Plan costs too much']:!needs.some(n=>n.must)?['ok','Minimums met']:plan.targets.length?['ok','On track']:['warn','No plan yet'];
   const step=(id,title,hint,body)=>`<details class="pl-step" data-step="${id}" ${u.closed[id]?'':'open'}><summary><b>${title}</b><small>${hint}</small></summary>${body}</details>`;
   let keep='';
-  if(ctx.keep){const sug=M.retention(ctx.keep.options,ctx.keep.direct),picked=new Set(ctx.keep.picked);
+  if(ctx.keep){const sug=M.retention(ctx.keep.options,ctx.keep.direct,ctx.keep.top),picked=new Set(ctx.keep.picked);
     keep=step('keep','Who do I keep?',`${picked.size}/4 chosen`,`<p class="pl-tip">🧢 ${sug.names.length?`I would keep <b>${esc(sug.names.join(', '))}</b>. `:''}${sug.reason}</p>
       ${ctx.keep.toggle?`${sug.names.length?'<button type="button" class="pl-do" data-act="keepsug">Use this suggestion</button>':''}<div class="pl-chips">${ctx.keep.options.map(p=>`<button type="button" data-keep="${esc(p.n)}" aria-pressed="${picked.has(p.n)}">${img(p.r)}<span>${esc(p.n)}${p.o?' ✈':''}<small>${$(p.p)}</small></span></button>`).join('')}</div>`:'<p class="pl-tip">Tick your choices in the retention list, then confirm them there.</p>'}`)}
   const missing=step('need','What is my squad missing?',needs.length?`${needs.length} to fix`:'nothing',needs.length?`<ul class="pl-need">${needs.map(n=>`<li class="${n.must?'must':''}">${n.text}</li>`).join('')}</ul><p class="pl-key">Red items lose you the auction if still missing at the end.</p>`:'<p class="pl-tip">✓ You have covered every job.</p>');
@@ -66,7 +66,7 @@ function mount(node,get,changed){
       else if(d.more||d.less){const t=plan.targets.find(x=>x.n===(d.more||d.less)),p=ctx.everyone.find(x=>x.n===t.n);t.max=Math.max(p.base||M.base(p.p),t.max+(d.more?25:-25));save()}
       else if(d.role)u.role=u.role===d.role?'':d.role;
       else if(d.keep)ctx.keep.toggle(d.keep);
-      else if(d.act==='keepsug'){const want=M.retention(ctx.keep.options,ctx.keep.direct).names;[...ctx.keep.picked].filter(n=>!want.includes(n)).forEach(n=>ctx.keep.toggle(n));want.filter(n=>!get().keep.picked.includes(n)).forEach(n=>get().keep.toggle(n))}
+      else if(d.act==='keepsug'){const want=M.retention(ctx.keep.options,ctx.keep.direct,ctx.keep.top).names;[...ctx.keep.picked].filter(n=>!want.includes(n)).forEach(n=>ctx.keep.toggle(n));want.filter(n=>!get().keep.picked.includes(n)).forEach(n=>get().keep.toggle(n))}
       else return;
       draw();
     });

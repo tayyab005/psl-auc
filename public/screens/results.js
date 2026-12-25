@@ -64,7 +64,7 @@ function report(box){
   box.querySelector('.s10-report').innerHTML=`<div class="grade"><small>Grade</small><b>${grade}</b><span>${short?'Auction lost':`Ranked ${place} of 8`}</span></div>${card('Best buy',best&&best.x<=1?best:null,'None below previous fee')}${card('Biggest overpay',over&&over.x>1?over:null,'No overpay')}`;
 }
 // the link carries names and prices only; the rating is worked out again by whoever opens it
-const squadLink=()=>location.origin+'/auction-room#squad='+encodeURIComponent([me,...teams[me].sq.map(p=>p.n+'~'+p.p)].join('|'));
+const squadLink=()=>location.origin+'/auction-room#squad='+encodeURIComponent([me,...teams[me].sq.map(p=>p.n+'~'+p.p+'~'+(p.how||'A')[0])].join('|'));
 function paint(box){
   const x=ordered(chosen()),t=teams[me],rt=x.length?rating(x,t.sq):0,color=T[me][1],ranks=table(),place=ranks.findIndex(r=>r.i===me)+1,why=myLost(),bench=t.sq.filter(p=>!x.includes(p)).sort((a,b)=>b.p-a.p);
   const rows=[x.slice(0,2),x.slice(2,5),x.slice(5,7),x.slice(7,11)];let n=0;

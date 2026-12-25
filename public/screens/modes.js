@@ -15,7 +15,9 @@ const day=()=>saved.day||DAY,dayTeam=()=>Math.floor(Date.parse(DAY)/864e5)%8;
 const real=Math.random;
 const chance=(label,run)=>{Math.random=mode==='daily'?seeded(day()+label):real;return run()};
 const origStart=start,origNext=next;
-start=function(){if(mode==='daily'){man=[];apk=[];bump={}}filled=false;chance('start',origStart)};
+start=function(){
+  if(mode==='daily'&&me!==dayTeam()){set('full');toast('You changed team, so this is a normal auction, not the daily challenge.')}
+  if(mode==='daily'){man=[];apk=[];bump={};up=0;ds=D[me].slice(0,3)}filled=false;chance('start',origStart)};
 next=function(){chance(queue.length?queue[0].n:'end'+round,origNext)};
 let filled=false,shared=false;
 function toast(text){const t=document.createElement('p');t.className='md-toast';t.setAttribute('role','status');t.textContent=text;document.body.append(t);setTimeout(()=>t.remove(),5000)}
@@ -50,6 +52,7 @@ function daily(){
     try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);e.target.textContent='Copied ✓'}window.track?.('share',{method:'daily'})}catch(err){}});
   box.querySelector('.s10-hero').after(el);
 }
+if(mode==='daily'&&stage==='auction'&&lot)Math.random=seeded(day()+lot.n);
 let was='';
 new MutationObserver(()=>{chooser();fill();daily();
   if(stage==='done'&&was!=='done'&&me!==null){const lost=PSLScore.lost(teams[me].sq,teams[me].cap-teams[me].purse).length>0;window.track?.(lost?'auction_lost':'auction_won_legal',{mode})}was=stage;

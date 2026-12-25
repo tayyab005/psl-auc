@@ -17,7 +17,7 @@ export default function XiBuilder({players,teams}){
   useEffect(()=>{const a=myAuction();setAuction(a);
     const q=new URLSearchParams(location.hash.slice(1)),t=q.get('t'),list=(q.get('xi')||'').split(',').filter(Boolean);
     if(t&&teams.some(x=>x.slug===t)){const theirs=list.map(i=>players.find(p=>p.id===i)).filter(Boolean).slice(0,11);
-      if(theirs.length){const pool=players.filter(p=>p.team===teams.find(x=>x.slug===t).name);setRival({score:judge(pool,theirs).total,names:theirs.map(p=>p.n),team:t})}const mine=saved()[t];setSrc(t);setIds(mine?.ids||[]);setCap(mine?.cap||'');history.replaceState(null,'',location.pathname);return}
+      if(theirs.length){const theirTeam=teams.find(x=>x.slug===t),pool=players.filter(p=>theirTeam.direct.some(d=>d.name===p.n)||(p.team===theirTeam.name&&!teams.some(x=>x.direct.some(d=>d.name===p.n))));setRival({score:judge(pool,theirs).total,names:theirs.map(p=>p.n),team:t})}const mine=saved()[t];setSrc(t);setIds(mine?.ids||[]);setCap(mine?.cap||'');history.replaceState(null,'',location.pathname);return}
     const s=saved(),last=s.last;
     if(last&&(last==='auction'?a:teams.some(x=>x.slug===last))){setSrc(last);setIds(s[last]?.ids||[]);setCap(s[last]?.cap||'')}
     else setSrc(a?'auction':teams[0].slug);
