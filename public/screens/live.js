@@ -166,7 +166,7 @@ function sides(){
 }
 function paintTiles(){
   const t=teams[me],n=Object.entries(plan).reduce((a,[k,v])=>a+(/_[lo]$/.test(k)?v.q||0:0),0),last=sold[sold.length-1];
-  const text={find:['Search','any player'],purse:[$(t.purse),'all 8 teams'],plan:[n+' slot'+(n===1?'':'s'),'planned'],feed:[last?(last[1]==null?'Unsold':$(last[2])):queue.length+' left',last?last[0]:'no sale yet'],stats:[t.sq.length+'/20',t.sq.filter(p=>p.o).length+' overseas']};
+  const text={find:['Search','any player'],purse:[$(t.purse),'all 8 teams'],plan:(x=>[x+' target'+(x===1?'':'s'),'to get'])(window.psl12Context?PSLPlanner.summary(psl12Context()).open:0),feed:[last?(last[1]==null?'Unsold':$(last[2])):queue.length+' left',last?last[0]:'no sale yet'],stats:[t.sq.length+'/20',t.sq.filter(p=>p.o).length+' overseas']};
   tiles.querySelectorAll('[data-fold=".s8"] b').forEach(b=>b.textContent=queue.length+' left');tiles.querySelectorAll('[data-fold=".s9"] b').forEach(b=>b.textContent='8 teams');
   tiles.querySelectorAll('[data-panel]').forEach(b=>{const[v,note]=text[b.dataset.panel];b.querySelector('b').textContent=v;b.querySelector('small').textContent=note});
 }

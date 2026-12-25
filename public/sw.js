@@ -2,7 +2,7 @@
    the saved copy is used only when a request fails. */
 const CACHE='psl-v5';
 const START=['/auction-room','/vendor/three.min.js','/js/sound.js','/js/effects.js','/js/worth.js','/js/score.js','/js/manager.js','/js/planner-ui.js','/styles/pro.css','/js/features.js','/features.json','/screens/extras.js','/screens/voice.js','/js/pwa.js','/js/analytics.js',
-  ...['keep.js','welcome.js','flag.js','teams.js','setup.js','planner.js','arena3d.js','live.js','sheet.js','results.js','squadlink.js','squads.js','pool.js','sold.js',
+  ...['keep.js','welcome.js','flag.js','teams.js','setup.js','planner.js','arena3d.js','live.js','sheet.js','results.js','squadlink.js','squads.js','pool.js','sold.js','coach.js','modes.js',
       'flag.css','live.css','planner.css','pool.css','results.css','setup.css','sheet.css','sold.css','squads.css','teams.css','welcome.css'].map(f=>'/screens/'+f)];
 // only the offline notice is saved up front; the auction files wait until someone opens it or installs
 const save=list=>caches.open(CACHE).then(c=>Promise.allSettled(list.map(u=>c.add(u))));

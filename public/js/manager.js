@@ -42,7 +42,7 @@ function advise(player,sq,purse,spent){
   const lacking=S.MIN.spend-spent;
   if(lacking>0&&n>=10){v*=1.15;why.push('you still have money you must spend')}
   if(n>=16&&!role&&lacking<=0){v*=.7;why.push('only for the bench now')}
-  const share=n<8?.42:n<12?.34:.28,max=round(Math.min(v,most,Math.max(floor,purse*share)));
+  const share=n<8?.42:n<12?.34:.28,max=round(Math.min(v,w*1.25,most,Math.max(floor,purse*share)));
   if(max<floor){if(n<S.MIN.players&&!why.some(x=>x.startsWith('you have enough')))return{max:floor,level:'maybe',reason:'Only at base price, to fill a place.'};return no(why[0]?`Let him go: ${why[0]}.`:'Let him go: the price starts above his value to you.')}
   return{max,level:role||q>=78?'go':'maybe',reason:(why.slice(0,2).join(', ')||'fair value at this price').replace(/^./,c=>c.toUpperCase())+'.'};
 }
