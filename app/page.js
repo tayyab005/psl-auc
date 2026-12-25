@@ -21,6 +21,8 @@ return<>
  <div className="hx-foot">
   <div className="hx-counts"><Countdown to="2027-01-23T00:00:00+05:00" label="Auction" date="23 Jan 2027"/><Countdown to="2027-03-18T00:00:00+05:00" label="Season" date="18 Mar 2027"/></div>
   <a className="btn hx-go" href="/auction-room">Start the mock auction</a>
+  <ol className="hx-steps"><li><b>1</b>Pick a PSL team</li><li><b>2</b>Bid for players</li><li><b>3</b>See your squad’s score</li></ol>
+  <p className="hx-free">A free game. No sign up. About 10 minutes with a quick auction.</p>
  </div>
 </section>
 <details className="hx-note"><summary><i aria-hidden="true">i</i><span className="run"><span>{disclaimer}</span></span><em aria-label="Read the full disclaimer">▾</em></summary><p>{disclaimer}</p></details>

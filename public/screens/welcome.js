@@ -11,7 +11,7 @@ function build(){
  const h=hero.querySelector('h1');h.innerHTML='Auction <span>Room</span>';
  const cd=hero.querySelector('.cdn');if(cd){cd.className='s2-counts';cd.innerHTML=EVENTS.map(([,l,d])=>`<div class="s2-cd"><p><b>${l}</b><span>${d}</span></p><div role="timer">${['days','hrs','min','sec'].map(u=>`<span><b>--</b><small>${u}</small></span>`).join('')}</div></div>`).join('')}
  const facts=hero.querySelector('.chips');if(facts){facts.className='s2-facts';facts.querySelectorAll('span').forEach(s=>{const m=s.textContent.match(/^(Rs [\d.]+ cr|[\d–]+)\s+(.*)$/);if(m)s.innerHTML=`<b>${m[1]}</b><small>${m[2]}</small>`})}
- const start=hero.querySelector('button.start');if(start){start.textContent='Enter the auction';const row=start.parentElement;row.className='s2-go';hero.insertBefore(row,facts||null)}
+ const start=hero.querySelector('button.start');if(start){start.textContent='Enter the auction';const row=start.parentElement;row.className='s2-go';row.insertAdjacentHTML('beforeend','<p class="s2-how"><b>How it works:</b> 1. Pick a team · 2. Buy players by bidding · 3. Get your squad’s score</p>');hero.insertBefore(row,hero.querySelector('.s2-art')||facts||null)}
  tick()}
 new MutationObserver(build).observe(app,{childList:true});build();setInterval(tick,1000);
 })();

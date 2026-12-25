@@ -23,7 +23,7 @@ function build(){
  const focus=()=>{const mid=track.scrollLeft+track.clientWidth/2;let best=0,dist=1e9;cards.forEach((c,i)=>{const d=c.offsetLeft-track.offsetLeft+c.offsetWidth/2-mid,k=Math.max(-1,Math.min(1,d/track.clientWidth));c.style.setProperty('--turn',(-k*22).toFixed(1)+'deg');c.style.setProperty('--size',(1-Math.abs(k)*.1).toFixed(3));if(Math.abs(d)<dist){dist=Math.abs(d);best=i}});dots.forEach((d,i)=>d.classList.toggle('on',i===best))};
  track.addEventListener('scroll',()=>requestAnimationFrame(focus),{passive:true});requestAnimationFrame(focus)}
 app.addEventListener('click',e=>{const play=e.target.closest('.s3-play'),mode=e.target.closest('.s3-mode');
- if(play){browse=false;document.body.classList.remove('s3');pickTeam(+play.dataset.team);app.querySelector('.pre')?.scrollIntoView({block:'start'})}
+ if(play){browse=false;document.body.classList.remove('s3');pickTeam(+play.dataset.team);scrollTo(0,0)}
  else if(mode){browse=!browse;app.querySelector('.s3').remove();build()}});
 new MutationObserver(build).observe(app,{childList:true});build();
 })();

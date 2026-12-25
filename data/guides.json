@@ -257,13 +257,13 @@
    {
     "h": "Your buttons",
     "p": [
-     "The panel at the bottom of the screen holds every action."
+     "The panel at the bottom of the screen holds every action, and the line above it tells you what is happening."
     ],
     "list": [
      "Bid: offer the next price.",
      "Bid +20L, +50L or +1 Cr: jump ahead to discourage rivals.",
-     "Pass: step aside and let the computer teams finish the bidding.",
-     "Sold: close the lot for the current leader."
+     "Skip: step aside and let the computer teams finish the bidding.",
+     "Buy now or Sell now: end the bidding at once with whoever is winning."
     ]
    },
    {
@@ -348,8 +348,8 @@
     "Yes. Press the close button on it, then \"Bid\" to bring it back."
    ],
    [
-    "What is the difference between Pass and Sold?",
-    "Pass lets the computer teams keep bidding before the sale. Sold ends the lot with the current leader straight away."
+    "What is the difference between Skip and Sell now?",
+    "Skip lets the computer teams keep bidding before the sale. Sell now ends the bidding with the current leader straight away."
    ]
   ]
  },

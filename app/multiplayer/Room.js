@@ -221,9 +221,10 @@ function Live({s,T,send,mine,playerOf,left,secs,brain}){
     {risk&&<p className="mp-risk" role="alert">⚠ {risk}</p>}
     {advice&&<p className={`mp-coach ${advice.level}`}>🧢 <b>{advice.max?(l.price>advice.max&&l.who!==mine?`Stop: past your ${money(advice.max)} limit.`:`Bid up to ${money(advice.max)}.`):'Let him go.'}</b> {advice.reason}</p>}
     {tips.length>0&&<details className="mp-how"><summary>🧢 Manager: what next?</summary><ul>{tips.map(x=><li key={x}>{x}</li>)}</ul></details>}
+    {mine!=null&&!l.over&&!s.paused&&<p className="mp-now">{l.who===mine?<><b>You are winning {l.n}.</b> Wait for the timer.</>:!l.can[0]?<><b>You cannot bid for {l.n}.</b> Press Skip.</>:<><b>{l.who!=null?`${T[l.who][0]} is winning.`:`${l.n} is for sale.`}</b> Press Bid to offer {money(l.price)}, or Skip.</>}</p>}
     {mine!=null&&<div className="mp-bids">
       {amounts.map((a,i)=><button key={i} type="button" className={i?'':'main'} disabled={s.paused||!l.can[i]} onClick={()=>send({t:'bid',n:l.n,amt:a})}>{l.who===mine&&!i?'You hold the bid':labels[i]}</button>)}
-      <button type="button" className="pass" disabled={s.paused||l.over||l.who===mine||l.passed} onClick={()=>send({t:'pass'})}>{l.passed?'Passed':'Pass'}</button></div>}
+      <button type="button" className="pass" disabled={s.paused||l.over||l.who===mine||l.passed} onClick={()=>send({t:'pass'})}>{l.passed?'Skipped':'Skip'}</button></div>}
     {t&&<div className="rt-sum four"><div><b>{money(t.purse)}</b><small>Purse</small></div><div><b>{t.sq.length}/20</b><small>Players</small></div><div><b>{t.sq.filter(p=>p.o).length}/7</b><small>Overseas</small></div><div><b>{t.sq.length<11?'–':judge(asScored(t.sq)).total}</b><small>Team score{t.sq.length<11?' at 11 players':''}</small></div></div>}
     <div className="mp-row"><button type="button" className="chip" aria-pressed={hallOn} onClick={()=>{store.set('psl12-mp-hall',hallOn?'off':'on');setHall(!hallOn)}}>3D auction hall</button></div>
     {hallOn&&<div className="mp-hall" ref={box}/>}

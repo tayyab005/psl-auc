@@ -111,8 +111,9 @@ const popBody=pop.querySelector('.s5-popbody');
 let planner=null;
 function open(name){panel=name===panel?'':name;show();popBody.scrollTop=0}
 tiles.append(el('<button type="button" data-fold=".s8"><span>Player pool</span><b></b></button>'),el('<button type="button" data-fold=".s9"><span>All squads</span><b></b></button>'),el('<button type="button" class="s5-hide"></button>'));
-let tucked=false;try{tucked=localStorage.getItem('psl12-btns')==='off'}catch(e){}
-const paintTuck=()=>{tiles.classList.toggle('tucked',tucked);const b=tiles.querySelector('.s5-hide');b.textContent=tucked?'☰ Show':'✕ Hide';b.setAttribute('aria-expanded',!tucked)};
+// a first auction starts with the extra tools folded away, so the screen is easy to read
+let tucked=false;try{const v=localStorage.getItem('psl12-btns');tucked=v==='off'||(v===null&&!localStorage.getItem('psl12-history'))}catch(e){}
+const paintTuck=()=>{tiles.classList.toggle('tucked',tucked);const b=tiles.querySelector('.s5-hide');b.textContent=tucked?'☰ More tools':'✕ Hide';b.setAttribute('aria-expanded',!tucked)};
 paintTuck();
 tiles.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.panel)open(b.dataset.panel);else if(b.dataset.fold)goFold(b.dataset.fold);

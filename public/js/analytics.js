@@ -13,8 +13,10 @@ function load(){
 if(choice==='yes')return load();
 if(choice==='no')return;
 const bar=document.createElement('div');bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Analytics consent');
-bar.style.cssText='position:fixed;left:8px;right:8px;top:70px;z-index:60;max-width:520px;margin:auto;padding:12px 14px;border-radius:14px;background:#000;color:#e2e8f0;border:1px solid #d6aa5a;font:13px/1.5 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.6)';
-bar.innerHTML='May we use Google Analytics to count visits and improve the site? <a href="/privacy" style="color:#22E584">Privacy</a><div style="display:flex;gap:8px;margin-top:8px"><button data-c="yes" style="flex:1;min-height:40px;border:0;border-radius:10px;background:#22E584;color:#03120C;font-weight:700">Accept</button><button data-c="no" style="flex:1;min-height:40px;border:1px solid #475569;border-radius:10px;background:none;color:#fff">No thanks</button></div>';
+// small, and at the bottom so it does not cover the page; at the top in the auction room, where the bid buttons are below
+bar.style.cssText=`position:fixed;left:8px;right:8px;${location.pathname==='/auction-room'?'top:62px':'bottom:74px'};z-index:60;max-width:520px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#000;color:#e2e8f0;border:1px solid #d6aa5a;font:12px/1.4 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.6)`;
+const small='flex:none;min-width:0;min-height:34px;margin:0;padding:0 12px;border-radius:9px;font-weight:700;font-size:12px';
+bar.innerHTML=`<span style="flex:1;min-width:0">Allow analytics to improve the site? <a href="/privacy" style="color:#22E584">Privacy</a></span><button data-c="yes" style="${small};border:0;background:#22E584;color:#03120C">Accept</button><button data-c="no" style="${small};border:1px solid #475569;background:none;color:#fff">No</button>`;
 bar.addEventListener('click',e=>{const c=e.target.dataset?.c;if(!c)return;try{localStorage.setItem(KEY,c)}catch(x){}bar.remove();if(c==='yes')load()});
 document.body.append(bar);
 })();

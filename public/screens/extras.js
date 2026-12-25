@@ -33,7 +33,7 @@ function welcome(){
   hero.after(el(`<p class="x-best">Your best so far: <b>${top.rating}/100</b> with ${T[top.team][0]} · ${list.length} auction${list.length>1?'s':''} played</p>`));
 }
 
-const STEPS=[['Bid or pass','Press Bid to raise, or Pass to leave this player. On a computer, use B and P.'],
+const STEPS=[['Bid or pass','Press Bid to offer more, or Skip to leave this player. The line above the buttons tells you what is happening. On a computer, use B and P.'],
   ['Watch the timer','When it ends, the next team bids or the player is sold. Press the pause button for a break.'],
   ['Plan your squad','My planner holds your targets and top prices. The 🧢 button says what to pay for each player.'],
   ['Look around','Player pool, All squads and Find player are one tap away. Change the timer or 3D in the ⋯ menu.']];
