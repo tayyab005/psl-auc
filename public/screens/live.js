@@ -197,6 +197,9 @@ function reading(){
   const xi=document.getElementById('pro-sheet');if(xi&&!xi.hidden)return true;
   return document.body.classList.contains('s5-scrolled')&&[...app.querySelectorAll('.s8,.s9')].some(b=>!b.hidden);
 }
+// no random numbers here: the daily challenge depends on the game drawing the same ones for everyone
+const thinks=()=>1100+(lot.n.length*313+lot.hist.length*797)%1500;
+const wanted=()=>{const a=price();return teams.some((_,i)=>i!==me&&i!==lot.who&&lot.val[i]>=a&&can(i,a))};
 function tickClock(){
   const now=Date.now(),step=Math.min(500,now-tickAt);tickAt=now;
   if(!stageEl?.isConnected||!document.body.classList.contains('s5'))return;
@@ -207,7 +210,9 @@ function tickClock(){
   c.querySelector('i').style.width=remain/BID_TIME*100+'%';c.querySelector('small').textContent=paused?'Paused':'Bid time';
   c.querySelector('b').textContent=paused?'❚❚':Math.ceil(remain/1000)+'s';c.classList.toggle('hot',!paused&&remain<=5000);c.classList.toggle('held',paused);
   b.textContent=held?'▶':'❚❚';b.setAttribute('aria-label',held?'Resume the bid timer':'Pause the bid timer');b.setAttribute('aria-pressed',held);
-  if(!paused&&!selling&&remain<=0&&lot){remain=BID_TIME;if(rival())log='';else sell();draw()}
+  // a computer team that wants the player answers after a short think, not at the last second;
+  // if none wants him, the clock runs down as before. Who bids is still the game's own rival().
+  if(!paused&&!selling&&lot&&(remain<=0||BID_TIME-remain>=thinks()&&wanted())){remain=BID_TIME;if(rival())log='';else sell();draw()}
 }
 setInterval(tickClock,100);
 // keyboard: B bids, P passes, space pauses
@@ -246,7 +251,7 @@ function paintTv(s,lead){
 function paint(){
   const s=snapshot(),lead=lot.who!=null?T[lot.who]:null;
   stageEl.style.setProperty('--team',lead?lead[1]:'#22E584');
-  stageEl.querySelector('.s5-top .left').textContent=`${queue.length} lots to follow${round===2?' · unsold round':''}`;
+  stageEl.querySelector('.s5-top .left').textContent=window.psl12Mode==='quick'&&sold.length<40?`Quick: player ${sold.length+1} of 40`:`${queue.length} lots to follow${round===2?' · unsold round':''}`;
   const who=stageEl.querySelector('.s5-who');
   who.querySelector('b').textContent=s.name;
   who.querySelector('small').textContent=`${s.category} · ${s.role} · Base ${s.base}`;

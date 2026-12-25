@@ -3,7 +3,7 @@
    challenge only makes the game's chance the same for everyone that day. */
 (()=>{
 const app=document.getElementById('app');if(!app||typeof start!=='function')return;
-const KEY='psl12-mode',QUICK=40,DAY=new Date().toISOString().slice(0,10);
+const KEY='psl12-mode',QUICK=40,DAY=new Date(Date.now()+5*3600000).toISOString().slice(0,10);/* changes at midnight in Pakistan */
 const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
 let saved=get(),mode=saved.mode||'full';
 const set=m=>{mode=m;saved={mode:m,day:DAY};window.psl12Mode=m;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};

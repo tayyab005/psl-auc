@@ -5,6 +5,8 @@ import {ROLE,ICON,judge} from '../../lib/xi';
 import S from '../../public/js/score.js';
 import {loadScripts,PLANNER_SCRIPTS} from '../../lib/load';
 import Stage from './Stage';
+import Roster from './Roster';
+import Tools from './Tools';
 import {addResult,rooms,rememberRoom,forgetRoom,deviceToken} from '../../lib/history';
 import {lineFor,makeVoice} from '../../lib/mp/voice';
 
@@ -12,7 +14,7 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 const REACTIONS=['👏 Great buy','😱 Too much!','🔥🔥','Mine! 💪','😂','Good game 🤝'];
 const img=r=><img src={`/icons/${ICON[r]||'unknown'}.svg`} alt={ROLE[r]||ROLE['?']}/>;
 
-export default function Room({teams}){
+export default function Room({teams,players}){
   const [mineHeld,setHeld]=useState([]),[code,setCode]=useState(null),[name,setName]=useState(''),[joined,setJoined]=useState(false),[s,setS]=useState(null),[error,setError]=useState(''),[online,setOnline]=useState(false),[busy,setBusy]=useState(false);
   const ws=useRef(null),voice=useRef(null),seen=useRef(0),bidders=useRef(new Set()),ends=useRef(0),nameRef=useRef('');
   const [sound,setSound]=useState(true),soundRef=useRef(true),[left,setLeft]=useState(0),called=useRef('');
@@ -70,7 +72,7 @@ export default function Room({teams}){
       w.onmessage=e=>{if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
         if(m.t==='state'){ends.current=Date.now()+m.s.left;if(first){first=false;seen.current=m.s.events.at(-1)?.id||0}commentary(m.s);setS(m.s)}
         else if(m.t==='error')setError(m.error);
-        else{stop=true;if(m.mine)setHeld(m.mine);setError(m.t==='gone'?'This room has closed. Make a new one.':m.error);setJoined(false);setS(null);if(m.t==='gone'){setCode(null);history.replaceState(null,'','/multiplayer')}}};
+        else{stop=true;if(m.mine)setHeld(m.mine);setError(m.t==='gone'?'No open room with that code. Check the code, or make a new one.':m.error);setJoined(false);setS(null);if(m.t==='gone'){setCode(null);history.replaceState(null,'','/multiplayer')}}};
       w.onclose=()=>{clearInterval(ping);setOnline(false);if(stop)return;
         if(++tries>8){setError('The connection was lost. Check your internet and join again.');setJoined(false);return}
         timer=setTimeout(open,Math.min(8000,500*2**tries))};
@@ -135,6 +137,7 @@ export default function Room({teams}){
     {s.phase==='retain'&&<Retain {...{s,T,send,host,mine,secs,brain}}/>}
     {s.phase==='auction'&&s.lot&&<Live {...{s,T,send,mine,playerOf,left,secs,brain,sound,toggleSound,invite,quit}} room={code}/>}
     {s.phase==='done'&&<Results {...{s,T,send,host,mine,playerOf,code}}/>}
+    {(s.phase==='auction'||s.phase==='done')&&<Tools {...{s,T,players,brain}} room={code}/>}
     {host&&s.phase!=='lobby'&&s.phase!=='done'&&<HostBar {...{s,send}}/>}
     <People {...{s,T,send,host}}/>
     <p className="muted"><a href="/history#device">Play on another device →</a></p>
@@ -231,7 +234,7 @@ function Live({s,T,send,mine,playerOf,left,secs,brain,sound,toggleSound,invite,q
     <div id="pro-dock" ref={dock} className="mp-dock">{mine!=null?<>
       <button type="button" className="mp-handle" aria-expanded={squad} onClick={()=>setSquad(!squad)}><span><b>{money(t.purse)}</b> left</span><span>{t.sq.length}/20 players</span><span>✈ {t.sq.filter(p=>p.o).length}/7</span><em>My squad {squad?'▼':'▲'}</em></button>
       {squad&&<div className="mp-mysquad"><div className="rt-sum four"><div><b>{money(t.purse)}</b><small>Purse</small></div><div><b>{t.sq.length}/20</b><small>Players</small></div><div><b>{t.sq.filter(p=>p.o).length}/7</b><small>Overseas</small></div><div><b>{t.sq.length<11?'–':judge(asScored(t.sq)).total}</b><small>Team score{t.sq.length<11?' at 11 players':''}</small></div></div>
-        <ul>{[...t.sq].sort((a,b)=>b.p-a.p).map(p=><li key={p.n}>{img(p.role)}<span>{p.n}{p.o&&' ✈'} <small>{p.how}</small></span><b>{money(p.p)}</b></li>)}</ul></div>}
+        <Roster sq={t.sq}/></div>}
       {!l.over&&!s.paused&&<p className="mp-now">{l.who===mine?<><b>You are winning {l.n}.</b> Wait for the timer.</>:!l.can[0]?<><b>You cannot bid for {l.n}.</b> Press Skip.</>:<><b>{l.who!=null?`${playerOf(l.who)?.name||T[l.who][0]} is winning.`:`${l.n} is for sale.`}</b> Press Bid to offer {money(l.price)}, or Skip.</>}</p>}
       <div className="pro-bids mp-bids">
         {amounts.map((a,i)=><button key={i} type="button" className={i?'k-jump':'k-bid main'} disabled={s.paused||!l.can[i]} onClick={()=>send({t:'bid',n:l.n,amt:a})}>{l.who===mine&&!i?'You hold the bid':labels[i]}</button>)}
@@ -239,7 +242,7 @@ function Live({s,T,send,mine,playerOf,left,secs,brain,sound,toggleSound,invite,q
     </>:<p className="mp-now"><b>You are watching.</b> All eight teams are taken.</p>}</div>
     <h2 className="sec">Teams</h2>
     <div className="mp-strip">{s.teams.map((x,i)=><details key={i} style={{'--team':T[i][1]}}><summary><img src={crest(T[i][0])} alt=""/><span><b>{T[i][0]}</b><small>{playerOf(i)?.name||'Computer'}</small></span><em>{money(x.purse)}<small>{x.sq.length} players</small></em></summary>
-      <ul>{[...x.sq].sort((a,b)=>b.p-a.p).map(p=><li key={p.n}>{img(p.role)}<span>{p.n}{p.o&&' ✈'} <small>{p.how}</small></span><b>{money(p.p)}</b></li>)}</ul></details>)}</div>
+      <Roster sq={x.sq}/></details>)}</div>
     {s.next.length>0&&<p className="muted">Next: {s.next.join(', ')}</p>}
   </section>;
 }

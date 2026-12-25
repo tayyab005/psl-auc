@@ -23,9 +23,13 @@ function paint(){
   const label=off?'🧢 Manager':!a?'🧢 Manager':s.risk?'🧢 ⚠ Careful':!a.max?'🧢 Let him go':past?'🧢 Stop now':`🧢 Up to ${M.money(a.max)}`;
   if(btn.textContent!==label)btn.textContent=label;
   btn.className='co-btn'+(s.risk?' risk':a&&(!a.max||past)?' stop':a?' go':'');
-  // sit just above whatever bar is fixed at the bottom of the screen
+  // during bidding it sits in the bidding bar, so it covers nothing
+  const row=document.querySelector('#pro-dock .gd-now');
+  const home=row&&row.getBoundingClientRect().height?row:document.body;
+  if(btn.parentNode!==home)home===row?row.querySelector('span').after(btn):home.append(btn);
+  // otherwise sit just above whatever bar is fixed at the bottom of the screen
   let h=0;for(const n of document.querySelectorAll('#pro-dock,.s4-dock,#ad-sticky')){const r=n.getBoundingClientRect();if(r.height&&r.top<innerHeight&&r.bottom>innerHeight-90)h=Math.max(h,innerHeight-r.top)}
-  btn.style.bottom=panel.style.bottom='';if(h){btn.style.bottom=Math.round(h)+8+'px';panel.style.bottom=Math.round(h)+58+'px'}
+  btn.style.bottom=panel.style.bottom='';if(h){if(home!==row)btn.style.bottom=Math.round(h)+8+'px';panel.style.bottom=Math.round(h)+58+'px'}
   if(panel.hidden)return;
   const tips=off?[]:M.tips(s.c.squad,s.c.purse,s.c.spent),sug=!s.live&&s.c.keep?M.retention(s.c.keep.options,s.c.keep.direct,s.c.keep.top):null;
   const html=`<header><b>🧢 Your manager</b><button type="button" data-x aria-label="Close">✕</button></header>

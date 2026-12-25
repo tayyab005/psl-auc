@@ -2,12 +2,12 @@
    who to keep, what is missing, who to target and at what price, and am I still on track.
    The plan is saved on the device and never changes the auction. */
 (function(){
-const S=window.PSLScore,M=window.PSLManager,KEY='psl12-plan2';
+const ROLES=['B','K','A','F','S'],S=window.PSLScore,M=window.PSLManager,KEY='psl12-plan2';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const ICON={B:'bat',K:'gloves',A:'allrounder',F:'ball',S:'spin'},$=M.money;
 const img=r=>`<img src="/icons/${ICON[r]||'unknown'}.svg" alt="${M.NAME[r]||'player'}">`;
 const all=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
-const read=key=>{const p=all()[key];return{strategy:p?.strategy||'',targets:Array.isArray(p?.targets)?p.targets:[]}};
+const read=key=>{const p=all()[key];return{strategy:p?.strategy||'',targets:Array.isArray(p?.targets)?p.targets:[],want:p?.want||{}}};
 const write=(key,plan)=>{const a=all();a[key]=plan;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
 const ui={}; // what is open and typed, kept while the auction redraws
 function summary(ctx){
@@ -41,10 +41,21 @@ function html(ctx){
      <div class="pl-find"><input type="search" data-q placeholder="Add any player by name" aria-label="Add a player to your targets" value="${esc(u.q)}">
        <div class="pl-roles">${['K','B','A','F','S'].map(r=>`<button type="button" data-role="${r}" aria-pressed="${u.role===r}">${M.NAME[r]}</button>`).join('')}</div>
        <ul data-found>${found(ctx,u,taken)}</ul></div>`);
+  // how many of each the user wants, local and overseas apart, against what is already there
+  const have=(r,o)=>ctx.squad.filter(p=>p.r===r&&!!p.o===o).length,key=(r,o)=>r+(o?'-o':'-l');
+  const total=o=>ROLES.reduce((a,r)=>a+(plan.want[key(r,o)]||0),0),wanted=total(false)+total(true);
+  const cell=(r,o)=>{const w=plan.want[key(r,o)]||0,h=have(r,o),label=`${o?'overseas':'local'} ${M.NAME[r]}`;
+    return `<td class="${w&&h>=w?'met':''}"><span><button type="button" data-less-want="${key(r,o)}" aria-label="Want one fewer ${label}" ${w?'':'disabled'}>−</button><b>${w}</b><button type="button" data-more-want="${key(r,o)}" aria-label="Want one more ${label}">+</button></span><small>${w?`have ${h} of ${w}`:`have ${h}`}</small></td>`};
+  const short=ROLES.flatMap(r=>[false,true].map(o=>{const n=(plan.want[key(r,o)]||0)-have(r,o);return n>0?`${n} ${o?'overseas':'local'} ${M.NAME[r]}${n>1?'s':''}`:''})).filter(Boolean);
+  const mix=step('mix','How many of each do I want?',wanted?(short.length?`${short.length} still short`:'all filled ✓'):'set your numbers',
+    `<table class="pl-mix"><thead><tr><th></th><th scope="col">Local</th><th scope="col">Overseas ✈</th></tr></thead><tbody>${ROLES.map(r=>`<tr><th scope="row">${img(r)}<span>${M.NAME[r]}</span></th>${cell(r,false)}${cell(r,true)}</tr>`).join('')}</tbody>
+      <tfoot><tr><th scope="row">Total</th><td>${total(false)}</td><td>${total(true)}</td></tr></tfoot></table>
+     ${wanted?`<p class="pl-tip">You want <b>${wanted}</b> players${short.length?`. Still to buy: ${short.join(', ')}.`:', and you have them all.'}</p>`:'<p class="pl-tip">Tap + to set how many local and overseas players you want in each role.</p>'}
+     ${total(true)>7?'<p class="pl-warn">A squad can have 7 overseas players at most.</p>':''}${wanted>20?'<p class="pl-warn">A squad can have 20 players at most.</p>':''}`);
   const tips=step('track','Am I still on track?',mood[1],`<ul class="pl-tips">${M.tips(ctx.squad,ctx.purse,ctx.spent).map(t=>`<li>${t}</li>`).join('')}</ul>${over?`<p class="pl-warn">Your targets cost ${$(-sum.free)} more than your purse. Lower a top price or drop a target.</p>`:''}`);
   return `<header class="pl-head"><h3>Squad planner</h3><em class="${mood[0]}">${mood[1]}</em></header>
     <div class="pl-money"><span><small>Purse</small><b>${$(ctx.purse)}</b></span><span><small>Targets</small><b>${$(sum.planned)}</b></span><span class="${over?'bad':''}"><small>Spare</small><b>${over?'−'+$(-sum.free):$(sum.free)}</b></span><span><small>Squad</small><b>${ctx.squad.length}/20</b></span></div>
-    ${keep}${missing}${strat}${tips}`;
+    ${keep}${mix}${missing}${strat}${tips}`;
 }
 function found(ctx,u,taken){
   if(!u.q&&!u.role)return'';
@@ -64,6 +75,7 @@ function mount(node,get,changed){
       else if(d.add){if(!plan.targets.some(t=>t.n===d.add))plan.targets.push({n:d.add,max:+d.max});u.q='';save()}
       else if(d.drop){plan.targets=plan.targets.filter(t=>t.n!==d.drop);save()}
       else if(d.more||d.less){const t=plan.targets.find(x=>x.n===(d.more||d.less)),p=ctx.everyone.find(x=>x.n===t.n);t.max=Math.max(p.base||M.base(p.p),t.max+(d.more?25:-25));save()}
+      else if(d.moreWant||d.lessWant){const k=d.moreWant||d.lessWant;plan.want[k]=Math.max(0,Math.min(20,(plan.want[k]||0)+(d.moreWant?1:-1)));save()}
       else if(d.role)u.role=u.role===d.role?'':d.role;
       else if(d.keep)ctx.keep.toggle(d.keep);
       else if(d.act==='keepsug'){const want=M.retention(ctx.keep.options,ctx.keep.direct,ctx.keep.top).names;[...ctx.keep.picked].filter(n=>!want.includes(n)).forEach(n=>ctx.keep.toggle(n));want.filter(n=>!get().keep.picked.includes(n)).forEach(n=>get().keep.toggle(n))}
