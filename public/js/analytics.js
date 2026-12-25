@@ -4,6 +4,8 @@
 window.track=(name,params)=>{if(window.gtag)window.gtag('event',name,params||{})};
 const GA_ID='G-PLEYXK8RJ6';
 if(!GA_ID)return;
+// visits to test addresses are not counted
+if(/\.(workers\.dev|vercel\.app)$/.test(location.hostname))return;
 const KEY='psl-consent';
 let choice;try{choice=localStorage.getItem(KEY)}catch(e){}
 function load(){
