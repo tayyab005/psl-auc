@@ -35,6 +35,10 @@ export function parse(xml, feedName) {
 const words = s => new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(' ').filter(w => w.length > 3));
 // two headlines that share most of their words are the same story
 const same = (a, b) => { const x = words(a), y = words(b); const n = [...x].filter(w => y.has(w)).length; return n >= 3 && n / Math.min(x.size, y.size) >= 0.6; };
+// the same player moving is one story however the headline puts it ("Hasan" and "Hassan" are one name)
+const loose = s => s.toLowerCase().replace(/(.)\1+/g, '$1');
+const MOVE = /retain|retention|sign|join|deal|contract|chose|choose|return|opt/i;
+export const sameMove = (a, b, players = []) => MOVE.test(a) && MOVE.test(b) && players.some(p => loose(a).includes(loose(p)) && loose(b).includes(loose(p)));
 const mentions = (title, list) => list.some(k => new RegExp(`(^|[^a-z])${k}`, 'i').test(title));
 
 // "PSL" is also South Africa's football league. A story must not come from football, and unless
@@ -50,7 +54,8 @@ export function choose(items, settings, known, now = Date.now()) {
     .sort((a, b) => !!b.label - !!a.label || /news\.google/.test(a.link) - /news\.google/.test(b.link) || b.date - a.date);
   for (const i of sorted) {
     if (chosen.length >= settings.maxPerRun) break;
-    if (known.urls.has(i.link) || known.titles.some(t => same(t, i.title)) || chosen.some(c => same(c.title, i.title))) continue;
+    const repeat = t => sameMove(t, i.title, settings.players);
+    if (known.urls.has(i.link) || known.titles.some(t => same(t, i.title)) || (known.recent || []).some(repeat) || chosen.some(c => same(c.title, i.title) || repeat(c.title))) continue;
     chosen.push(i);
   }
   return chosen;
@@ -72,12 +77,15 @@ function known(root) {
   const dir = path.join(root, 'data/news');
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.json')) list.push(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
   const urls = new Set(list.flatMap(a => a.sources.map(s => s.url))), titles = list.flatMap(a => [a.title, a.headline].filter(Boolean));
+  // only the last two weeks count for "same move": a player can move again later
+  const lately = d => Date.now() - new Date(d) < 14 * 864e5;
+  const recent = list.filter(a => lately(a.date)).flatMap(a => [a.title, a.headline].filter(Boolean));
   // stories already offered, open or closed, are never offered again
   if (process.env.GH_TOKEN) {
-    const prs = JSON.parse(execFileSync('gh', ['pr', 'list', '--state', 'all', '--search', 'head:news/', '--limit', '300', '--json', 'title,body'], {encoding: 'utf8'}));
-    for (const p of prs) { titles.push(p.title.replace(/^News( \(\w+\))?: /, ''), ...(p.body.match(/^Headline: (.*)$/m) || []).slice(1)); for (const u of p.body.match(/https:\/\/[^\s)]+/g) || []) urls.add(u); }
+    const prs = JSON.parse(execFileSync('gh', ['pr', 'list', '--state', 'all', '--search', 'head:news/', '--limit', '300', '--json', 'title,body,createdAt'], {encoding: 'utf8'}));
+    for (const p of prs) { if (lately(p.createdAt)) recent.push(p.title.replace(/^News( \(\w+\))?: /, '')); titles.push(p.title.replace(/^News( \(\w+\))?: /, ''), ...(p.body.match(/^Headline: (.*)$/m) || []).slice(1)); for (const u of p.body.match(/https:\/\/[^\s)]+/g) || []) urls.add(u); }
   }
-  return {urls, titles};
+  return {urls, titles, recent};
 }
 
 async function main() {
@@ -86,6 +94,7 @@ async function main() {
   // a player's name in a headline is a cricket clue too
   const players = JSON.parse(fs.readFileSync(path.join(root, 'data/players.json'), 'utf8')).players.map(p => p.Player);
   settings.cricketClues?.push(...players);
+  settings.players = players; // used to spot the same move reported twice
   const library = JSON.parse(fs.readFileSync(path.join(root, 'data/news-images.json'), 'utf8'));
   for (const name of Object.keys(library)) if (!players.includes(name)) players.push(name);
   const items = [];

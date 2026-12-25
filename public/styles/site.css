@@ -192,3 +192,4 @@ html body .doc .doc-ref{margin:28px 0 0;padding-top:8px;border-top:1px solid rgb
 .hs-rooms{display:flex;flex-direction:column;gap:6px}.hs-rooms a{padding:12px;border-radius:12px;text-align:center;font:800 13px var(--head);color:#fff;text-decoration:none;background:#12241b;border:1px solid #22E584}
 .hs textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;font-size:14px;color:#fff;background:#10261c;border:1px solid rgba(34,229,132,.4)}
 .mp-room{display:flex;gap:6px}.mp-room button:first-child{flex:1}.mp-room button:last-child{padding:0 14px}
+.hx-dates{max-width:720px;margin:0 auto 8px;padding:0;list-style:none}.hx-dates li{display:flex;justify-content:space-between;gap:12px;margin:5px 0;padding:11px 14px;border-radius:12px;background:#07100c;border:1px solid rgba(34,229,132,.25)}.hx-dates b{font:800 13.5px var(--head);color:#fff}.hx-dates span{font-size:13px;color:#94A3B8;text-align:right}

@@ -6,7 +6,7 @@ export const dynamicParams=false;
 export const generateStaticParams=()=>guides.map(g=>({slug:g.slug}));
 const find=async params=>{const {slug}=await params;return guides.find(g=>g.slug===slug)};
 export async function generateMetadata({params}){const g=await find(params);if(!g)return{};
-  return{title:`${g.title} | PSL Fan Zone`,description:g.description,alternates:{canonical:`/how-it-works/${g.slug}`},openGraph:{type:'article',title:g.title,description:g.description,images:['/og.jpg']}}}
+  return{title:g.title.length>50?g.title:`${g.title} | PSL Fan Zone`,description:g.description,alternates:{canonical:`/how-it-works/${g.slug}`},openGraph:{type:'article',title:g.title,description:g.description,images:['/og.jpg']}}}
 export default async function Guide({params}){const g=await find(params);if(!g)notFound();
   const i=guides.indexOf(g),more=[1,2,3].map(n=>guides[(i+n)%guides.length]),url=`${siteUrl}/how-it-works/${g.slug}`;
   return <article className="doc">

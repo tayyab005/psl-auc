@@ -7,7 +7,7 @@ import stats from '../../../data/stats.json';
 import {siteUrl} from '../../../lib/site';
 export const dynamicParams=false;
 export const generateStaticParams=()=>teams.map(t=>({slug:t.slug}));
-export const generateMetadata=async({params})=>{const {slug}=await params,t=teams.find(x=>x.slug==slug);return{title:`${t.name} Retentions, Signings and Squad (PSL 12) | PSL Fan Zone`,description:`For ${t.name} fans: PSL 12 retained players, direct signings and the 2026 squad with roles and prices.`,alternates:{canonical:`/team/${t.slug}`}}};
+export const generateMetadata=async({params})=>{const {slug}=await params,t=teams.find(x=>x.slug==slug);return{title:`${t.name}: PSL 12 Retentions and Squad | PSL Fan Zone`,description:`For ${t.name} fans: PSL 12 retained players, direct signings and the 2026 squad with roles and prices.`,alternates:{canonical:`/team/${t.slug}`}}};
 export default async function P({params}){
   const {slug}=await params,t=teams.find(x=>x.slug==slug),all=(await getPlayers()).filter(p=>p.Team2026==t.name).sort((a,b)=>b.LastPSLPrice-a.LastPSLPrice);
   const spend=t.direct.reduce((n,d)=>n+d.price,0),other=all.filter(p=>!ROLES.some(([r])=>r===p.Role));
