@@ -255,6 +255,21 @@
   "intro": "Players come up one at a time. You can fight for each one or let the other teams take them.",
   "sections": [
    {
+    "h": "Sets and Skip set",
+    "p": [
+     "Players come up by price, Platinum first. Inside each price they come in sets: batters, wicketkeepers, all-rounders, fast bowlers, spinners, then others. Local and overseas players are mixed.",
+     "Skip set lets the computer teams bid for the whole set. You get none of those players, and it asks you first because it cannot be undone."
+    ],
+    "list": []
+   },
+   {
+    "h": "Computer bidding speed",
+    "p": [
+     "A computer team that wants a player answers after a short pause. Choose Relaxed in the menu for more time between their bids. On phones that support it, you get a short buzz when you are outbid, which you can switch off."
+    ],
+    "list": []
+   },
+   {
     "h": "Your buttons",
     "p": [
      "The panel at the bottom of the screen holds every action, and the line above it tells you what is happening."
@@ -452,6 +467,13 @@
     "list": []
    },
    {
+    "h": "How many of each do I want?",
+    "p": [
+     "Set how many local and overseas players you want in each role. The planner shows how many you have and what is still to buy."
+    ],
+    "list": []
+   },
+   {
     "h": "What is my squad missing?",
     "p": [
      "Each gap is shown as a label, such as fast bowlers, spinners or overseas players. Red ones lose you the auction if still missing at the end."
@@ -607,7 +629,7 @@
    {
     "h": "Auto-finish",
     "p": [
-     "\"Auto-finish this set\" completes the lots at the current base price. \"Auto-finish auction\" runs to the end. In both, the computer bids for every team, including yours."
+     "\"Skip set\" leaves the whole set on the block to the computer teams, and you get none of it. \"Auto-finish auction\" runs to the end, with the computer bidding for every team, including yours. Both ask you first."
     ],
     "list": [
      "Star your targets first.",
@@ -907,6 +929,14 @@
     "list": []
    },
    {
+    "h": "Your XI, planner and skipping",
+    "p": [
+     "My XI and the squad planner open over the room while the auction carries on. Squads are listed by role.",
+     "The host can skip a set: computer teams buy it and no person gets any of those players. The host also chooses fast or relaxed computer bidding."
+    ],
+    "list": []
+   },
+   {
     "h": "Before the start",
     "p": [
      "Everyone picks a team. The host chooses the bid timer, full or quick auction, and whether the assistant is on. The host can set a start time up to 24 hours ahead, and players can add it to their calendar."
@@ -973,6 +1003,13 @@
   "h1": "Quick auction and daily challenge",
   "intro": "Two shorter ways to play when you do not have time for every player.",
   "sections": [
+   {
+    "h": "Which 40 players",
+    "p": [
+     "A quick auction starts with the eight best players of every role, so each squad can be balanced."
+    ],
+    "list": []
+   },
    {
     "h": "Quick auction",
     "p": [

@@ -59,7 +59,7 @@ export default function Stage({s,T,mine,playerOf,left,secs,sound,toggleSound,inv
   const lead=l.who!=null?T[l.who]:null,leadName=l.who!=null?playerOf(l.who)?.name:null,urgent=secs<=3&&!l.over&&!s.paused;
   return <div ref={root} className={`s5-stage mp-stage mp-lot${flat?' flat':''}${ready||flat?'':' loading'}${camOpen?' cam-open':''}${touched?' touched':''}${l.over&&l.who===mine&&mine!=null?' won':''}`} style={{'--team':lead?lead[1]:'#22E584'}}>
     <div className="s5-view mp-hall" ref={view3d} onPointerDown={()=>setTouched(true)}/>
-    <div className="s5-top"><span className="live">LIVE</span><span className="left">{s.queued} to come{s.round===2?' · unsold round':''}</span>
+    <div className="s5-top"><span className="live">LIVE</span><span className="left">{['Batters','Wicketkeepers','All-rounders','Fast bowlers','Spinners','Others'][l.set]} set · {l.setLeft} left{s.round===2?' · unsold':''}</span>
       <button type="button" className="s5-icon" aria-label={sound?'Turn commentary off':'Turn commentary on'} aria-pressed={sound} onClick={toggleSound}>{sound?'🎙':'🔇'}</button>
       <button type="button" className="s5-icon full" aria-label={full?'Leave full screen':'Full screen'} onClick={()=>setFull(!full)}>{full?'✕':'⛶'}</button>
       <button type="button" className="s5-icon more" aria-label="Menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>⋯</button>

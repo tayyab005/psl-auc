@@ -16,10 +16,11 @@ const img=r=><img src={`/icons/${ICON[r]||'unknown'}.svg`} alt={ROLE[r]||ROLE['?
 
 export default function Room({teams,players}){
   const [mineHeld,setHeld]=useState([]),[code,setCode]=useState(null),[name,setName]=useState(''),[joined,setJoined]=useState(false),[s,setS]=useState(null),[error,setError]=useState(''),[online,setOnline]=useState(false),[busy,setBusy]=useState(false);
-  const ws=useRef(null),voice=useRef(null),seen=useRef(0),bidders=useRef(new Set()),ends=useRef(0),nameRef=useRef('');
+  const ws=useRef(null),voice=useRef(null),seen=useRef(0),bidders=useRef(new Set()),memo=useRef({}),ends=useRef(0),nameRef=useRef('');
   const [sound,setSound]=useState(true),soundRef=useRef(true),[left,setLeft]=useState(0),called=useRef('');
   const T=teams.map(t=>[t[0],t[1]]);
   const [brain,setBrain]=useState(false);
+  useEffect(()=>{loadScripts(['/js/device.js']).catch(()=>{})},[]);
   useEffect(()=>{loadScripts(PLANNER_SCRIPTS).then(()=>setBrain(true)).catch(()=>{})},[]);
   // remember the room so you can come back, and keep the result on this device
   useEffect(()=>{
@@ -58,9 +59,9 @@ export default function Room({teams,players}){
     const fresh=next.events.filter(e=>e.id>seen.current);if(next.events.length)seen.current=Math.max(seen.current,next.events.at(-1).id);
     const lines=[];
     effects(fresh,next);
-    for(const e of fresh){if(e.type==='lot')bidders.current=new Set();const l=lineFor(e,bidders.current);if(e.type==='bid')bidders.current.add(e.team);if(l)lines.push(l)}
-    // after a burst, say only the latest two things
-    if(soundRef.current&&lines.length)voice.current.say(lines.slice(-2));
+    for(const e of fresh){if(e.type==='lot')bidders.current=new Set();const l=lineFor(e,bidders.current,next.lots,memo.current);if(e.type==='bid')bidders.current.add(e.team);lines.push(...l)}
+    // after a burst, say only the latest few lines
+    if(soundRef.current&&lines.length)voice.current.say(lines.slice(-3));
   };
   // connect, and come back after a dropped line
   useEffect(()=>{
@@ -81,6 +82,15 @@ export default function Room({teams,players}){
     return()=>{stop=true;clearInterval(ping);clearTimeout(timer);ws.current?.close()};
   },[joined,code]);
 
+  // the screen stays on while bidding, and the phone buzzes when someone passes your bid
+  const holding=useRef('');
+  useEffect(()=>{
+    const d=window.psl12Device;if(!d)return;d.awake(!!s&&(s.phase==='auction'||s.phase==='retain'));
+    const l=s?.lot,mine=s?.you?.team;
+    if(l&&holding.current===l.n&&l.who!==mine&&mine!=null)d.outbid();
+    holding.current=l&&mine!=null&&l.who===mine?l.n:'';
+  },[s?.phase,s?.lot?.n,s?.lot?.who]);
+  useEffect(()=>()=>window.psl12Device?.awake(false),[]);
   // the clock on screen, and the auctioneer's last calls
   useEffect(()=>{
     if(!s||(s.phase!=='auction'&&s.phase!=='retain'))return;
@@ -90,7 +100,7 @@ export default function Room({teams,players}){
       if(s.phase==='auction'&&!s.paused&&l&&!l.over&&sec>0&&sec<=5&&ticked.current!==mark){ticked.current=mark;window.proSound?.play(sec<=3?'urgent':sec%2?'tick':'tock');if(l.who!=null&&(sec===3||sec===1))window.proSound?.play('hammer',.3)}
       if(s.phase!=='auction'||s.paused||!l||l.over||l.who==null||ms<=0||ms>3200)return;
       const step=ms>1500?'once':'twice',key=`${l.n}|${l.bid}|${step}`;if(called.current===key)return;called.current=key;
-      if(soundRef.current)voice.current.say([lineFor({type:step},bidders.current)])},150);
+      if(soundRef.current)voice.current.say(lineFor({type:step,n:l.n+l.bid},bidders.current,s.lots,memo.current))},150);
     return()=>clearInterval(t);
   },[s]);
 
@@ -199,6 +209,7 @@ function Lobby({s,T,send,host,mine,playerOf,invite}){
     {host?<div className="mp-row"><span>Length</span><button type="button" className="chip" aria-pressed={!s.quick} onClick={()=>send({t:'quick',on:false})}>Full auction</button><button type="button" className="chip" aria-pressed={s.quick} onClick={()=>send({t:'quick',on:true})}>Quick (top 40)</button></div>:<p className="muted">{s.quick?'Quick auction: bidding on the top 40 players.':'Full auction.'}</p>}
     {host&&<div className="mp-row"><span>Assistant</span><button type="button" className="chip" aria-pressed={s.coach} onClick={()=>send({t:'coach',on:!s.coach})}>{s.coach?'On for everyone':'Off'}</button></div>}
     <HowToWin/>
+    {host&&<div className="mp-row"><span>Computer bids</span>{[['fast','Fast'],['relaxed','Relaxed']].map(([v,l])=><button key={v} type="button" className="chip" aria-pressed={s.pace===v} onClick={()=>send({t:'pace',v})}>{l}</button>)}</div>}
     {host&&<div className="mp-row"><span>Bid timer</span>{[10,15,20,30].map(n=><button key={n} type="button" className="chip" aria-pressed={s.timer===n} onClick={()=>send({t:'timer',s:n})}>{n}s</button>)}</div>}
   </section>;
 }
@@ -251,6 +262,7 @@ function HostBar({s,send}){
   return <div className="mp-host"><b>Host</b>
     <button type="button" onClick={()=>send({t:s.paused?'resume':'pause'})}>{s.paused?'▶ Resume':'⏸ Pause'}</button>
     {s.phase==='auction'&&<><button type="button" onClick={()=>send({t:'skip'})}>Settle this player</button>
+      <button type="button" onClick={()=>confirm('Skip this set for everyone? Computer teams will buy it and no person gets any of these players.')&&send({t:'skipset'})}>Skip set</button>
       <label>Timer <select value={s.timer} onChange={e=>send({t:'timer',s:+e.target.value})}>{[10,15,20,30].map(n=><option key={n} value={n}>{n}s</option>)}</select></label></>}
     <button type="button" onClick={()=>confirm('Finish the whole auction now with computer bids?')&&send({t:'auto'})}>Auto-finish</button>
   </div>;
@@ -294,7 +306,7 @@ function Results({s,T,send,host,mine,playerOf,code}){
       <p className="mp-why">{r.why}</p>
       <ul className="mp-parts">{Object.values(r.s.parts).map(x=><li key={x.label}><span>{x.label}</span><i><u style={{width:`${x.got/x.max*100}%`}}/></i><b>{x.got}/{x.max}</b></li>)}</ul>
       <p><b>Best XI:</b> {r.s.xi.map(p=>p.n).join(', ')}</p></details></li>)}</ol>
-    <div className="xi-actions"><button type="button" onClick={share}>Share the report</button>{host&&<button type="button" className="xi-go" onClick={()=>send({t:'again'})}>Play again</button>}</div>
+    <div className="xi-actions"><button type="button" onClick={share}>Share result picture</button>{host&&<button type="button" className="xi-go" onClick={()=>send({t:'again'})}>Play again</button>}</div>
     <p className="muted">{copied} Saved to <a href="/history">your history</a>.</p>
   </section>;
 }

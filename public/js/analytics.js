@@ -2,6 +2,11 @@
 (()=>{
 // notes which features are used; does nothing unless analytics was accepted and loaded
 window.track=(name,params)=>{if(window.gtag)window.gtag('event',name,params||{})};
+// crashes, so we hear about them: the message and file only, a few per visit, and only with consent
+let crashes=0;
+const crash=(what,where)=>{if(crashes++<3)window.track('js_error',{message:String(what||'unknown').slice(0,100),source:String(where||'').split('/').pop().slice(0,60),page:location.pathname})};
+addEventListener('error',e=>{if(e.message)crash(e.message,`${e.filename||''}:${e.lineno||0}`)});
+addEventListener('unhandledrejection',e=>crash(e.reason?.message||e.reason,'promise'));
 const GA_ID='G-PLEYXK8RJ6';
 if(!GA_ID)return;
 // visits to test addresses are not counted

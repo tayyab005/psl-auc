@@ -7,10 +7,7 @@ const KEY='psl12-voice';
 let on=false;try{on=localStorage.getItem(KEY)==='on'}catch(e){}
 
 // lines are stitched from clips recorded by scripts/make-voice.py; the browser's voice covers any gap
-const TEAM=['Islamabad','Karachi','Lahore','Multan','Peshawar','Quetta','Hyderabad','Rawalpindi'];
-const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const money=v=>v>=100?`${+(v/100).toFixed(2)} crore`:`${v} lakh`;
-const line=(text,...clips)=>({text,clips});
+const C=()=>window.PSLCallers;
 const Ctx=window.AudioContext||window.webkitAudioContext,cache=new Map();
 let ctx=null,playing=[],turn=0,gain=null,endsAt=0,safe=0;
 const wake=()=>{if(!ctx&&Ctx)ctx=new Ctx();if(ctx?.state==='suspended')ctx.resume()};
@@ -28,41 +25,44 @@ function speak(lines){
   lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l.text);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-GB';synth.speak(u)});
 }
 async function say(lines){
+  // mid-sentence when the next bid lands: call just the figure instead of cutting each other off
+  if(ctx&&endsAt-ctx.currentTime>.35)lines=lines.map(l=>l.brief||l);
   if(!on||!lines.length||document.hidden||window.proSound?.on===false)return;
   const mine=++turn;synth?.cancel();wake(); // never fall behind: only the newest news waits its turn
+  const mineLines=lines;
   api.log.push(...lines.map(l=>l.text));api.log.splice(0,api.log.length-20);
   const sounds=ctx?await Promise.all(lines.flatMap(l=>l.clips).map(load)):[null];
   if(mine!==turn)return;
   if(sounds.some(b=>!b))return speak(lines);
+  const starts=[];let k=0;
   // a sale is always heard in full; anything else may finish its last moment, otherwise it fades out
   const now=ctx.currentTime,left=endsAt-now;let at=now+.04;
   if(left>0&&(now<safe||left<1.1))at=endsAt+.02;else if(left>0){fade(now);at=now+.13}
   if(at>now+.2)playing=playing.slice();else if(!gain)playing=[];
   const g=ctx.createGain();g.connect(ctx.destination);gain=g;
-  playing=playing.concat(sounds.map(b=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(g);s.start(at);at+=b.duration-.03;return s}));
-  endsAt=at;if(lines.some(l=>l.clips.includes('sold')||l.clips.includes('nosale')||l.clips.includes('done')))safe=at;
+  for(const l of mineLines){starts.push([at,l.who]);for(let i=0;i<l.clips.length;i++){const b=sounds[k++],s=ctx.createBufferSource();s.buffer=b;s.connect(g);s.start(at);at+=b.duration-.03;playing.push(s)}at+=.14}
+  starts.forEach(([t,who])=>setTimeout(()=>{if(mine===turn)C()?.speaking(who)},Math.max(0,(t-ctx.currentTime)*1000)));
+  endsAt=at;if(lines.some(l=>l.clips.some(c=>/(^|\/)(sold\d?|nosale\d?|done)$/.test(c))))safe=at;
 }
 const api=window.proVoice={log:[]};
 
 const read=()=>({stage,key:lot?`${lot.n}|${round}`:'',bids:lot?lot.hist.length:0,sold:sold.length});
-const intro=()=>line(`Next up, ${lot.n}. Base price ${money(lot.base)}.`,`next-${slug(lot.n)}`,`base-${lot.base}`);
+let lastSet='';
+const intro=()=>{const k=typeof setOf==='function'?setOf(lot):'',fresh=k!==lastSet;lastSet=k;return C().intro(sold.length,lot.n,lot.base,fresh&&k?rank(lot):null)};
 let last=read();
 function changes(){
   const now=read(),was=last;last=now;
-  if(was.stage!=='auction'){if(now.stage==='auction'&&lot)say([intro()]);return}
+  if(!C())return;
+  if(was.stage!=='auction'){if(now.stage==='auction'&&lot){lastSet='';say(intro())}return}
   const lines=[],ended=now.sold-was.sold;
-  if(ended===1){const[name,team,price]=sold[sold.length-1],who=`name-${slug(name)}`;
-    lines.push(team==null?line(`No takers. ${name} goes unsold.`,'nosale',who,'unsold')
-      :line(`Sold! ${name} goes to ${team===me?'you':TEAM[team]} for ${money(price)}.`,'sold',who,team===me?'to-you':`to-${team}`,`amt-${price}`,...(price>=1000?['buy']:[])))}
-  if(now.stage==='done'){lines.push(line('And that completes the auction.','done'));say(lines);return}
+  if(ended===1){const[name,team,price]=sold[sold.length-1];
+    lines.push(...(team==null?C().unsold(now.sold-1,name):C().sold(now.sold-1,name,team,price,P.find(p=>p.n===name)?.p,team===me)))}
+  if(now.stage==='done'){lines.push(...C().done());say(lines);return}
   if(now.stage!=='auction'||!lot){hush();return}
-  if(now.key!==was.key)lines.push(intro()); // after auto-finish only the next player is read
+  if(now.key!==was.key)lines.push(...intro()); // after auto-finish only the next player is read
   else if(now.bids>was.bids){ // your bid and a rival's reply can arrive together: read the last two
-    for(let i=Math.max(was.bids,now.bids-2);i<now.bids;i++){const[team,price]=lot.hist[i],before=lot.hist.slice(0,i).some(h=>h[0]===team),amt=`amt-${price}`;
-      lines.push(team===me?line(`Your bid, ${money(price)}.`,'you-bid',amt)
-        :before?line(`${TEAM[team]} hit back! ${money(price)}.`,`team-${team}-back`,amt)
-        :i===0?line(`${TEAM[team]} bid ${money(price)}.`,`team-${team}-bid`,amt)
-        :line(`And now ${TEAM[team]} come in! ${money(price)}.`,`team-${team}-in`,amt))}}
+    for(let i=Math.max(was.bids,now.bids-2);i<now.bids;i++){const[team,price]=lot.hist[i],before=lot.hist.slice(0,i).some(h=>h[0]===team);
+      lines.push(...C().bid(now.sold,lot.n,team,before?'back':i===0?'bid':'in',price,i+1,team===me))}}
   say(lines);
 }
 const redraw=draw;
@@ -81,7 +81,7 @@ function button(){
     if(!on){hush();return}
     wake();
     if(window.proSound?.on===false)document.getElementById('pro-mute')?.click(); // asking for commentary means you want sound
-    say([line('Commentary on.','on'),...(lot?[line(`${lot.n} is up for auction.`,`name-${slug(lot.n)}`,'up')]:[])]);
+    say(C().on(sold.length,lot?.n));
   });
   more.closest('.s5-top').insertBefore(b,app.querySelector('.s5-top .full'));
 }
@@ -90,7 +90,7 @@ let called='';
 setInterval(()=>{if(!on||!lot||stage!=='auction'||!lot.hist.length||document.querySelector('.s5-clock.held'))return;
   const s=parseInt(document.querySelector('.s5-clock b')?.textContent,10);if(!(s>0&&s<=3))return;
   const step=s>1?'once':'twice',key=`${lot.n}|${lot.hist.length}|${step}`;if(key===called||(ctx&&endsAt-ctx.currentTime>.6))return;called=key;
-  say([step==='once'?line('Going once.','once'):line('Going twice.','twice')])},250);
+  say(C().going(sold.length,step,lot.n+lot.hist.length))},250);
 new MutationObserver(()=>{button();if(typeof stage!=='undefined'&&stage!=='auction'&&stage!=='done')hush()}).observe(app,{childList:true,subtree:true});
 button();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});

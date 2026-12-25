@@ -85,6 +85,12 @@ const $=v=>v>=100?'Rs '+(v/100).toFixed(2).replace(/\.?0+$/,'')+' cr':'Rs '+v+' 
 const base=p=>p>=420?420:p>=220?220:p>=110?110:60, step=b=>b<110?5:b<220?10:b<420?15:25;
 const find=n=>P.find(p=>p.n==n), dsObj=x=>{let[n,p]=x.split(':'),q=find(n);return{n,p:+p,o:q?q.o:true,how:'Direct',role:q?.role||X[n]}};
 const ovs=t=>t.sq.filter(p=>p.o).length;
+// players are auctioned in sets: by price, then batters, keepers, all-rounders, fast bowlers, spinners
+const SETS=['Batters','Wicketkeepers','All-rounders','Fast bowlers','Spinners','Others'];
+const rank=p=>{const i='BKAFS'.indexOf(p.role||X[p.n]||'?');return i<0?5:i};
+const setOf=p=>round+'|'+base(p.p)+'|'+rank(p), setName=p=>cat(p.p)+' '+SETS[rank(p)], setLeft=()=>1+queue.filter(p=>setOf(p)===setOf(lot)).length;
+// a quick auction brings the eight best of every role to the front, so no role is missed
+const quickFirst=q=>{const top=new Set([0,1,2,3,4].flatMap(r=>q.filter(p=>rank(p)===r).sort((a,b)=>b.p-a.p).slice(0,8)));return[...q.filter(p=>top.has(p)),...q.filter(p=>!top.has(p))]};
 // Retained or direct-signed before the 2026 auction, so not bought at it
 const PRE='Saim Ayub,Shadab Khan,Shaheen Afridi,Babar Azam,Abrar Ahmed,Mohammad Nawaz,Usman Tariq,Mohammad Rizwan,Hassan Ali,Usman Khan,Sufiyan Muqeem,Hassan Nawaz,Salman Mirza,Khushdil Shah,Abbas Afridi,Sam Billings,Sikandar Raza,Abdul Samad,Ahmed Daniyal,Abdullah Shafique,Akif Javed,Ali Raza,Andries Gous,Salman Irshad,Zaman Khan,Shamyl Hussain,Saad Masood,Mohammad Naeem,Saad Baig,Yasir Khan,Steve Smith,Moeen Ali,Mustafizur Rahman,Devon Conway,Aaron Hardie,Marnus Labuschagne,Alzarri Joseph'.split(',');
 const isTop=p=>p.p>=420&&!PRE.includes(p.n);
@@ -103,7 +109,8 @@ function start(){
   const purse=openPurse(i,d)-sq.filter(p=>p.how=='Retained').reduce((a,p)=>a+p.p,0);
   return{sq,purse,cap:purseCap(i,d),want:16+(Math.random()*4|0)}});
  const used=new Set(teams.flatMap(t=>t.sq.map(p=>p.n)));
- queue=P.filter(p=>!used.has(p.n)).map(p=>({...p,r:Math.random()})).sort((a,b)=>base(b.p)-base(a.p)||a.r-b.r);
+ queue=P.filter(p=>!used.has(p.n)).map(p=>({...p,r:Math.random()})).sort((a,b)=>base(b.p)-base(a.p)||rank(a)-rank(b)||a.r-b.r);
+ if(window.psl12Mode==='quick')queue=quickFirst(queue);
  unsold=[];round=1;log='';sold=[];stage='auction';next();draw()}
 function can(i,amt){const t=teams[i],n=t.sq.length;return n<20&&!(lot.o&&ovs(t)>=7)&&t.purse-amt>=Math.max(0,15-n)*60}
 function next(){
@@ -117,7 +124,10 @@ function rival(auto){const a=price(),c=teams.map((_,i)=>i).filter(i=>(auto||i!=m
 function sell(){if(lot.who==null){unsold.push(lot);sold.push([lot.n,null,0]);log=lot.n+' went unsold.'}else{const t=teams[lot.who];t.purse-=lot.bid;sold.push([lot.n,lot.who,lot.bid]);t.sq.push({n:lot.n,o:lot.o,p:lot.bid,old:lot.old,how:'Auction',role:lot.role});log=lot.n+' sold to '+T[lot.who][0]+' for '+$(lot.bid)+'. Last bids: '+trail(lot.hist,5)+'.'}next()}
 function bid(){lot.bid=price();lot.who=me;lot.hist.push([me,lot.bid]);log='';if(!rival())sell();draw()}
 function pass(){while(rival());sell();draw()}
-function finishSet(){const b=lot.base;let f=1;while(lot&&lot.base==b&&(f||!wl.includes(lot.n))){f=0;while(rival(true));sell()}if(lot&&wl.includes(lot.n))log='Auto-finish paused at your watchlist player.';draw()}
+// skip the set on the block: the computer teams bid for it among themselves and you get nobody from it
+function finishSet(){if(!lot)return;const k=setOf(lot),name=setName(lot);
+ if(lot.who===me){lot.who=null;lot.bid=0;lot.hist=[]}
+ while(lot&&setOf(lot)===k){while(rival());sell()}log=name+' set skipped.';draw()}
 function finish(){let f=1;while(lot&&(f||!wl.includes(lot.n))){f=0;while(rival(true));sell()}if(lot&&wl.includes(lot.n))log='Auto-finish paused at your watchlist player.';draw()}
 function draw(){
  let h=stage=='pick'&&me==null&&!landed?hero():`<h1 class="ttl" style="border-left:10px solid ${me!=null?T[me][1]:'var(--go)'}">PSL 12 Auction Room</h1>`;
@@ -131,7 +141,7 @@ function draw(){
   <p><b>${cat(lot.p)}</b> · Base ${$(lot.base)}, previous fee ${$(lot.p)}, ${queue.length} lots left${round==2?' (unsold round)':''}</p>
   <h2>${lot.bid?$(lot.bid)+' by '+T[lot.who][0]:'No bids yet'}</h2>
   <div class="bids">${lot.hist.slice(-3).reverse().map(x=>`<div class="pl" style="border-left:5px solid ${T[x[0]][1]};padding-left:8px"><span>${T[x[0]][0]}${x[0]==me?' (you)':''}</span><b>${$(x[1])}</b></div>`).join('')}</div>
-  <div class="row"><button class="bidb" onclick="bid()" ${lot.who!=me&&can(me,a)?'':'disabled'}>Bid ${$(a)}</button>${[20,50,100].map(x=>`<button class="bidb" onclick="jump(${x})" ${lot.who!=me&&can(me,(lot.bid||lot.base)+x)?'':'disabled'}>BID +${x<100?x+'L':'1 Cr'}</button>`).join('')}<button class="passb" onclick="pass()">PASS</button><button onclick="hammer()" ${lot.who!=null?'':'disabled'}>SOLD</button><button onclick="finishSet()">Auto-finish this set (${$(lot.base)} base)</button><button onclick="finish()">Auto-finish auction</button></div></div>`}
+  <div class="row"><button class="bidb" onclick="bid()" ${lot.who!=me&&can(me,a)?'':'disabled'}>Bid ${$(a)}</button>${[20,50,100].map(x=>`<button class="bidb" onclick="jump(${x})" ${lot.who!=me&&can(me,(lot.bid||lot.base)+x)?'':'disabled'}>BID +${x<100?x+'L':'1 Cr'}</button>`).join('')}<button class="passb" onclick="pass()">PASS</button><button onclick="hammer()" ${lot.who!=null?'':'disabled'}>SOLD</button><button onclick="confirm('Skip the ${setName(lot)} set? You will not get any of its ${setLeft()} players. This cannot be undone.')&&finishSet()">Skip set (${setName(lot)})</button><button onclick="confirm('Finish the whole auction now? The computer bids for every remaining player, yours included. This cannot be undone.')&&finish()">Auto-finish auction</button></div></div>`}
   else{const short=teams.filter(t=>t.sq.length<16||ovs(t)<5||t.cap-t.purse<3650).length;h+=`<div class="box"><h2>Auction complete</h2>${endCard()}<p>${short?short+' team(s) missed a minimum (16 players, 5 overseas or Rs 36.5 cr spend).':'Every team met the squad and spend minimums.'}</p><button onclick="startOver()">Start again</button></div>`}
   const t=teams[view];
   h+=pools()+planner()+bar()+extras()+(showAll?allView():grid('see'))+`<div class="box" ${showAll?'hidden':''}><h2>${T[view][0]}</h2><table>${t.sq.map(p=>`<tr><td>${p.n}${p.o?' ✈':''}<br><small>${info(p.n)}</small></td><td><small>${p.how}</small></td><td>${$(p.p)}</td></tr>`).join('')||'<tr><td>No players yet.</td></tr>'}</table>${xiHtml(t)}</div>`}
@@ -235,4 +245,5 @@ draw=function(){let y=0,o=[];try{y=window.scrollY;o=[...document.querySelectorAl
 _d();try{[...document.querySelectorAll(SEL)].forEach((e,i)=>{if(o[i]){e.scrollTop=o[i][0];e.scrollLeft=o[i][1]}});window.scrollTo(0,y)}catch(e){}save()};
 load();draw();
 </script>
-<script src="/js/sound.js"></script><script src="/screens/keep.js"></script><script src="/js/effects.js"></script><script src="/screens/welcome.js"></script><script src="/screens/flag.js"></script><script src="/screens/teams.js"></script><script src="/screens/setup.js"></script><script src="/screens/planner.js"></script><script src="/screens/arena3d.js"></script><script src="/screens/live.js"></script><script src="/screens/sheet.js"></script><script src="/screens/results.js"></script><script src="/screens/squadlink.js"></script><script src="/js/analytics.js"></script><script src="/js/pwa.js"></script><script src="/js/features.js"></script><script src="/screens/extras.js"></script><script src="/screens/voice.js"></script><script src="/screens/squads.js"></script><script src="/screens/coach.js"></script><script src="/screens/modes.js"></script><script src="/screens/guide.js"></script><script src="/screens/pool.js"></script><script src="/screens/sold.js"></script></body></html>
+<script src="/js/sound.js"></script><script src="/screens/keep.js"></script><script src="/js/effects.js"></script><script src="/screens/welcome.js"></script><script src="/screens/flag.js"></script><script src="/screens/teams.js"></script><script src="/screens/setup.js"></script><script src="/screens/planner.js"></script><script src="/screens/arena3d.js"></script><script src="/js/device.js"></script>
+<script src="/screens/live.js"></script><script src="/screens/sheet.js"></script><script src="/screens/results.js"></script><script src="/screens/squadlink.js"></script><script src="/js/analytics.js"></script><script src="/js/pwa.js"></script><script src="/js/features.js"></script><script src="/screens/extras.js"></script><script src="/js/about.js"></script><script src="/js/callers.js"></script><script src="/screens/voice.js"></script><script src="/screens/squads.js"></script><script src="/screens/coach.js"></script><script src="/screens/modes.js"></script><script src="/screens/guide.js"></script><script src="/screens/pool.js"></script><script src="/screens/sold.js"></script></body></html>
