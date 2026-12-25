@@ -1,7 +1,7 @@
 'use client';
 import {useState,useEffect,useMemo} from 'react';
 import {crest,money} from '../../components/cards';
-import {ROLE,ICON,autoPick,rating,strength,checks,verdict} from '../../lib/xi';
+import {ROLE,ICON,autoPick,judge,checks,verdict} from '../../lib/xi';
 import {myAuction} from '../../lib/my-auction';
 import {shareCard} from './card';
 const KEY='psl12-myxi';
@@ -11,13 +11,13 @@ export default function XiBuilder({players,teams}){
   const [src,setSrc]=useState(null),[ids,setIds]=useState([]),[cap,setCap]=useState(''),[auction,setAuction]=useState(null),[rival,setRival]=useState(null),[note,setNote]=useState('');
   const team=src==='auction'?teams[auction?.index]:teams.find(t=>t.slug===src);
   const squad=useMemo(()=>src==='auction'?(auction?.squad||[]).map(p=>({...p,id:players.find(q=>q.n===p.n)?.id||p.n})):players.filter(p=>team?.direct.some(d=>d.name===p.n)||(p.team===team?.name&&!teams.some(t=>t.direct.some(d=>d.name===p.n)))),[src,auction,team,players]);
-  const xi=ids.map(i=>squad.find(p=>p.id===i)).filter(Boolean),score=rating(xi),bench=squad.filter(p=>!ids.includes(p.id)).sort((a,b)=>b.p-a.p);
+  const xi=ids.map(i=>squad.find(p=>p.id===i)).filter(Boolean),result=xi.length?judge(squad,xi):null,score=result?.total||0,bench=squad.filter(p=>!ids.includes(p.id)).sort((a,b)=>b.p-a.p);
 
   // open on a friend's shared XI, else the last one used, else the auction squad
   useEffect(()=>{const a=myAuction();setAuction(a);
     const q=new URLSearchParams(location.hash.slice(1)),t=q.get('t'),list=(q.get('xi')||'').split(',').filter(Boolean);
     if(t&&teams.some(x=>x.slug===t)){const theirs=list.map(i=>players.find(p=>p.id===i)).filter(Boolean).slice(0,11);
-      if(theirs.length){setRival({score:rating(theirs),names:theirs.map(p=>p.n),team:t})}const mine=saved()[t];setSrc(t);setIds(mine?.ids||[]);setCap(mine?.cap||'');history.replaceState(null,'',location.pathname);return}
+      if(theirs.length){const pool=players.filter(p=>p.team===teams.find(x=>x.slug===t).name);setRival({score:judge(pool,theirs).total,names:theirs.map(p=>p.n),team:t})}const mine=saved()[t];setSrc(t);setIds(mine?.ids||[]);setCap(mine?.cap||'');history.replaceState(null,'',location.pathname);return}
     const s=saved(),last=s.last;
     if(last&&(last==='auction'?a:teams.some(x=>x.slug===last))){setSrc(last);setIds(s[last]?.ids||[]);setCap(s[last]?.cap||'')}
     else setSrc(a?'auction':teams[0].slug);
@@ -43,7 +43,7 @@ export default function XiBuilder({players,teams}){
     <section className="xi-score">
       <div className="xi-ring" style={{'--v':score}}><b>{score}</b><small>/100</small></div>
       <div><h2>{team.name}</h2>{src!=='auction'&&<small className="xi-from">2026 squad and new signings</small>}<p className="xi-verdict">{verdict(score,xi.length)}</p>
-        {strength(xi).map(([l,v])=><div key={l} className="xi-bar"><span>{l}</span><i><u style={{width:`${v}%`}}/></i><em>{v}</em></div>)}</div>
+        {Object.values(result?.parts||{}).map(x=><div key={x.label} className="xi-bar"><span>{x.label}</span><i><u style={{width:`${x.got/x.max*100}%`}}/></i><em>{x.got}</em></div>)}</div>
     </section>
     <div className="xi-actions"><button type="button" className="xi-go" onClick={auto}>Auto pick best XI</button><button type="button" onClick={()=>{setIds([]);setCap('')}}>Clear</button></div>
     <ol className="xi-order">{Array.from({length:11},(_,i)=>{const p=xi[i];return p?
@@ -58,6 +58,6 @@ export default function XiBuilder({players,teams}){
     <h2 className="sec">Squad ({bench.length} on the bench)</h2>
     <div className="xi-bench">{bench.map(p=><button key={p.id} type="button" onClick={()=>add(p)}><img src={`/icons/${ICON[p.r]}.svg`} alt=""/><span>{p.n}{p.o&&' ✈'}<small>{ROLE[p.r]} · {money(p.p)}</small></span><b aria-hidden="true">+</b></button>)}</div>
     {!squad.length&&<p className="muted">No squad yet. Choose a team above.</p>}
-    <p className="muted">The score is a rough guide from last season’s prices and your balance. It does not change the auction. <a href="/planner">Plan your auction →</a></p>
+    <p className="muted">The score judges your eleven, its balance, your bench and value. It does not change the auction. <a href="/planner">Plan your auction →</a></p>
   </div>;
 }

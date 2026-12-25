@@ -147,15 +147,12 @@ function show(){
 }
 // wide screens: purse and planner on the left, sold, stats and purse race on the right
 function miniPlan(){
-  const sq=teams[me].sq,bought=p=>p.how!=='Direct'&&p.how!=='Retained';
-  const sum={l:[0,0],o:[0,0]};
-  const rows=PR.map(([r,n])=>{const b=plan['$'+r]||0,cell=side=>{const got=sq.filter(p=>(p.role||X[p.n])===r&&bought(p)&&!!p.o===(side==='o')).length,want=(plan[r+'_'+side]||{}).q||0;sum[side][0]+=got;sum[side][1]+=want;return `<td class="${want&&got>want?'over':want&&got===want?'met':''}">${got}/${want}</td>`};
-    return `<tr><th>${n}</th>${cell('l')}${cell('o')}<td>${b?$(b):'-'}</td></tr>`}).join('');
-  const t=teams[me],os=sq.filter(p=>p.o).length;
-  let max=t.purse-Math.max(0,15-sq.length)*60;if(max<0||!can(me,Math.min(max,price())))max=can(me,price())?max:0;
-  const budget=PR.reduce((a,[r])=>a+(plan['$'+r]||0),0),spent=PR.reduce((a,[r])=>a+sq.filter(p=>(p.role||X[p.n])===r&&bought(p)).reduce((x,p)=>x+p.p,0),0),free=t.purse-Math.max(0,budget-spent);
+  if(!window.psl12Context)return'';
+  const c=psl12Context(),x=PSLPlanner.summary(c),t=teams[me],n=t.sq.length,os=t.sq.filter(p=>p.o).length;
+  let max=t.purse-Math.max(0,15-n)*60;if(max<0||!can(me,Math.min(max,price())))max=can(me,price())?max:0;
   const tile=(l,v,bad)=>`<div class="${bad?'bad':''}"><small>${l}</small><b>${v}</b></div>`;
-  return `<h4>My planner · bought / planned</h4><div class="s5-mytiles">${tile('Purse left',$(t.purse))}${tile('Max next bid',max>0?$(max):'-',max<=0)}${tile('Budgeted',$(budget))}${tile('Free after plan',free<0?'-'+$(-free):$(free),free<0)}${tile('Squad',sq.length+' / 20')}${tile('Local · Foreign',(sq.length-os)+' · '+os+'/7')}</div><table class="s5-mini"><thead><tr><th></th><th>Local</th><th>Foreign</th><th>Budget</th></tr></thead><tbody>${rows}<tr class="sum"><th>Total</th><td>${sum.l[0]}/${sum.l[1]}</td><td>${sum.o[0]}/${sum.o[1]}</td><td></td></tr></tbody></table><button type="button" class="s5-open">Open planner</button>`;
+  return `<h4>My planner</h4><div class="s5-mytiles">${tile('Purse left',$(t.purse))}${tile('Max next bid',max>0?$(max):'-',max<=0)}${tile('Targets',x.open+' to get')}${tile('Spare after plan',x.free<0?'-'+$(-x.free):$(x.free),x.free<0)}${tile('Squad',n+' / 20')}${tile('Local · Foreign',(n-os)+' · '+os+'/7')}</div>
+    <button type="button" class="s5-open">Open my planner</button>`;
 }
 // each side column keeps its place when the game redraws; phones never build them
 const wide=matchMedia('(min-width:1000px)'),sideAt={left:0,right:0};

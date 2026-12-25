@@ -6,7 +6,7 @@ export default function Privacy(){return <Page title="Privacy policy" updated="2
   <h2>Saved on your device</h2>
   <p>Your browser stores your auction, playing XI, planner budgets and settings such as sound and 3D, so you can continue later. This stays on your device and is not sent to us. It also keeps copies of pages and game files so the site can open without internet. Clearing your browser data removes it all.</p>
   <h2>Multiplayer rooms</h2>
-  <p>To play with others, the name you type, your team, your bids and your chat messages are sent to our server and shown to everyone in your room. A random code saved on your device lets you return to your seat. The room and its chat are deleted after it has been unused for a while, and always within a few hours. Do not put personal details in your name or messages.</p>
+  <p>To play with others, the name you type, your team, your bids and your chat messages are sent to our server and shown to everyone in your room. A random code saved on your device lets you return to your seat. A waiting room is deleted within a day or two, a started one within four hours, and a finished one after an hour, chat included. Your results are saved on your own device. Do not put personal details in your name or messages.</p>
   <h2>Services that receive technical data</h2>
   <ul><li><b>Hosting (Cloudflare):</b> like any web host, it processes your IP address, browser type and the pages requested to deliver and protect the site.</li><li><b>Google Fonts:</b> your browser loads fonts from Google, which receives your IP address.</li></ul>
   <h2>Analytics and advertising</h2>
