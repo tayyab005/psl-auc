@@ -4,6 +4,7 @@ import {crest,money} from '../../components/cards';
 import {ROLE,ICON,judge} from '../../lib/xi';
 import S from '../../public/js/score.js';
 import {loadScripts,PLANNER_SCRIPTS} from '../../lib/load';
+import Stage from './Stage';
 import {addResult,rooms,rememberRoom,forgetRoom,deviceToken} from '../../lib/history';
 import {lineFor,makeVoice} from '../../lib/mp/voice';
 
@@ -132,7 +133,7 @@ export default function Room({teams}){
     <p className="mp-error" role="alert">{error}</p>
     {s.phase==='lobby'&&<Lobby {...{s,T,send,host,mine,playerOf,invite}}/>}
     {s.phase==='retain'&&<Retain {...{s,T,send,host,mine,secs,brain}}/>}
-    {s.phase==='auction'&&s.lot&&<Live {...{s,T,send,mine,playerOf,left,secs,brain}}/>}
+    {s.phase==='auction'&&s.lot&&<Live {...{s,T,send,mine,playerOf,left,secs,brain,sound,toggleSound,invite,quit}} room={code}/>}
     {s.phase==='done'&&<Results {...{s,T,send,host,mine,playerOf,code}}/>}
     {host&&s.phase!=='lobby'&&s.phase!=='done'&&<HostBar {...{s,send}}/>}
     <People {...{s,T,send,host}}/>
@@ -213,42 +214,29 @@ function Retain({s,T,send,host,mine,secs,brain}){
   </section>;
 }
 
-function Live({s,T,send,mine,playerOf,left,secs,brain}){
-  const l=s.lot,t=mine!=null?s.teams[mine]:null,box=useRef(null),hall=useRef(null),[hallOn,setHall]=useState(false);
-  useEffect(()=>{setHall(store.get('psl12-mp-hall')!=='off'&&window.innerWidth>0)},[]);
-  useEffect(()=>{
-    if(!hallOn||!box.current)return;let dead=false;
-    (async()=>{if(!window.mpHall)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='/js/mp-hall.js';x.onload=ok;x.onerror=no;document.head.append(x)});
-      if(dead||!box.current)return;try{const h=await window.mpHall(box.current,T);if(dead)return h.end();hall.current=h;h.show(latest.current)}catch(e){setHall(false)}})();
-    return()=>{dead=true;hall.current?.end();hall.current=null};
-  },[hallOn]);
-  const latest=useRef(s);latest.current=s;
-  useEffect(()=>{hall.current?.show(s)},[s]);
-  const lead=l.who!=null?playerOf(l.who):null,won=l.over&&l.who===mine&&mine!=null,full=l.over?0:Math.min(100,left/(s.timer*10));
-  const amounts=[l.price,(l.bid||l.base)+20,(l.bid||l.base)+50,(l.bid||l.base)+100],labels=[`Bid ${money(l.price)}`,'+20 L','+50 L','+1 Cr'];
+function Live({s,T,send,mine,playerOf,left,secs,brain,sound,toggleSound,invite,quit,room}){
+  const l=s.lot,t=mine!=null?s.teams[mine]:null,[squad,setSquad]=useState(false);
+  // the room takes the look of the single player auction while bidding is on, and opens on the 3D room
+  useEffect(()=>{const c=['pro-auction','s5','mp-live'];document.body.classList.add(...c);setTimeout(()=>{const n=document.querySelector('.mp-stage');if(n)window.scrollTo(0,Math.max(0,n.getBoundingClientRect().top+window.scrollY-(document.querySelector('.pro-nav')?.offsetHeight||0)))},60);return()=>document.body.classList.remove(...c)},[]);
+  const dock=useRef(null);
+  useEffect(()=>{const set=()=>document.body.style.setProperty('--dockh',(dock.current?.offsetHeight||0)+'px');set();const o=window.ResizeObserver?new ResizeObserver(set):null;o?.observe(dock.current||document.body);return()=>{o?.disconnect();document.body.style.removeProperty('--dockh')}},[mine]);
   let advice=null,tips=[],risk='';
   if(brain&&s.coach&&t){const M=window.PSLManager,sq=asScored(t.sq),spent=spentOf(t);risk=M.danger(sq,t.purse,spent);tips=M.tips(sq,t.purse,spent);if(!l.over)advice=M.advise({n:l.n,o:l.o,r:l.role,base:l.base,p:l.p},sq,t.purse,spent)}
+  const amounts=[l.price,(l.bid||l.base)+20,(l.bid||l.base)+50,(l.bid||l.base)+100],labels=[`Bid ${money(l.price)}`,'BID +20L','BID +50L','BID +1 Cr'];
   return <section>
-    <article className={`mp-lot${won?' won':''}`} aria-live="polite">
-      {won&&<div className="mp-party" aria-hidden="true">{Array.from({length:24},(_,i)=><i key={i} style={{'--i':i}}/>)}</div>}
-      <header><span>{l.base>=420?'Platinum':l.base>=220?'Diamond':l.base>=110?'Gold':'Silver'} · base {money(l.base)}{s.round===2?' · unsold round':''}</span><span>{s.queued} to come</span></header>
-      <h2>{img(l.role)}{l.n}{l.o&&' ✈'}</h2><p className="mp-sub">{ROLE[l.role]||ROLE['?']} · last fee {money(l.p)}</p>
-      <div className="mp-price" style={{'--lead':l.who!=null?T[l.who][1]:'#64748b'}}>
-        <b key={l.bid}>{l.bid?money(l.bid):money(l.base)}</b>
-        <span>{l.over?(l.who!=null?`SOLD to ${T[l.who][0]}${lead?` (${lead.name})`:''}`:'UNSOLD'):l.who!=null?`${l.who===mine?'You lead':T[l.who][0]}${lead&&l.who!==mine?` · ${lead.name}`:''}`:'No bids yet'}</span></div>
-      <div className={`mp-clock${secs<=3&&!l.over?' hot':''}`}><i style={{width:`${full}%`}}/><em>{s.paused?'Paused by the host':l.over?'Next player coming…':secs<=3&&l.who!=null?(secs>1?'Going once…':'Going twice…'):`${secs}s`}</em></div>
-      <ul className="mp-hist">{[...l.hist].reverse().map((h,i)=><li key={l.hist.length-i} style={{'--c':T[h[0]][1]}}><span>{h[0]===mine?'You':T[h[0]][0]}</span><b>{money(h[1])}</b></li>)}</ul>
-    </article>
+    <Stage {...{s,T,mine,playerOf,left,secs,sound,toggleSound,invite,quit,room}}/>
     {risk&&<p className="mp-risk" role="alert">⚠ {risk}</p>}
     {advice&&<p className={`mp-coach ${advice.level}`}>🧢 <b>{advice.max?(l.price>advice.max&&l.who!==mine?`Stop: past your ${money(advice.max)} limit.`:`Bid up to ${money(advice.max)}.`):'Let him go.'}</b> {advice.reason}</p>}
     {tips.length>0&&<details className="mp-how"><summary>🧢 Manager: what next?</summary><ul>{tips.map(x=><li key={x}>{x}</li>)}</ul></details>}
-    {mine!=null&&!l.over&&!s.paused&&<p className="mp-now">{l.who===mine?<><b>You are winning {l.n}.</b> Wait for the timer.</>:!l.can[0]?<><b>You cannot bid for {l.n}.</b> Press Skip.</>:<><b>{l.who!=null?`${T[l.who][0]} is winning.`:`${l.n} is for sale.`}</b> Press Bid to offer {money(l.price)}, or Skip.</>}</p>}
-    {mine!=null&&<div className="mp-bids">
-      {amounts.map((a,i)=><button key={i} type="button" className={i?'':'main'} disabled={s.paused||!l.can[i]} onClick={()=>send({t:'bid',n:l.n,amt:a})}>{l.who===mine&&!i?'You hold the bid':labels[i]}</button>)}
-      <button type="button" className="pass" disabled={s.paused||l.over||l.who===mine||l.passed} onClick={()=>{window.proSound?.play('tap');send({t:'pass'})}}>{l.passed?'Skipped':'Skip'}</button></div>}
-    {t&&<div className="rt-sum four"><div><b>{money(t.purse)}</b><small>Purse</small></div><div><b>{t.sq.length}/20</b><small>Players</small></div><div><b>{t.sq.filter(p=>p.o).length}/7</b><small>Overseas</small></div><div><b>{t.sq.length<11?'–':judge(asScored(t.sq)).total}</b><small>Team score{t.sq.length<11?' at 11 players':''}</small></div></div>}
-    <div className="mp-row"><button type="button" className="chip" aria-pressed={hallOn} onClick={()=>{store.set('psl12-mp-hall',hallOn?'off':'on');setHall(!hallOn)}}>3D auction hall</button></div>
-    {hallOn&&<div className="mp-hall" ref={box}/>}
+    <div id="pro-dock" ref={dock} className="mp-dock">{mine!=null?<>
+      <button type="button" className="mp-handle" aria-expanded={squad} onClick={()=>setSquad(!squad)}><span><b>{money(t.purse)}</b> left</span><span>{t.sq.length}/20 players</span><span>✈ {t.sq.filter(p=>p.o).length}/7</span><em>My squad {squad?'▼':'▲'}</em></button>
+      {squad&&<div className="mp-mysquad"><div className="rt-sum four"><div><b>{money(t.purse)}</b><small>Purse</small></div><div><b>{t.sq.length}/20</b><small>Players</small></div><div><b>{t.sq.filter(p=>p.o).length}/7</b><small>Overseas</small></div><div><b>{t.sq.length<11?'–':judge(asScored(t.sq)).total}</b><small>Team score{t.sq.length<11?' at 11 players':''}</small></div></div>
+        <ul>{[...t.sq].sort((a,b)=>b.p-a.p).map(p=><li key={p.n}>{img(p.role)}<span>{p.n}{p.o&&' ✈'} <small>{p.how}</small></span><b>{money(p.p)}</b></li>)}</ul></div>}
+      {!l.over&&!s.paused&&<p className="mp-now">{l.who===mine?<><b>You are winning {l.n}.</b> Wait for the timer.</>:!l.can[0]?<><b>You cannot bid for {l.n}.</b> Press Skip.</>:<><b>{l.who!=null?`${playerOf(l.who)?.name||T[l.who][0]} is winning.`:`${l.n} is for sale.`}</b> Press Bid to offer {money(l.price)}, or Skip.</>}</p>}
+      <div className="pro-bids mp-bids">
+        {amounts.map((a,i)=><button key={i} type="button" className={i?'k-jump':'k-bid main'} disabled={s.paused||!l.can[i]} onClick={()=>send({t:'bid',n:l.n,amt:a})}>{l.who===mine&&!i?'You hold the bid':labels[i]}</button>)}
+        <button type="button" className="k-pass pass" disabled={s.paused||l.over||l.who===mine||l.passed} onClick={()=>{window.proSound?.play('tap');send({t:'pass'})}}>{l.passed?'SKIPPED':'SKIP'}</button></div>
+    </>:<p className="mp-now"><b>You are watching.</b> All eight teams are taken.</p>}</div>
     <h2 className="sec">Teams</h2>
     <div className="mp-strip">{s.teams.map((x,i)=><details key={i} style={{'--team':T[i][1]}}><summary><img src={crest(T[i][0])} alt=""/><span><b>{T[i][0]}</b><small>{playerOf(i)?.name||'Computer'}</small></span><em>{money(x.purse)}<small>{x.sq.length} players</small></em></summary>
       <ul>{[...x.sq].sort((a,b)=>b.p-a.p).map(p=><li key={p.n}>{img(p.role)}<span>{p.n}{p.o&&' ✈'} <small>{p.how}</small></span><b>{money(p.p)}</b></li>)}</ul></details>)}</div>
