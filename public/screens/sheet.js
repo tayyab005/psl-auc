@@ -87,7 +87,7 @@ function render(){
   body.innerHTML=`<div class="s7" style="--team:${color}">
     <header><img src="/home/${T[me][0].toLowerCase().replace(/ /g,'-')}.svg" alt=""><h2>${T[me][0]}</h2></header>
     <div class="s7-stats"><div><b>${$(t.purse)}</b><small>Purse left</small></div><div><b>${sq.length}/20</b><small>Players</small></div><div><b>${overseas(sq)}/7</b><small>Overseas</small></div></div>
-    <div class="s7-title"><h3>Your playing XI</h3><span><b>${xi.length?rating(xi):0}</b>/100</span></div>
+    <div class="s7-title"><h3>Your playing XI</h3><span><b>${xi.length?rating(xi,sq):0}</b>/100</span></div>
     <div class="s7-format">
       <div class="s7-presets">${PRESETS.map(([l,f],i)=>`<button type="button" data-preset="${i}" aria-pressed="${KINDS.every(([k])=>f[k]===form[k])}">${l}</button>`).join('')}</div>
       ${KINDS.map(([k,l])=>`<div class="s7-row"><span class="ico" data-i="${ICON[k]}"></span><span>${l}</span><button type="button" data-step="${k}" data-d="-1" aria-label="Fewer ${l}" ${form[k]?'':'disabled'}>−</button><b>${form[k]}</b><button type="button" data-step="${k}" data-d="1" aria-label="More ${l}" ${sum<11?'':'disabled'}>+</button></div>`).join('')}

@@ -15,7 +15,7 @@ function read(){
 function show(){
   document.getElementById('sq-link')?.remove();
   const s=read();if(!s)return;
-  const {x}=xiOf(s.sq),rt=rating(x),spent=s.sq.reduce((a,p)=>a+p.p,0);
+  const {x}=xiOf(s.sq),rt=rating(x,s.sq),spent=s.sq.reduce((a,p)=>a+p.p,0);
   const box=el(`<div id="sq-link" role="dialog" aria-modal="true" aria-label="A friend's squad"><section style="--team:${T[s.i][1]}">
     <small>A friend's squad</small><h2>${T[s.i][0]}</h2><p class="rt"><b>${rt}</b>/100 · ${s.sq.length} players · ${$(spent)}</p>
     <ol>${[...s.sq].sort((a,b)=>b.p-a.p).map(p=>`<li><span>${p.n}${p.o?' ✈':''}</span><b>${$(p.p)}</b></li>`).join('')}</ol>

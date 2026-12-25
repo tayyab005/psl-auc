@@ -67,3 +67,7 @@ html body.pro-auction #sq-link button{flex:none;min-height:48px;border:0;border-
 .x-recap li b,.x-hist li b{display:block;font:700 13px var(--head);color:#fff}.x-recap li small,.x-hist li small{font-size:10px;color:#94A3B8}.x-recap em,.x-hist em{font:800 13px var(--head);font-style:normal;color:#fff;white-space:nowrap}.x-hist li.best{outline:1px solid #22E584}
 html body.pro-auction .x-hist button{display:block;margin:0 auto;min-height:34px;font-size:12px}
 .x-best{margin:8px auto;text-align:center;font-size:13px;color:#cbd5e1}.x-best b{color:#22E584}
+
+.s10-parts{max-width:340px;margin:10px auto 4px;padding:0;list-style:none}.s10-parts li{display:grid;grid-template-columns:108px minmax(0,1fr) 40px;gap:8px;align-items:center;margin:3px 0;font:600 11px var(--head);color:#cbd5e1;text-align:left}.s10-parts i{height:8px;border-radius:9px;overflow:hidden;background:#15291f}.s10-parts u{display:block;height:100%;background:#22E584}.s10-parts b{text-align:right;color:#fff}
+.s10-table small{display:block;font:400 11px/1.35 var(--body);color:#94A3B8}.s10-table li.lost{opacity:.85}.s10-table li.lost small{color:#fca5a5}
+.s10.lost .s10-eyebrow{color:#ff6b6b}.s10.lost .s10-place{color:#ff8a8a}.s10.lost .s10-stage .cup{filter:grayscale(1);opacity:.35}.s10.lost .bit,.s10.lost .s10-rays{display:none}.s10.lost .s10-rating circle.v{stroke:#ff6b6b}

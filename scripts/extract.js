@@ -9,3 +9,7 @@ require('fs').writeFileSync('data/players.json',JSON.stringify(out,null,1));cons
 const mp=eval(h.split('<script>')[1].split('</script>')[0]+`
 ({teams:T,direct:D,kept:KEPT,roles:X,pre:PRE,stars:Object.keys(ST),players:P})`);
 require('fs').writeFileSync('data/mp.json',JSON.stringify(mp)+'\n');
+// what each player is worth for scoring: last season's fee (or the signing fee), and whether 2026 figures are listed
+const worth={};for(const p of mp.players)worth[p.n]=[p.p,mp.stars.includes(p.n)?1:0];
+for(const list of mp.direct)for(const x of list){const[n,v]=x.split(':');if(!worth[n])worth[n]=[+v,mp.stars.includes(n)?1:0];else worth[n][0]=Math.max(worth[n][0],+v)}
+require('fs').writeFileSync('public/js/worth.js',`/* Built by scripts/extract.js. Player name: [worth in lakh, has 2026 figures] */\n(function(w){if(typeof module!=='undefined'&&module.exports)module.exports=w;else window.PSLWorth=w})(${JSON.stringify(worth)});\n`);

@@ -21,7 +21,7 @@ function card(i){
 function compare(){
   if(rival==null||rival===me)return'';
   const a=teams[me],b=teams[rival],x=stats(a),y=stats(b);
-  const xi=t=>{const{x}=xiOf(t.sq);return x.length?rating(x):0};
+  const xi=t=>{const{x}=xiOf(t.sq);return x.length?rating(x,t.sq):0};
   const rows=[['XI rating',xi(a),xi(b)],['Purse left',a.purse,b.purse,$],['Spent',x.spent,y.spent,$],['Players',x.n,y.n],['Overseas',x.os,y.os],['Batters',x.roles[0],y.roles[0]],['Keepers',x.roles[1],y.roles[1]],['All-rounders',x.roles[2],y.roles[2]],['Fast bowlers',x.roles[3],y.roles[3]],['Spinners',x.roles[4],y.roles[4]]];
   const head=(i)=>`<div style="--team:${T[i][1]}"><img src="/home/${slug(T[i][0])}.svg" alt=""><b>${i===me?'You':T[i][0]}</b></div>`;
   return `<div class="s9-vs"><button type="button" class="close" aria-label="Close comparison">✕</button><div class="heads">${head(me)}<i>VS</i>${head(rival)}</div>
