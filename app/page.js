@@ -24,6 +24,12 @@ return<>
  </div>
 </section>
 <details className="hx-note"><summary><i aria-hidden="true">i</i><span className="run"><span>{disclaimer}</span></span><em aria-label="Read the full disclaimer">▾</em></summary><p>{disclaimer}</p></details>
+<nav className="hx-more" aria-label="More ways to play">
+ <a href="/multiplayer"><b>Play with friends</b><small>Live auction for up to 8</small></a>
+ <a href="/auction-room#daily"><b>Daily challenge</b><small>Same auction for everyone today</small></a>
+ <a href="/planner"><b>Auction planner</b><small>Targets and top prices</small></a>
+ <a href="/my-xi"><b>My XI</b><small>Pick, rate and share eleven</small></a>
+</nav>
 <div className="pro-ticker" aria-hidden="true"><div>{[...teams,...teams].map((t,i)=><span key={i} style={{'--team':t.color}}>{t.name}</span>)}</div></div>
 <h2 className="hx-h">Roll of champions</h2>
 <Champions items={champions.map(([season,year,,slug])=>{const t=teams.find(x=>x.slug==slug);return{season,year,slug,team:t.name,color:t.color}})}/>

@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 const money=v=>v>=100?`Rs ${(v/100).toFixed(2).replace(/\.?0+$/,'')} cr`:`Rs ${v} lakh`;
-const ROWS=[['Role',p=>p.Role||'Not listed'],['Category',p=>p.Category],['Local or foreign',p=>p.Overseas==='Yes'?'Foreign':'Local'],['2026 team',p=>p.Team2026],
+const ROWS=[['Player score',p=>`${p.score} / 99`,p=>p.score],['Role',p=>p.Role||'Not listed'],['Category',p=>p.Category],['Local or foreign',p=>p.Overseas==='Yes'?'Foreign':'Local'],['2026 team',p=>p.Team2026],
   ['Base price',p=>money(p.BasePrice),p=>p.BasePrice],['Last PSL price',p=>money(p.LastPSLPrice),p=>p.LastPSLPrice],['Season figures',p=>p.stats||'Not listed']];
 export default function Compare({players}){
   const names=players.map(p=>p.Player).sort(),[a,setA]=useState('Babar Azam'),[b,setB]=useState('Saim Ayub');

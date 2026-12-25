@@ -13,6 +13,11 @@
     "/multiplayer"
    ],
    [
+    "Daily challenge",
+    "Same auction for everyone",
+    "/auction-room#daily"
+   ],
+   [
     "My XI",
     "Pick, rate and share eleven",
     "/my-xi"
@@ -31,6 +36,11 @@
     "Report card",
     "Grade and share your squad",
     "/auction-room"
+   ],
+   [
+    "My history",
+    "Scores and badges, no sign up",
+    "/history"
    ]
   ]
  },

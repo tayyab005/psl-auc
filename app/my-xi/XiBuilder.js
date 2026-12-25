@@ -30,7 +30,7 @@ export default function XiBuilder({players,teams}){
   const move=(i,d)=>{const a=xi.map(p=>p.id),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setIds(a)};
   const auto=()=>{const best=autoPick(squad);setIds(best.map(p=>p.id));setCap(best.reduce((a,b)=>b.p>a.p?b:a,best[0])?.id||'');setNote('')};
   const link=()=>src==='auction'?`${location.origin}/my-xi`:`${location.origin}/my-xi#t=${team.slug}&xi=${xi.map(p=>p.id).join(',')}`;
-  const share=async()=>{const done=await shareCard({team,xi,cap,score,verdict:verdict(score,xi.length),link:link()});setNote(done)};
+  const share=async()=>{window.track?.('xi_share');const done=await shareCard({team,xi,cap,score,verdict:verdict(score,xi.length),link:link()});setNote(done)};
   const copy=async()=>{try{await navigator.clipboard.writeText(link());setNote('Link copied. Send it and ask them to beat your XI.')}catch(e){setNote(link())}};
   if(!team)return <header className="ph"><h1>My XI</h1><p>Loading your squad…</p></header>;
   return <div className="xi" style={{'--team':team.color}}>
