@@ -4,11 +4,10 @@ import {crest,money} from '../../components/cards';
 import {ROLE,ICON,judge} from '../../lib/xi';
 import S from '../../public/js/score.js';
 import {loadScripts,PLANNER_SCRIPTS} from '../../lib/load';
-import {addResult,rooms,rememberRoom,forgetRoom} from '../../lib/history';
+import {addResult,rooms,rememberRoom,forgetRoom,deviceToken} from '../../lib/history';
 import {lineFor,makeVoice} from '../../lib/mp/voice';
 
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const token=()=>{let t=store.get('psl12-mp-token');if(!t||t.length<16){t=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');store.set('psl12-mp-token',t)}return t};
 const REACTIONS=['👏 Great buy','😱 Too much!','🔥🔥','Mine! 💪','😂','Good game 🤝'];
 const img=r=><img src={`/icons/${ICON[r]||'unknown'}.svg`} alt={ROLE[r]||ROLE['?']}/>;
 
@@ -48,7 +47,7 @@ export default function Room({teams}){
     let stop=false,tries=0,ping,timer,first=true;
     const open=()=>{
       const w=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/api/mp/room/${code}`);ws.current=w;
-      w.onopen=()=>{tries=0;setOnline(true);setError('');w.send(JSON.stringify({t:'join',token:token(),name:nameRef.current}));ping=setInterval(()=>w.readyState===1&&w.send('ping'),25000)};
+      w.onopen=()=>{tries=0;setOnline(true);setError('');w.send(JSON.stringify({t:'join',token:deviceToken(),name:nameRef.current}));ping=setInterval(()=>w.readyState===1&&w.send('ping'),25000)};
       w.onmessage=e=>{if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
         if(m.t==='state'){ends.current=Date.now()+m.s.left;if(first){first=false;seen.current=m.s.events.at(-1)?.id||0}commentary(m.s);setS(m.s)}
         else if(m.t==='error')setError(m.error);
@@ -81,7 +80,7 @@ export default function Room({teams}){
     if(other&&!confirm(`You are still in room ${other.code}. Join ${c} as well? The computer bids for you in a room you are not looking at.`))return;
     window.track?.('mp_join');store.set('psl12-mp-name',n);nameRef.current=n;voice.current.wake();setError('');setCode(c);history.replaceState(null,'',`/multiplayer?room=${c}`);setJoined(true)};
   const create=async()=>{if(!name.trim())return setError('Type your name first.');setBusy(true);voice.current.wake();
-    try{const r=await fetch('/api/mp/create',{method:'POST',body:JSON.stringify({token:token()})}),d=await r.json();if(!r.ok||!d.code){setError(d.error||'Could not make a room.');if(d.mine)setHeld(d.mine)}else{window.track?.('mp_create');join(d.code)}}
+    try{const r=await fetch('/api/mp/create',{method:'POST',body:JSON.stringify({token:deviceToken()})}),d=await r.json();if(!r.ok||!d.code){setError(d.error||'Could not make a room.');if(d.mine)setHeld(d.mine)}else{window.track?.('mp_create');join(d.code)}}
     catch(e){setError('Multiplayer is not available on this address.')}setBusy(false)};
   const quit=()=>{if(s?.phase==='lobby'||s?.phase==='done')forgetRoom(code);send({t:'quit'});ws.current?.close();setJoined(false);setS(null);setCode(null);history.replaceState(null,'','/multiplayer')};
   const invite=async()=>{const url=`${location.origin}/multiplayer?room=${code}`;
@@ -102,7 +101,7 @@ export default function Room({teams}){
     </div>
     <Mine current={code} join={join} held={mineHeld}/>
     <HowToWin/>
-    <p className="muted">You can be in 2 rooms at a time. Chat is shared with everyone in your room and is deleted with the room. Be kind. Prefer to play alone? <a href="/auction-room">Open the single player auction →</a></p>
+    <p className="muted">You can be in 2 rooms at a time. Chat is shared with everyone in your room and is deleted with the room. Be kind. Prefer to play alone? <a href="/auction-room">Open the single player auction →</a><br/><a href="/history#device">Switch device: take your rooms with you →</a></p>
   </div>;
 
   const you=s.you,mine=you.team,host=s.host===you.pid,playerOf=i=>s.players.find(p=>p.team===i),secs=Math.ceil(left/1000);
@@ -116,6 +115,7 @@ export default function Room({teams}){
     {s.phase==='done'&&<Results {...{s,T,send,host,mine,playerOf,code}}/>}
     {host&&s.phase!=='lobby'&&s.phase!=='done'&&<HostBar {...{s,send}}/>}
     <People {...{s,T,send,host}}/>
+    <p className="muted"><a href="/history#device">Play on another device →</a></p>
     <Chat key={code} {...{s,T,send}}/>
   </div>;
 }
@@ -140,7 +140,7 @@ function Mine({current,join,held}){
   const all=[...list,...held.filter(c=>!list.some(r=>r.code===c)).map(code=>({code,phase:'lobby'}))];
   const shown=all.filter(r=>r.code!==current);
   const leave=async c=>{if(!confirm(`Leave room ${c}? You give up your team there.`))return;
-    try{await fetch('/api/mp/leave',{method:'POST',body:JSON.stringify({code:c,token:token()})})}catch(e){return}
+    try{await fetch('/api/mp/leave',{method:'POST',body:JSON.stringify({code:c,token:deviceToken()})})}catch(e){return}
     forgetRoom(c);setList(l=>l.filter(r=>r.code!==c));const i=held.indexOf(c);if(i>=0)held.splice(i,1)};
   if(!shown.length)return null;
   return <div className="mp-mine"><b>Your rooms</b>{shown.map(r=><span key={r.code} className="mp-room"><button type="button" onClick={()=>join(r.code)}>{r.code} · {r.phase==='lobby'?(r.startAt>Date.now()?`starts ${new Date(r.startAt).toLocaleString([],{weekday:'short',hour:'2-digit',minute:'2-digit'})}`:'waiting'):r.phase==='done'?'results':'auction running'} · Rejoin</button><button type="button" aria-label={`Leave room ${r.code}`} onClick={()=>leave(r.code)}>Leave</button></span>)}</div>;

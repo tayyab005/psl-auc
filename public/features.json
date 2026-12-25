@@ -8,6 +8,11 @@
     "/auction-room"
    ],
    [
+    "Quick auction",
+    "Bid on the top 40 players",
+    "/auction-room"
+   ],
+   [
     "Multiplayer",
     "Bid live against friends",
     "/multiplayer"
@@ -28,6 +33,11 @@
     "/planner"
    ],
    [
+    "Assistant manager",
+    "Advice while you bid",
+    "/how-it-works/assistant-manager"
+   ],
+   [
     "My Team",
     "Squad, XI and ratings",
     "/auction-room#myteam"
@@ -41,6 +51,11 @@
     "My history",
     "Scores and badges, no sign up",
     "/history"
+   ],
+   [
+    "Switch device",
+    "Move seats and history, no sign up",
+    "/history#device"
    ]
   ]
  },

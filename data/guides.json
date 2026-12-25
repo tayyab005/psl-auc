@@ -58,9 +58,9 @@
      "After choosing, work through the steps in order. It takes a few minutes and saves money later."
     ],
     "list": [
-     "Decide your retentions.",
-     "Set role numbers and budgets in the planner.",
-     "Star three or four players you really want.",
+     "Decide your retentions; the assistant can suggest who to keep.",
+     "Open the planner and pick a game plan.",
+     "Check the targets and top prices it suggests, and change any you like.",
      "Start the auction and keep an eye on the purse list."
     ]
    }
@@ -76,7 +76,7 @@
    ],
    [
     "Which team has the most purse?",
-    "It depends on your retentions. Keeping fewer or cheaper players leaves more to spend."
+    "It depends on the first direct signing and on your retentions. Each card shows the purse a team starts with."
    ]
   ]
  },
@@ -98,8 +98,7 @@
    {
     "h": "What it costs",
     "p": [
-     "A retained player costs the price shown next to their name, and that amount comes out of your purse before the auction. You can raise a player's price with the plus button.",
-     "Direct signings are already agreed. When your team has them, the purse cap is Rs 50.5 crore, of which Rs 5.5 crore is held for the signings."
+     "A retained player costs the price shown next to their name, and that amount comes out of your purse before the auction. You can raise a price with the plus button. Only a team’s first direct signing is paid from the purse: its fee comes out of Rs 50.5 crore. Second and third direct signings cost nothing. A team with no first direct signing starts with Rs 45 crore."
     ],
     "list": []
    },
@@ -125,8 +124,7 @@
    {
     "h": "A worked example",
     "p": [
-     "Suppose your team has direct signings and you keep two players priced at Rs 6 crore and Rs 3 crore. Rs 9 crore comes out of the Rs 45 crore you can spend, leaving Rs 36 crore for the auction.",
-     "With three direct signings and two retentions you have used five places, so you could retain up to two more."
+     "Suppose your first direct signing costs Rs 6 crore and you keep two players at Rs 6 crore and Rs 3 crore. You start from Rs 50.5 crore, pay 6 for the signing and 9 for retentions, and have Rs 35.5 crore for the auction."
     ],
     "list": []
    },
@@ -379,7 +377,7 @@
    {
     "h": "Spending",
     "p": [
-     "Each team should spend at least Rs 36.5 crore. At the end, the game tells you if any team missed a minimum."
+     "Each team must spend at least Rs 36.5 crore. The first direct signing and your retentions count towards it."
     ],
     "list": []
    },
@@ -401,7 +399,7 @@
    {
     "h": "Where your money goes",
     "p": [
-     "Your purse falls in two places: retained players before the auction, and every player you buy during it. Direct signings are covered by the amount held for them."
+     "Your purse falls in three places: your first direct signing, retained players, and every player you buy in the auction. Second and third direct signings are free."
     ],
     "list": []
    },
@@ -427,7 +425,7 @@
   "faq": [
    [
     "What happens if I miss a minimum?",
-    "The auction still finishes. The results screen points out that a minimum was missed."
+    "You lose the auction. If your squad has fewer than 16 players, fewer than 5 overseas or spent less than Rs 36.5 crore, the results screen says why. Warnings appear during play."
    ],
    [
     "Are these the official PSL rules?",
@@ -441,66 +439,48 @@
  },
  {
   "slug": "squad-planner-and-budgets",
-  "title": "Using the squad planner to budget your PSL auction",
-  "h1": "Squad planner and budgets",
-  "description": "Plan roles, set a budget for every slot and track your spending with the PSL mock auction squad planner.",
-  "intro": "The planner helps you decide what you want before the money starts moving.",
+  "title": "Using the squad planner to plan your PSL auction",
+  "h1": "Squad planner",
+  "description": "Plan your PSL mock auction: who to keep, what your squad is missing, who to target and the most to pay for each player.",
+  "intro": "The planner answers four questions, and works the same inside the auction room and on its own page.",
   "sections": [
    {
-    "h": "Plan by role",
+    "h": "Who do I keep?",
     "p": [
-     "For batters, wicketkeepers, all-rounders, fast bowlers and spinners, choose how many local and overseas players you want to buy.",
-     "The plan counts only auction buys. Your retentions and direct signings appear separately in the squad totals."
+     "The assistant suggests retentions that keep a strong core and leave money to shop. Accept the suggestion or choose your own."
     ],
     "list": []
    },
    {
-    "h": "A budget for every slot",
+    "h": "What is my squad missing?",
     "p": [
-     "Each planned place gets its own budget in crore. The role total is the sum of its slots, and \"Free after plan\" shows what is left unplanned."
+     "Each gap is shown as a label, such as fast bowlers, spinners or overseas players. Red ones lose you the auction if still missing at the end."
     ],
     "list": []
    },
    {
-    "h": "Reading the colours",
+    "h": "Who do I target, and at what price?",
     "p": [
-     "As you buy players, the planner compares them with your plan."
+     "Pick a game plan and the planner fills in targets with a top price for each. Change prices, add players by name, or remove them."
     ],
     "list": [
-     "Green: below your plan or budget.",
-     "Red: above it.",
-     "White: exactly on it."
+     "Balanced: a solid player for every job.",
+     "Big stars: spend heavily on three match winners.",
+     "Bowling first: win with pace and spin.",
+     "Value hunter: good players the league paid less for."
     ]
+   },
+   {
+    "h": "Am I still on track?",
+    "p": [
+     "Spare money and tips update after every sale. When a target goes to a rival, the planner offers a backup for the same job."
+    ],
+    "list": []
    },
    {
     "h": "Where to find it",
     "p": [
-     "Use the Planner tab before the auction. During the auction, tap \"My planner\", or on a computer use \"Open planner\" under the purse list."
-    ],
-    "list": []
-   },
-   {
-    "h": "Build a plan in two minutes",
-    "p": [
-     "Start with the eleven you want, then add cover."
-    ],
-    "list": [
-     "Add one slot for each player you expect to buy, by role and by local or overseas.",
-     "Give your must-have slots the largest budgets.",
-     "Check \"Free after plan\" and keep some money spare."
-    ]
-   },
-   {
-    "h": "Using it during the auction",
-    "p": [
-     "The compact planner shows bought against planned for each role. If a row turns red you have bought more than you meant to, so move the money to a role that is still empty."
-    ],
-    "list": []
-   },
-   {
-    "h": "Example",
-    "p": [
-     "A plan might set two local fast bowlers at Rs 2 crore each and one overseas all-rounder at Rs 6 crore. If the all-rounder goes to a rival at Rs 9 crore, you can raise another slot or wait for the next one."
+     "Use the Planner tab before the auction, tap \"My planner\" during it, or open the Auction planner page at any time. A plan made for a team shows in both places."
     ],
     "list": []
    }
@@ -515,8 +495,8 @@
     "Yes, in your browser on your device."
    ],
    [
-    "Do retained players appear in the plan?",
-    "No. They count in your squad totals but not in the plan, which covers auction buys only."
+    "Does it change the auction?",
+    "No. It never bids or changes a squad or purse."
    ]
   ]
  },
@@ -550,7 +530,7 @@
    {
     "h": "The checks",
     "p": [
-     "The builder shows whether you have a wicketkeeper, enough bowling options and no more than four overseas players, plus a rating out of 100 and simple strength bars."
+     "The builder shows whether you have a wicketkeeper, enough bowling options and no more than four overseas players, with a score out of 100 judged the same way as your squad."
     ],
     "list": []
    },
@@ -590,7 +570,7 @@
   "faq": [
    [
     "Does my XI change the auction?",
-    "No. It is for you. It does not alter bids, purses or the game's rating."
+    "No. It does not alter bids, purses or the auction."
    ],
    [
     "How do I open it?",
@@ -761,30 +741,48 @@
  },
  {
   "slug": "squad-rating-and-share-card",
-  "title": "PSL squad rating, best XI and share card",
+  "title": "PSL squad score, best XI and share card",
   "h1": "Rating, results and sharing",
   "description": "How the PSL mock auction squad rating works, and how to share your best XI card on WhatsApp or download it.",
   "intro": "When the last lot is done you get a verdict on your squad.",
   "sections": [
    {
-    "h": "The rating",
+    "h": "The score",
     "p": [
-     "The score out of 100 is a rough guide based on the prices of your best eleven. It is reduced if that eleven has fewer than five bowling options or no wicketkeeper.",
-     "It is for fun, and it is not a prediction of matches."
+     "Your squad is scored out of 100 on who you have, not on what you paid. Overpaying never raises it."
+    ],
+    "list": [
+     "Best eleven: up to 55 points.",
+     "Balance: up to 20 for a wicketkeeper, fast bowlers, spin and batting.",
+     "Bench strength: up to 15 for five good reserves.",
+     "Value for money: up to 10 for buying below what a player was last paid."
+    ]
+   },
+   {
+    "h": "How players are judged",
+    "p": [
+     "A player’s quality comes from what the league last paid for them, plus their 2026 season figures where listed. It is a guide for fun, not a prediction of matches."
+    ],
+    "list": []
+   },
+   {
+    "h": "Auction lost",
+    "p": [
+     "If you miss 16 players, 5 overseas or Rs 36.5 crore spent, you lose the auction and finish below every team that met them."
     ],
     "list": []
    },
    {
     "h": "What the results show",
     "p": [
-     "Your best XI on the ground, the bench, and standings that compare all eight teams. You can also build your own eleven."
+     "Your best XI, the bench, how your score was made up, and standings with the reason each team finished where it did."
     ],
     "list": []
    },
    {
     "h": "Share your squad",
     "p": [
-     "A share card shows your team, rating and players."
+     "A share card shows your team, score and players."
     ],
     "list": [
      "Download saves the picture.",
@@ -793,35 +791,22 @@
     ]
    },
    {
-    "h": "Raising your rating",
+    "h": "Raising your score",
     "p": [
-     "The rating rewards an expensive, complete eleven."
+     "Think like a selector, not a spender."
     ],
     "list": [
-     "Make sure there is a wicketkeeper.",
-     "Keep at least five bowling options.",
-     "Spend the purse rather than leaving it unused."
+     "Buy quality for your first eleven.",
+     "Get a wicketkeeper and at least three fast bowlers.",
+     "Keep five good players in reserve.",
+     "Stop bidding when the price passes what the player is worth to you."
     ]
-   },
-   {
-    "h": "Comparing with rivals",
-    "p": [
-     "The final standings rank all eight squads by the same measure, and the squad cards let you compare your team with any rival side by side."
-    ],
-    "list": []
-   },
-   {
-    "h": "Sharing tips",
-    "p": [
-     "Send the card to friends and challenge them to beat your score with the same team. Each auction plays out differently, so no two results need be alike."
-    ],
-    "list": []
    }
   ],
   "faq": [
    [
-    "Why is my rating low?",
-    "Usually because the eleven is inexpensive, lacks bowlers or has no keeper."
+    "Why is my score low?",
+    "Look at the four bars under it: they show whether the eleven, balance, bench or value let you down."
    ],
    [
     "Can I play again?",
@@ -895,7 +880,7 @@
   "faq": [
    [
     "Can I move my auction to another device?",
-    "Not at the moment. The save stays on the device you used."
+    "Your multiplayer seats, name and history can move: open My history, choose Switch device and send yourself the private link. A single player auction in progress stays on the device you used."
    ],
    [
     "Do I need to install an app?",
@@ -904,6 +889,212 @@
    [
     "Will an update erase my auction?",
     "It should not. The save is read again when the site is updated."
+   ]
+  ]
+ },
+ {
+  "slug": "multiplayer-auction",
+  "title": "How to play the PSL multiplayer auction with friends",
+  "description": "Make a room, invite up to eight players and bid live in a PSL 12 mock auction. No email or sign up.",
+  "h1": "Multiplayer auction",
+  "intro": "Bid live against your friends. One person makes a room and sends the link; the computer runs the teams nobody takes.",
+  "sections": [
+   {
+    "h": "Make or join a room",
+    "p": [
+     "Type a name and create a room, or open a friend’s link. You can also enter the five letter room code. There is no email or sign up."
+    ],
+    "list": []
+   },
+   {
+    "h": "Before the start",
+    "p": [
+     "Everyone picks a team. The host chooses the bid timer, full or quick auction, and whether the assistant is on. The host can set a start time up to 24 hours ahead, and players can add it to their calendar."
+    ],
+    "list": []
+   },
+   {
+    "h": "During the auction",
+    "p": [
+     "Everyone sees the same player, price and timer and hears the same commentary."
+    ],
+    "list": [
+     "Bid, jump or pass.",
+     "Chat or send a quick reaction.",
+     "Turn on the 3D auction hall."
+    ]
+   },
+   {
+    "h": "What the host can do",
+    "p": [
+     "The person who made the room runs it."
+    ],
+    "list": [
+     "Start, pause and resume.",
+     "Change the timer or settle a player.",
+     "Mute or remove a player.",
+     "Finish the auction with computer bids, or play again."
+    ]
+   },
+   {
+    "h": "The report",
+    "p": [
+     "At the end a leaderboard shows every team with the reason it finished there. Share it as a picture."
+    ],
+    "list": []
+   },
+   {
+    "h": "Rooms and limits",
+    "p": [
+     "You can be in two rooms at a time; leave one to join another. A waiting room lasts a day, a started one four hours and a finished one an hour. If you refresh or drop, your seat waits for you."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "How many can play?",
+    "Up to eight people. The computer plays the other teams."
+   ],
+   [
+    "Do my friends need an account?",
+    "No. They only type a name."
+   ],
+   [
+    "Can I switch to another device?",
+    "Yes. Open My history, choose Switch device and send yourself the private link."
+   ]
+  ]
+ },
+ {
+  "slug": "quick-auction-and-daily-challenge",
+  "title": "Quick PSL auction and the daily challenge",
+  "description": "Play a shorter PSL mock auction on the top 40 players, or take the daily challenge that is the same for everyone.",
+  "h1": "Quick auction and daily challenge",
+  "intro": "Two shorter ways to play when you do not have time for every player.",
+  "sections": [
+   {
+    "h": "Quick auction",
+    "p": [
+     "You bid on the first 40 players. The computer then shares out the rest, for your team too."
+    ],
+    "list": []
+   },
+   {
+    "h": "Daily challenge",
+    "p": [
+     "Everyone gets the same team, player order and computer behaviour on the same day. What you bid still changes the result. Share your score and compare."
+    ],
+    "list": []
+   },
+   {
+    "h": "Where to start them",
+    "p": [
+     "Choose on the team screen in the auction room, or use the Daily challenge card on the home page."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "Does the daily challenge change at midnight?",
+    "A new one starts each day at midnight UTC, which is 5 am in Pakistan."
+   ],
+   [
+    "Can I change team in the daily challenge?",
+    "No. If you change team it becomes a normal auction."
+   ],
+   [
+    "Is the full auction still there?",
+    "Yes. It is unchanged."
+   ]
+  ]
+ },
+ {
+  "slug": "assistant-manager",
+  "title": "Your assistant manager in the PSL mock auction",
+  "description": "Get advice on retentions, a top price for each player, warnings and next steps while you bid.",
+  "h1": "Assistant manager",
+  "intro": "A helper that reads your squad and purse and tells you what it would do. It never bids for you.",
+  "sections": [
+   {
+    "h": "While you bid",
+    "p": [
+     "The button above the bid panel shows the most it would pay for the player on the block, or tells you to let them go. Tap it for the reason."
+    ],
+    "list": []
+   },
+   {
+    "h": "Warnings and tips",
+    "p": [
+     "It warns you before the auction can be lost, for example when your purse can no longer fill your squad."
+    ],
+    "list": []
+   },
+   {
+    "h": "Turning it off",
+    "p": [
+     "Use \"Turn advice off\" in its panel. In multiplayer the advice is private to each player and the host can switch it off for the room."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "Is it an AI chat?",
+    "No. It follows built-in rules and works on your device."
+   ],
+   [
+    "Is the advice always right?",
+    "No. It is an estimate from last season’s fees and your squad. You decide."
+   ],
+   [
+    "Does it cost anything?",
+    "No."
+   ]
+  ]
+ },
+ {
+  "slug": "history-and-switching-device",
+  "title": "Your PSL auction history, badges and switching device",
+  "description": "See past auctions, best score and badges, and move your seats and history to another device without signing up.",
+  "h1": "History and switching device",
+  "intro": "Your record is saved on your device, with no account.",
+  "sections": [
+   {
+    "h": "My history",
+    "p": [
+     "Past auctions, your best score, wins and losses, badges and the rooms you can rejoin."
+    ],
+    "list": []
+   },
+   {
+    "h": "Switch device",
+    "p": [
+     "Tap \"Send the link to myself\", send it by WhatsApp or your own email, and open it on the other device. Your rooms, name and history move across."
+    ],
+    "list": []
+   },
+   {
+    "h": "Keep the link private",
+    "p": [
+     "Anyone who opens it can take your seats. Do not post it in a group. Invite friends with the room link instead."
+    ],
+    "list": []
+   }
+  ],
+  "faq": [
+   [
+    "Do I need an email?",
+    "No."
+   ],
+   [
+    "What if I clear my browser data?",
+    "Your history on that device is removed. Keep your private link somewhere safe if it matters to you."
+   ],
+   [
+    "Does a single player auction in progress move too?",
+    "No. Finish it on the device you started on."
    ]
   ]
  }

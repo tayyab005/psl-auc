@@ -35,7 +35,7 @@ function welcome(){
 
 const STEPS=[['Bid or pass','Press Bid to raise, or Pass to leave this player. On a computer, use B and P.'],
   ['Watch the timer','When it ends, the next team bids or the player is sold. Press the pause button for a break.'],
-  ['Plan your squad','My planner shows local and foreign buys. The line under the screen says what you still need.'],
+  ['Plan your squad','My planner holds your targets and top prices. The 🧢 button says what to pay for each player.'],
   ['Look around','Player pool, All squads and Find player are one tap away. Change the timer or 3D in the ⋯ menu.']];
 function tour(){
   document.getElementById('tour')?.remove();let i=0;

@@ -8,7 +8,7 @@ const KEY='psl-consent';
 let choice;try{choice=localStorage.getItem(KEY)}catch(e){}
 function load(){
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.append(s);
-  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{page_location:location.origin+location.pathname+location.search}); // nothing after the # is ever sent
 }
 if(choice==='yes')return load();
 if(choice==='no')return;
