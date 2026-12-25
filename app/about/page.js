@@ -5,6 +5,7 @@ export const metadata={title:'About PSL Fan Zone',description:'PSL Fan Zone is a
 export default function About(){return <Page title="About us">
   <h2>What is PSL Fan Zone?</h2>
   <p>{ABOUT}</p>
+  <p>You may also see the name written as PSL Fanzone or PSLFanZone. The address is pslfanzone.online.</p>
   <p>It is run by {owner}.</p>
   <h2>What you can do here</h2>
   <ul>
