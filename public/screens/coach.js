@@ -3,7 +3,7 @@
 (()=>{
 const app=document.getElementById('app');if(!app||!window.PSLManager)return;
 const M=PSLManager,KEY='psl12-coach';
-let off=false;try{off=localStorage.getItem(KEY)==='off'}catch(e){}
+let off=false,warned=false;try{off=localStorage.getItem(KEY)==='off'}catch(e){}
 const btn=document.createElement('button'),panel=document.createElement('section');
 btn.type='button';btn.className='co-btn';btn.hidden=true;btn.setAttribute('aria-expanded','false');
 panel.className='co-panel';panel.hidden=true;panel.setAttribute('aria-label','Assistant manager');
@@ -18,6 +18,7 @@ function read(){
 function paint(){
   const s=read();
   btn.hidden=!s;if(!s){panel.hidden=true;return}
+  if(s.risk&&!warned){warned=true;window.proSound?.play('warn')}else if(!s.risk)warned=false;
   const a=s.advice,past=a&&a.max&&s.price>a.max&&!s.mine;
   const label=off?'🧢 Manager':!a?'🧢 Manager':s.risk?'🧢 ⚠ Careful':!a.max?'🧢 Let him go':past?'🧢 Stop now':`🧢 Up to ${M.money(a.max)}`;
   if(btn.textContent!==label)btn.textContent=label;

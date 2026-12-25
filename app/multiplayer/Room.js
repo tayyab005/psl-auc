@@ -34,9 +34,27 @@ export default function Room({teams}){
     const off=store.get('psl12-voice')==='off';setSound(!off);soundRef.current=!off;return()=>voice.current.stop()},[]);
 
   const send=m=>{if(ws.current?.readyState===1)ws.current.send(JSON.stringify(m))};
+  // the same moments make the same noises as in the single player room; the mute button silences them
+  const lead=useRef(null),chatSeen=useRef(null),ticked=useRef('');
+  const effects=(fresh,next)=>{
+    const play=(n,d)=>window.proSound?.play(n,d),mine=next.you?.team;
+    const many=fresh.length>6; // an auto-finish arrives all at once: say only how it ended
+    for(const e of fresh){
+      if(e.type==='done'){const r=leaderboard(next).find(x=>x.i===mine);play(r?.lost.length?'lost':r?.place===1?'won':'chime',.3)}
+      if(many)continue;
+      if(e.type==='start')play('start');
+      else if(e.type==='lot'){play('reveal');lead.current=null}
+      else if(e.type==='bid'){play('bid');if(lead.current===mine&&mine!=null&&e.team!==mine)play('outbid',.1);lead.current=e.team}
+      else if(e.type==='sold'){play('sold');if(e.team===mine)play('chime',.45);if(e.amt>=1000)play('cheer',.35)}
+      else if(e.type==='unsold')play('unsold');
+      else if(e.type==='note'&&/ joined\.$/.test(e.text))play('join');
+    }
+    const last=next.chat.at(-1),id=last?.id||0;if(chatSeen.current!==null&&id>chatSeen.current&&last.pid!==next.you?.pid)play('pop');chatSeen.current=id
+  };
   const commentary=next=>{
     const fresh=next.events.filter(e=>e.id>seen.current);if(next.events.length)seen.current=Math.max(seen.current,next.events.at(-1).id);
     const lines=[];
+    effects(fresh,next);
     for(const e of fresh){if(e.type==='lot')bidders.current=new Set();const l=lineFor(e,bidders.current);if(e.type==='bid')bidders.current.add(e.team);if(l)lines.push(l)}
     // after a burst, say only the latest two things
     if(soundRef.current&&lines.length)voice.current.say(lines.slice(-2));
@@ -64,7 +82,10 @@ export default function Room({teams}){
   useEffect(()=>{
     if(!s||(s.phase!=='auction'&&s.phase!=='retain'))return;
     const t=setInterval(()=>{const ms=s.paused?s.left:Math.max(0,ends.current-Date.now());setLeft(ms);
-      const l=s.lot;if(s.phase!=='auction'||s.paused||!l||l.over||l.who==null||ms<=0||ms>3200)return;
+      const l=s.lot;
+      const sec=Math.ceil(ms/1000),mark=l&&`${l.n}|${l.bid}|${sec}`;
+      if(s.phase==='auction'&&!s.paused&&l&&!l.over&&sec>0&&sec<=5&&ticked.current!==mark){ticked.current=mark;window.proSound?.play(sec<=3?'urgent':sec%2?'tick':'tock');if(l.who!=null&&(sec===3||sec===1))window.proSound?.play('hammer',.3)}
+      if(s.phase!=='auction'||s.paused||!l||l.over||l.who==null||ms<=0||ms>3200)return;
       const step=ms>1500?'once':'twice',key=`${l.n}|${l.bid}|${step}`;if(called.current===key)return;called.current=key;
       if(soundRef.current)voice.current.say([lineFor({type:step},bidders.current)])},150);
     return()=>clearInterval(t);
@@ -224,7 +245,7 @@ function Live({s,T,send,mine,playerOf,left,secs,brain}){
     {mine!=null&&!l.over&&!s.paused&&<p className="mp-now">{l.who===mine?<><b>You are winning {l.n}.</b> Wait for the timer.</>:!l.can[0]?<><b>You cannot bid for {l.n}.</b> Press Skip.</>:<><b>{l.who!=null?`${T[l.who][0]} is winning.`:`${l.n} is for sale.`}</b> Press Bid to offer {money(l.price)}, or Skip.</>}</p>}
     {mine!=null&&<div className="mp-bids">
       {amounts.map((a,i)=><button key={i} type="button" className={i?'':'main'} disabled={s.paused||!l.can[i]} onClick={()=>send({t:'bid',n:l.n,amt:a})}>{l.who===mine&&!i?'You hold the bid':labels[i]}</button>)}
-      <button type="button" className="pass" disabled={s.paused||l.over||l.who===mine||l.passed} onClick={()=>send({t:'pass'})}>{l.passed?'Skipped':'Skip'}</button></div>}
+      <button type="button" className="pass" disabled={s.paused||l.over||l.who===mine||l.passed} onClick={()=>{window.proSound?.play('tap');send({t:'pass'})}}>{l.passed?'Skipped':'Skip'}</button></div>}
     {t&&<div className="rt-sum four"><div><b>{money(t.purse)}</b><small>Purse</small></div><div><b>{t.sq.length}/20</b><small>Players</small></div><div><b>{t.sq.filter(p=>p.o).length}/7</b><small>Overseas</small></div><div><b>{t.sq.length<11?'–':judge(asScored(t.sq)).total}</b><small>Team score{t.sq.length<11?' at 11 players':''}</small></div></div>}
     <div className="mp-row"><button type="button" className="chip" aria-pressed={hallOn} onClick={()=>{store.set('psl12-mp-hall',hallOn?'off':'on');setHall(!hallOn)}}>3D auction hall</button></div>
     {hallOn&&<div className="mp-hall" ref={box}/>}

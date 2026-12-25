@@ -17,6 +17,18 @@ const S={
  bid:t=>{tone(1600,t,.06,.25,'square',1100);tone(2400,t,.04,.12)},
  outbid:t=>hiss(t,.34,.3,'bandpass',900,160,1.4,.1),
  tick:t=>tone(1000,t,.05,.2,'triangle'),
+ tock:t=>tone(760,t,.06,.18,'triangle'),
+ urgent:t=>[0,.13].forEach(d=>tone(1500,t+d,.05,.28,'square')),
+ hammer:t=>{tone(190,t,.16,.7,'sine',60);hiss(t,.05,.45,'lowpass',2200)},
+ reveal:t=>{hiss(t,.3,.14,'bandpass',300,2600,1.2,.18);tone(880,t+.24,.22,.12,'sine')},
+ cheer:t=>{hiss(t,2.1,.4,'bandpass',800,1500,.6,.5);hiss(t+.1,1.8,.22,'bandpass',2400,3000,1,.6);[0,.22,.44].forEach(d=>tone(1900,t+.3+d,.14,.07,'sine',2500))},
+ start:t=>[0,.28].forEach(d=>{tone(1320,t+d,.7,.2);tone(1760,t+d,.5,.1)}),
+ won:t=>[[392,0],[523,.14],[659,.28],[784,.42],[1047,.62]].forEach(([f,d])=>{tone(f,t+d,.5,.16,'sawtooth',null,.02);tone(f*2,t+d,.4,.07)}),
+ lost:t=>[[392,0],[349,.3],[311,.6],[262,.92]].forEach(([f,d])=>tone(f,t+d,.45,.2,'sawtooth',f*.94,.03)),
+ tap:t=>tone(520,t,.05,.14,'sine',360),
+ pop:t=>tone(620,t,.09,.16,'sine',1100),
+ join:t=>[659,988].forEach((f,i)=>tone(f,t+i*.11,.25,.14)),
+ warn:t=>[0,.22].forEach(d=>tone(240,t+d,.16,.25,'square',null,.01)),
  sold:t=>{ // gavel, then the crowd swells
   [0,.16].forEach(d=>{tone(190,t+d,.18,.8,'sine',60);hiss(t+d,.06,.5,'lowpass',2200)});
   hiss(t+.28,1.7,.34,'bandpass',700,1300,.7,.6);hiss(t+.34,1.5,.18,'bandpass',2100,2600,1.2,.7)},

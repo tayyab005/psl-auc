@@ -124,7 +124,7 @@ function build(){
   const xiButton=app.querySelector('.s7-open');if(xiButton)box.querySelector('.s10-ground').after(xiButton);
   // the game's own "Start over" row repeats our "Start again"
   app.querySelectorAll(':scope>.row').forEach(r=>{if(r.textContent.trim()==='Start over')r.classList.add('s10-old')});
-  paint(box);wa(box);if(!revealed){countUp(box);scrollTo(0,0)}revealed=true;
+  paint(box);wa(box);if(!revealed){countUp(box);scrollTo(0,0);window.proSound?.play(box.dataset.lost?'lost':box.dataset.place==='1'?'won':'chime',1.4)}revealed=true;
 }
 function wa(box){box.querySelector('.s10-wa').href='https://wa.me/?text='+encodeURIComponent(`${myLost().length?`I lost the auction with ${T[me][0]} 😅`:`My ${T[me][0]} squad rated ${rating(chosen(),teams[me].sq)}/100`} in the PSL 12 mock auction. Beat it: ${squadLink()}`)}
 new MutationObserver(build).observe(app,{childList:true});
