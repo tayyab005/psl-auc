@@ -14,7 +14,7 @@ export default function Tools({s,T,players,brain,room}){
   if(!team)return null;
   const l=s.lot;
   return <>
-    <div className="mp-tools"><button type="button" onClick={()=>{setOpen('xi');window.track?.('mp_tool',{tool:'xi'})}}>⭐ My XI</button><button type="button" disabled={!brain} onClick={()=>{setOpen('plan');window.track?.('mp_tool',{tool:'planner'})}}>📋 Squad planner</button></div>
+    <div className="mp-tools"><button type="button" onClick={()=>{setOpen('xi');window.track?.('mp_tool',{tool:'xi'})}}>⭐ My XI</button><button type="button" disabled={!brain} onClick={()=>{setOpen('plan');window.track?.('mp_tool',{tool:'planner'})}}>📋 Squad planner</button><button type="button" className="mp-toolchat" onClick={()=>dispatchEvent(new Event('psl12-chat'))}>💬 Chat</button></div>
     {open&&<div className="mp-sheet" role="dialog" aria-modal="true" aria-label={open==='xi'?'My XI':'Squad planner'}>
       <header><b>{open==='xi'?'My XI':'Squad planner'}</b><button type="button" onClick={()=>setOpen('')}>{s.phase==='auction'?'Back to auction':'Close'}</button></header>
       {s.phase==='auction'&&l&&<p className="mp-sheet-lot" aria-live="polite">On the block: <b>{l.n}</b> · {money(l.bid||l.base)}{l.who!=null&&` · ${l.who===mine?'you lead':T[l.who][0]}`}</p>}

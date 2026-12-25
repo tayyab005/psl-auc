@@ -279,6 +279,11 @@ function Chat({s,T,send}){
   const last=s.chat.at(-1)?.id||0,[read,setRead]=useState(last),unread=open?0:s.chat.filter(c=>c.id>read&&c.pid!==s.you.pid).length;
   useEffect(()=>{if(list.current)list.current.scrollTop=list.current.scrollHeight;if(open)setRead(last)},[last,open]);
   const say=t=>{if(t.trim())send({t:'chat',text:t})};
+  useEffect(()=>{
+    const toggle=()=>setOpen(o=>!o),place=()=>{const n=document.querySelector('.mp-stage'),b=n?.getBoundingClientRect();document.body.classList.toggle('mp-past',!!b&&b.bottom<(document.querySelector('.pro-nav')?.offsetHeight||60)+200)};
+    addEventListener('psl12-chat',toggle);addEventListener('scroll',place,{passive:true});place();
+    return()=>{removeEventListener('psl12-chat',toggle);removeEventListener('scroll',place);document.body.classList.remove('mp-past')};
+  },[]);
   return <><button type="button" className="mp-chatbtn" aria-expanded={open} onClick={()=>setOpen(!open)}>💬 {open?'Close':'Chat'}{unread>0&&<em>{unread}</em>}</button>
   <section className={`mp-chatbox${open?' open':''}`}><h2 className="sec">Room chat</h2>
     <div className="mp-chat" ref={list} aria-live="polite">{s.chat.map(c=><p key={c.id}><b style={{color:c.team!=null?T[c.team][1]:'#94A3B8'}}>{c.name}</b> {c.text}</p>)}{!s.chat.length&&<p className="muted">Say hello. Be kind: the host can mute or remove players.</p>}</div>

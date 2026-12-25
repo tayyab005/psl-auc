@@ -26,7 +26,7 @@ function speak(lines){
 }
 async function say(lines){
   // mid-sentence when the next bid lands: call just the figure instead of cutting each other off
-  if(ctx&&endsAt-ctx.currentTime>.35)lines=lines.map(l=>l.brief||l);
+  if(ctx&&endsAt-ctx.currentTime>1.1)lines=lines.map(l=>l.brief||l);
   if(!on||!lines.length||document.hidden||window.proSound?.on===false)return;
   const mine=++turn;synth?.cancel();wake(); // never fall behind: only the newest news waits its turn
   const mineLines=lines;
