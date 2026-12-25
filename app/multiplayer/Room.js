@@ -13,7 +13,7 @@ const REACTIONS=['👏 Great buy','😱 Too much!','🔥🔥','Mine! 💪','😂
 const img=r=><img src={`/icons/${ICON[r]||'unknown'}.svg`} alt={ROLE[r]||ROLE['?']}/>;
 
 export default function Room({teams}){
-  const [code,setCode]=useState(null),[name,setName]=useState(''),[joined,setJoined]=useState(false),[s,setS]=useState(null),[error,setError]=useState(''),[online,setOnline]=useState(false),[busy,setBusy]=useState(false);
+  const [mineHeld,setHeld]=useState([]),[code,setCode]=useState(null),[name,setName]=useState(''),[joined,setJoined]=useState(false),[s,setS]=useState(null),[error,setError]=useState(''),[online,setOnline]=useState(false),[busy,setBusy]=useState(false);
   const ws=useRef(null),voice=useRef(null),seen=useRef(0),bidders=useRef(new Set()),ends=useRef(0),nameRef=useRef('');
   const [sound,setSound]=useState(true),soundRef=useRef(true),[left,setLeft]=useState(0),called=useRef('');
   const T=teams.map(t=>[t[0],t[1]]);
@@ -52,7 +52,7 @@ export default function Room({teams}){
       w.onmessage=e=>{if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
         if(m.t==='state'){ends.current=Date.now()+m.s.left;if(first){first=false;seen.current=m.s.events.at(-1)?.id||0}commentary(m.s);setS(m.s)}
         else if(m.t==='error')setError(m.error);
-        else{stop=true;setError(m.t==='gone'?'This room has closed. Make a new one.':m.error);setJoined(false);setS(null);if(m.t==='gone'){setCode(null);history.replaceState(null,'','/multiplayer')}}};
+        else{stop=true;if(m.mine)setHeld(m.mine);setError(m.t==='gone'?'This room has closed. Make a new one.':m.error);setJoined(false);setS(null);if(m.t==='gone'){setCode(null);history.replaceState(null,'','/multiplayer')}}};
       w.onclose=()=>{clearInterval(ping);setOnline(false);if(stop)return;
         if(++tries>8){setError('The connection was lost. Check your internet and join again.');setJoined(false);return}
         timer=setTimeout(open,Math.min(8000,500*2**tries))};
@@ -81,7 +81,7 @@ export default function Room({teams}){
     if(other&&!confirm(`You are still in room ${other.code}. Join ${c} as well? The computer bids for you in a room you are not looking at.`))return;
     window.track?.('mp_join');store.set('psl12-mp-name',n);nameRef.current=n;voice.current.wake();setError('');setCode(c);history.replaceState(null,'',`/multiplayer?room=${c}`);setJoined(true)};
   const create=async()=>{if(!name.trim())return setError('Type your name first.');setBusy(true);voice.current.wake();
-    try{const r=await fetch('/api/mp/create',{method:'POST'}),d=await r.json();if(!r.ok||!d.code)setError(d.error||'Could not make a room.');else{window.track?.('mp_create');join(d.code)}}
+    try{const r=await fetch('/api/mp/create',{method:'POST',body:JSON.stringify({token:token()})}),d=await r.json();if(!r.ok||!d.code){setError(d.error||'Could not make a room.');if(d.mine)setHeld(d.mine)}else{window.track?.('mp_create');join(d.code)}}
     catch(e){setError('Multiplayer is not available on this address.')}setBusy(false)};
   const quit=()=>{if(s?.phase==='lobby'||s?.phase==='done')forgetRoom(code);send({t:'quit'});ws.current?.close();setJoined(false);setS(null);setCode(null);history.replaceState(null,'','/multiplayer')};
   const invite=async()=>{const url=`${location.origin}/multiplayer?room=${code}`;
@@ -100,9 +100,9 @@ export default function Room({teams}){
           <form className="mp-join" onSubmit={e=>{e.preventDefault();const c=e.target.code.value.trim().toUpperCase();if(c.length!==5)return setError('A room code has 5 letters.');join(c)}}><input name="code" maxLength={5} placeholder="Room code" aria-label="Room code" autoCapitalize="characters" autoComplete="off"/><button type="submit">Join</button></form></>}
       <p className="mp-error" role="alert">{error}</p>
     </div>
-    <Mine current={code} join={join}/>
+    <Mine current={code} join={join} held={mineHeld}/>
     <HowToWin/>
-    <p className="muted">Chat is shared with everyone in your room and is deleted with the room. Be kind. Prefer to play alone? <a href="/auction-room">Open the single player auction →</a></p>
+    <p className="muted">You can be in 2 rooms at a time. Chat is shared with everyone in your room and is deleted with the room. Be kind. Prefer to play alone? <a href="/auction-room">Open the single player auction →</a></p>
   </div>;
 
   const you=s.you,mine=you.team,host=s.host===you.pid,playerOf=i=>s.players.find(p=>p.team===i),secs=Math.ceil(left/1000);
@@ -133,12 +133,17 @@ function HowToWin(){
     <li><b>Value (10):</b> buy below what a player was paid last time.</li></ul></details>;
 }
 /* rooms this device has been in that are still open */
-function Mine({current,join}){
+function Mine({current,join,held}){
   const [list,setList]=useState([]);
-  useEffect(()=>{(async()=>{const keep=[];for(const r of rooms()){try{const x=await fetch(`/api/mp/room/${r.code}`);if(x.status===404){forgetRoom(r.code);continue}}catch(e){}keep.push(r)}setList(keep)})()},[]);
-  const shown=list.filter(r=>r.code!==current);
+  useEffect(()=>{(async()=>{const keep=[];for(const r of rooms()){try{const x=await fetch(`/api/mp/room/${r.code}`);if(x.status===404){forgetRoom(r.code);continue}}catch(e){}keep.push(r)}setList(keep)})()},[held]);
+  // rooms the server says you hold, even if this page had not listed them
+  const all=[...list,...held.filter(c=>!list.some(r=>r.code===c)).map(code=>({code,phase:'lobby'}))];
+  const shown=all.filter(r=>r.code!==current);
+  const leave=async c=>{if(!confirm(`Leave room ${c}? You give up your team there.`))return;
+    try{await fetch('/api/mp/leave',{method:'POST',body:JSON.stringify({code:c,token:token()})})}catch(e){return}
+    forgetRoom(c);setList(l=>l.filter(r=>r.code!==c));const i=held.indexOf(c);if(i>=0)held.splice(i,1)};
   if(!shown.length)return null;
-  return <div className="mp-mine"><b>Your rooms</b>{shown.map(r=><button key={r.code} type="button" onClick={()=>join(r.code)}>{r.code} · {r.phase==='lobby'?(r.startAt>Date.now()?`starts ${new Date(r.startAt).toLocaleString([],{weekday:'short',hour:'2-digit',minute:'2-digit'})}`:'waiting'):r.phase==='done'?'results':'auction running'} · Rejoin</button>)}</div>;
+  return <div className="mp-mine"><b>Your rooms</b>{shown.map(r=><span key={r.code} className="mp-room"><button type="button" onClick={()=>join(r.code)}>{r.code} · {r.phase==='lobby'?(r.startAt>Date.now()?`starts ${new Date(r.startAt).toLocaleString([],{weekday:'short',hour:'2-digit',minute:'2-digit'})}`:'waiting'):r.phase==='done'?'results':'auction running'} · Rejoin</button><button type="button" aria-label={`Leave room ${r.code}`} onClick={()=>leave(r.code)}>Leave</button></span>)}</div>;
 }
 /* a calendar file, so a phone reminds you */
 function remind(at,code){
