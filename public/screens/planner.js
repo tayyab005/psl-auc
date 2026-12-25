@@ -7,8 +7,8 @@ const shape=p=>({n:p.n,o:!!p.o,r:rl(p),p:p.p,how:p.how,base:base(p.p)});
 function context(){
   const live=!!(teams&&teams[me]&&stage!=='pick'&&stage!=='setup');
   const squad=live?teams[me].sq.map(shape):[...ds.map(dsObj),...ret.map(n=>({...find(n),how:'Retained',p:rp(find(n))}))].map(shape);
-  const purse=live?teams[me].purse:4500-ret.reduce((a,n)=>a+rp(find(n)),0);
-  const spent=live?teams[me].cap-teams[me].purse:squad.filter(p=>p.how==='Retained').reduce((a,p)=>a+p.p,0)+(ds.length?550:0);
+  const purse=live?teams[me].purse:openPurse(me,ds)-ret.reduce((a,n)=>a+rp(find(n)),0);
+  const spent=live?teams[me].cap-teams[me].purse:squad.filter(p=>p.how==='Retained').reduce((a,p)=>a+p.p,0)+dsFee(me,ds);
   const signed=new Set([...ds.map(x=>x.split(':')[0]),...D.flatMap((d,i)=>i===me?[]:d.map(x=>x.split(':')[0]))]);
   const everyone=[...P.map(shape),...ds.map(dsObj).filter(p=>!find(p.n)).map(shape)];
   const pool=live?[...(lot?[lot]:[]),...queue,...(round===1?unsold:[])].map(shape):P.filter(p=>!signed.has(p.n)&&!squad.some(s=>s.n===p.n)).map(shape);

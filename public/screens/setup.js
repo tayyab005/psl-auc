@@ -33,7 +33,7 @@ function build(){
   pre.dataset.s4=1;
   if(lastMe!==me){tab='retain';lastMe=me}
   const team=T[me],mine=view===me;
-  const left=4500-ret.reduce((sum,n)=>sum+rp(find(n)),0);
+  const left=openPurse(me,ds)-ret.reduce((sum,n)=>sum+rp(find(n)),0);
   document.body.classList.toggle('s4-rival-view',!mine);
 
   const head=el(`<header class="s4-head" style="--team:${team[1]}"><img src="/home/${slug(team[0])}.svg" alt=""><div><small>Your franchise</small><h2>${team[0]}</h2></div><nav></nav></header>`);

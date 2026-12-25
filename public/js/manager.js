@@ -84,7 +84,8 @@ function plan(key,sq,purse,spent,pool){
     const pick=fits.filter(p=>!wantOs||p.o).sort((a,b)=>st.score(b)-st.score(a))[0];
     if(!pick)return;
     if(big)stars--;
-    const max=round(Math.max(pick.base||base(pick.p),Math.min(S.worth(pick)*1.2,cap)));
+    // rounding must not take the plan past the money left
+    const max=Math.max(pick.base||base(pick.p),Math.min(round(Math.min(S.worth(pick)*1.2,cap)),left-(rest-1)*60));
     targets.push({n:pick.n,max});have.push(pick);left-=max;
   });
   return targets;

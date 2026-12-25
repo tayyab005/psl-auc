@@ -32,14 +32,14 @@ export default function Planner({players,teams,topBuys}){
       const index=teams.indexOf(team),everyone=players.map(p=>shape(p));
       if(src==='auction'){
         const squad=auction.squad.map(p=>({...p,base:base(p.p)})),mine=new Set(squad.map(p=>p.n));
-        return{key:'auction-'+index,squad,purse:auction.purse,spent:squad.reduce((a,p)=>a+(p.how==='Direct'?0:p.p),0)+(squad.some(p=>p.how==='Direct')?550:0),everyone,pool:everyone.filter(p=>!mine.has(p.n)),status:n=>({state:mine.has(n)?'mine':'open'}),keep:null};
+        return{key:'auction-'+index,squad,purse:auction.purse,spent:auction.spent,everyone,pool:everyone.filter(p=>!mine.has(p.n)),status:n=>({state:mine.has(n)?'mine':'open'}),keep:null};
       }
       const signedAll=new Set(teams.flatMap(t=>t.direct.map(d=>d.name))),direct=team.direct.map(d=>d.name);
       const options=players.filter(p=>p.team===team.name&&!signedAll.has(p.n)).sort((a,b)=>b.p-a.p).map(p=>shape(p));
       const picked=(keeps.current[src]??retainedBy(src).map(p=>p.name)).filter(n=>options.some(o=>o.n===n));
       const kept=picked.map(n=>shape(by(n),{how:'Retained'})),signed=team.direct.map(d=>shape(by(d.name),{p:d.price,how:'Direct'}));
       const squad=[...signed,...kept],cost=kept.reduce((a,p)=>a+p.p,0),mine=new Set(squad.map(p=>p.n));
-      return{key:'auction-'+index,squad,purse:4500-cost,spent:cost+(direct.length?550:0),everyone,pool:everyone.filter(p=>!mine.has(p.n)&&!signedAll.has(p.n)),
+      return{key:'auction-'+index,squad,purse:(team.fee?5050-team.fee:4500)-cost,spent:cost+team.fee,everyone,pool:everyone.filter(p=>!mine.has(p.n)&&!signedAll.has(p.n)),
         status:n=>mine.has(n)?{state:'mine'}:signedAll.has(n)?{state:'gone',to:'another team'}:{state:'open'},
         keep:{options,picked,direct,top:topBuys[index]||[],toggle:n=>{const now=context().keep.picked;keeps.current[src]=now.includes(n)?now.filter(x=>x!==n):now.length<4&&direct.length+now.length<7?[...now,n]:now;try{localStorage.setItem(KEY,JSON.stringify({last:src,keeps:keeps.current}))}catch(e){}}}};
     };

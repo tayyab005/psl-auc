@@ -7,7 +7,7 @@ players:P.map(p=>({Player:p.n,Country:'',Role:({B:'Batter',K:'Wicketkeeper',A:'A
 require('fs').writeFileSync('data/players.json',JSON.stringify(out,null,1));console.log(out.players.length,'players');
 // the same data for multiplayer, so it plays by the figures and lists of the auction page
 const mp=eval(h.split('<script>')[1].split('</script>')[0]+`
-({teams:T,direct:D,kept:KEPT,roles:X,pre:PRE,stars:Object.keys(ST),players:P})`);
+({teams:T,direct:D,kept:KEPT,first:FIRST,roles:X,pre:PRE,stars:Object.keys(ST),players:P})`);
 require('fs').writeFileSync('data/mp.json',JSON.stringify(mp)+'\n');
 // what each player is worth for scoring: last season's fee (or the signing fee), and whether 2026 figures are listed
 const worth={};for(const p of mp.players)worth[p.n]=[p.p,mp.stars.includes(p.n)?1:0];

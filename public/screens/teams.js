@@ -5,7 +5,7 @@ let browse=false;
 const slug=n=>n.toLowerCase().replace(/ /g,'-');
 function card(i){const name=T[i][0],direct=D[i].slice(0,3).map(x=>x.split(':')[0]),top=P.filter(p=>p.old===i).sort((a,b)=>b.p-a.p).slice(0,3);
  return `<article class="s3-card" style="--team:${T[i][1]}"><img src="/home/${slug(name)}.svg" alt=""><h3>${name}</h3>
- <div class="s3-stats"><span><b>Rs 45 cr</b><small>purse</small></span><span><b>${direct.length}/3</b><small>direct signings</small></span></div>
+ <div class="s3-stats"><span><b>${$(openPurse(i,D[i]))}</b><small>purse</small></span><span><b>${direct.length}/3</b><small>direct signings</small></span></div>
  <h4>Direct signings</h4><p>${direct.join(' · ')||'None yet'}</p>
  <h4>Biggest fees last season</h4><ul>${top.map(p=>`<li><span>${p.n}</span><b>${$(p.p)}</b></li>`).join('')}</ul>
  <button type="button" class="s3-play" data-team="${i}">Play as ${name.split(' ')[0]}</button></article>`}

@@ -69,6 +69,10 @@
     {
      "name": "Jake Fraser-McGurk",
      "price": 550
+    },
+    {
+     "name": "Steve Smith",
+     "price": 1960
     }
    ]
   },

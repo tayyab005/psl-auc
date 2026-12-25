@@ -180,7 +180,7 @@ function Retain({s,T,send,host,mine,secs,brain}){
   const advice=brain&&s.coach?window.PSLManager.retention(r.options.map(p=>({...p,r:p.role||'?'})),r.direct,r.top):null;
   return <section>
     <h2 className="sec">Retain your players · {s.paused?'paused':`${secs}s`}</h2>
-    <p className="muted">Keep up to 4 from 2026. Already signed directly: {r.direct.join(', ')||'none'}. Chosen: {sel.length}/4, {money(cost||0)}.</p>
+    <p className="muted">Keep up to 4 from 2026. Already signed directly: {r.direct.join(', ')||'none'}. Chosen: {sel.length}/4, {money(cost||0)}. Purse for the auction: {money(r.purse-cost)}.</p>
     {advice?.names.length>0&&<p className="mp-coach">🧢 I would keep <b>{advice.names.join(', ')}</b>. <button type="button" onClick={()=>setPick(advice.names)}>Use this</button></p>}
     <div className="xi-bench">{r.options.map(p=><button key={p.n} type="button" aria-pressed={sel.includes(p.n)} onClick={()=>setPick(sel.includes(p.n)?sel.filter(n=>n!==p.n):sel.length<4?[...sel,p.n]:sel)}>{img(p.role)}<span>{p.n}{p.o&&' ✈'}<small>{ROLE[p.role]||ROLE['?']} · {money(p.p)}</small></span><b aria-hidden="true">{sel.includes(p.n)?'✓':'+'}</b></button>)}</div>
     <div className="xi-actions mp-sticky"><button type="button" className="xi-go" disabled={done} onClick={()=>{send({t:'retain',names:sel});setPick(null)}}>{done?'Confirmed. Waiting for others…':'Confirm retentions'}</button>{host&&<button type="button" onClick={()=>send({t:'start'})}>Start now</button>}</div>

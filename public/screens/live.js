@@ -89,7 +89,7 @@ function statsBox(){
   return el(`<section class="s5-stats">
     <h3>Your auction</h3>
     <div class="s5-tiles">
-      ${tile('Purse left',$(mine.purse),mine.cap>4500?$(mine.cap)+' cap, 5.5 cr held for signings':'of '+$(mine.cap))}
+      ${tile('Purse left',$(mine.purse),mine.cap>4500?$(mine.cap)+' cap, first signing paid':'of '+$(mine.cap))}
       ${tile('Max next bid',max>0?$(max):'-','keeps room for 16',max<=0?'bad':'')}
       ${tile('Squad',n+' / 20',n<16?(16-n)+' more to reach 16':'minimum met')}
       ${tile('Local',n-os,'Pakistani players')}

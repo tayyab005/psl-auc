@@ -59,9 +59,16 @@ const S=[
 "Abrar Ahmed:700,Usman Tariq:560,Hassan Nawaz:392,Shamyl Hussain:84,Alzarri Joseph*:560,Rilee Rossouw*:550,Khawaja Nafay:650,Jahandad Khan:250,Tom Curran*:420,Ben McDermott*:110,Saud Shakeel:65,Wasim Akram Jr:62,Khan Zaib:60,Bismillah Khan:60,Saqib Khan:60,Brett Hampton*:60,Sam Harper*:60,Bevon Jacobs*:60,Ahmed Daniyal:224",
 "Saim Ayub:1260,Usman Khan:462,Akif Javed:196,Marnus Labuschagne*:588,Mohammad Ali:215,Kusal Perera*:310,Irfan Khan Niazi:290,Riley Meredith*:420,Hassan Khan:185,Ottniel Baartman*:110,Shayan Jahangir*:60,Sharjeel Khan:60,Hammad Azam:60,Hunain Shah:60,Asif Mehmood:60,Rizwan Mehmood:60,Saad Ali:60,Tayyab Arif:60",
 "Mohammad Rizwan:560,Sam Billings*:308,Zaman Khan:112,Yasir Khan:60,Naseem Shah:865,Daryl Mitchell*:805,Mohammad Amir:540,Asif Afridi:240,Rishad Hossain*:110,Laurie Evans*:110,Amad Butt:80,Abdullah Fazal:67.5,Kamran Ghulam:65,Dian Forrester*:60,Fawad Ali:60,Amir Khan:60,Shahzaib Khan:60,Saad Masood:84"];
-const D=[["Matt Henry:707","Jonny Bairstow:830","Mark Chapman:700"],["Adil Rashid:620","Pathum Nissanka:550","Liam Livingstone:550"],["Kamindu Mendis:638","Sikandar Raza:280","Daryl Mitchell:1381"],["Lance Morris:550","Jake Fraser-McGurk:550"],["Aaron Hardie:700","Kusal Mendis:420","Michael Bracewell:420"],["Lockie Ferguson:763","Wanindu Hasaranga:994","Will Sutherland:550"],["Mitchell Marsh:773"],["Matthew Short:915","Riley Meredith:420","David Warner:1120"]];
+const D=[["Matt Henry:707","Jonny Bairstow:830","Mark Chapman:700"],["Adil Rashid:620","Pathum Nissanka:550","Liam Livingstone:550"],["Kamindu Mendis:638","Sikandar Raza:280","Daryl Mitchell:1381"],["Lance Morris:550","Jake Fraser-McGurk:550","Steve Smith:1960"],["Aaron Hardie:700","Kusal Mendis:420","Michael Bracewell:420"],["Lockie Ferguson:763","Wanindu Hasaranga:994","Will Sutherland:550"],["Mitchell Marsh:773"],["Matthew Short:915","Riley Meredith:420","David Warner:1120"]];
 // retentions each franchise has announced so far, in team order; keep in step with data/tracker.json
-const KEPT=[[],[],[],['Sahibzada Farhan','Ashton Turner','Arafat Minhas','Steve Smith'],[],[],[],[]];
+const KEPT=[[],['Hassan Ali'],[],['Sahibzada Farhan','Ashton Turner','Arafat Minhas'],[],[],[],[]];
+// each team's first direct signing, the only one paid from its purse. Hyderabad signed none in the first
+// window, so their later signing costs them nothing and their purse stays at Rs 45 crore
+const FIRST=['Matt Henry','Adil Rashid','Kamindu Mendis','Lance Morris','Aaron Hardie','Lockie Ferguson',null,'Matthew Short'];
+// the fee to take from Rs 50.5 crore; 0 means no first signing, so the purse is Rs 45 crore.
+// If you remove your announced first signing, the one now at the top of your list takes its place
+const dsFee=(i,d)=>{if(!FIRST[i])return 0;const x=d.find(v=>v.startsWith(FIRST[i]+':'))||(i==me?d[0]:null);return x?+x.split(':')[1]:0};
+const purseCap=(i,d)=>dsFee(i,d)?5050:4500, openPurse=(i,d)=>purseCap(i,d)-dsFee(i,d);
 // a computer team always keeps what it announced; any places left are filled as before
 const withTold=(i,list,claimed)=>{const told=KEPT[i].filter(n=>!claimed||!claimed.has(n));return told.length?[...told,...list.filter(n=>!told.includes(n))].slice(0,Math.max(told.length,list.length)):list};
 const P=S.flatMap((s,t)=>s.split(',').map(x=>{let[n,p]=x.split(':');return{n:n.replace('*',''),o:n.includes('*'),p:+p,old:t}}));
@@ -93,8 +100,8 @@ function start(){
   let d=i==me?ds:D[i].filter(x=>!taken.has(x.split(':')[0])),keep=ret;
   if(i!=me&&man[i])keep=man[i].filter(n=>!taken.has(n));else if(i!=me){const dn=d.map(x=>x.split(':')[0]);let k=2+(Math.random()*3|0),sum=0;keep=P.filter(p=>p.old==i&&!claimed.has(p.n)).sort((a,b)=>b.p-a.p).filter((p,j,l)=>d.length<3||p!=l.find(isTop)).filter(p=>k>0&&sum+p.p<=2200&&(sum+=p.p,k--,1)).map(p=>p.n);keep=withTold(i,keep,claimed)}
   const sq=[...d.map(dsObj),...keep.map(n=>({...find(n),how:'Retained',p:rp(find(n))}))];
-  const purse=(d.length?5050-550:4500)-sq.filter(p=>p.how=='Retained').reduce((a,p)=>a+p.p,0);
-  return{sq,purse,cap:d.length?5050:4500,want:16+(Math.random()*4|0)}});
+  const purse=openPurse(i,d)-sq.filter(p=>p.how=='Retained').reduce((a,p)=>a+p.p,0);
+  return{sq,purse,cap:purseCap(i,d),want:16+(Math.random()*4|0)}});
  const used=new Set(teams.flatMap(t=>t.sq.map(p=>p.n)));
  queue=P.filter(p=>!used.has(p.n)).map(p=>({...p,r:Math.random()})).sort((a,b)=>base(b.p)-base(a.p)||a.r-b.r);
  unsold=[];round=1;log='';sold=[];stage='auction';next();draw()}
@@ -156,7 +163,7 @@ function pbi(r,v){plan['$'+r]=Math.max(0,Math.round((+v||0)*100));draw()}
 function planner(){
 if(me==null)return '';
 const sq=teams&&teams[me]?teams[me].sq:[...ds.map(dsObj),...ret.map(n=>({...find(n),how:'Retained',p:rp(find(n))}))],
-purse=teams&&teams[me]?teams[me].purse:4500-ret.reduce((a,n)=>a+rp(find(n)),0),
+purse=teams&&teams[me]?teams[me].purse:openPurse(me,ds)-ret.reduce((a,n)=>a+rp(find(n)),0),
 rl=p=>p.role||X[p.n],has=(r,o)=>sq.filter(p=>rl(p)==r&&!!p.o==o),oth=sq.filter(p=>!'BKAFS'.includes(rl(p)||'-'));
 let ql=0,qo=0,tb=0;
 const st=(k,q,n)=>`<td><div class="row"><button onclick="pq('${k}',-1)" aria-label="Fewer">−</button><b>${n}/${q}</b><button onclick="pq('${k}',1)" aria-label="More">+</button></div></td>`;
