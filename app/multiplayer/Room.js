@@ -7,6 +7,7 @@ import {loadScripts,PLANNER_SCRIPTS} from '../../lib/load';
 import Stage from './Stage';
 import Roster from './Roster';
 import Tools from './Tools';
+import ask from '../../public/js/ask.js';
 import {addResult,rooms,rememberRoom,forgetRoom,deviceToken} from '../../lib/history';
 import {lineFor,makeVoice} from '../../lib/mp/voice';
 
@@ -105,13 +106,11 @@ export default function Room({teams,players}){
   },[s]);
 
   // a buzz when somebody takes the bid off you
-  const held=useRef(false);
-  useEffect(()=>{if(!s?.lot||s.you?.team==null)return;const mine=s.lot.who===s.you.team;if(held.current&&!mine&&!s.lot.over)navigator.vibrate?.(120);held.current=mine&&!s.lot.over},[s]);
   useEffect(()=>{if(!error)return;const t=setTimeout(()=>setError(''),6000);return()=>clearTimeout(t)},[error]);
 
-  const join=c=>{const n=name.trim().slice(0,16);if(!n)return setError('Type your name first.');
+  const join=async c=>{const n=name.trim().slice(0,16);if(!n)return setError('Type your name first.');
     const other=rooms().find(r=>r.code!==c&&r.phase!=='done');
-    if(other&&!confirm(`You are still in room ${other.code}. Join ${c} as well? The computer bids for you in a room you are not looking at.`))return;
+    if(other&&!await ask('The computer bids for you in a room you are not looking at.',{title:`You are still in room ${other.code}. Join ${c} too?`,yes:'Join'}))return;
     window.track?.('mp_join');store.set('psl12-mp-name',n);nameRef.current=n;voice.current.wake();setError('');setCode(c);history.replaceState(null,'',`/multiplayer?room=${c}`);setJoined(true)};
   const create=async()=>{if(!name.trim())return setError('Type your name first.');setBusy(true);voice.current.wake();
     try{const r=await fetch('/api/mp/create',{method:'POST',body:JSON.stringify({token:deviceToken()})}),d=await r.json();if(!r.ok||!d.code){setError(d.error||'Could not make a room.');if(d.mine)setHeld(d.mine)}else{window.track?.('mp_create');join(d.code)}}
@@ -174,7 +173,7 @@ function Mine({current,join,held}){
   // rooms the server says you hold, even if this page had not listed them
   const all=[...list,...held.filter(c=>!list.some(r=>r.code===c)).map(code=>({code,phase:'lobby'}))];
   const shown=all.filter(r=>r.code!==current);
-  const leave=async c=>{if(!confirm(`Leave room ${c}? You give up your team there.`))return;
+  const leave=async c=>{if(!await ask('You give up your team there.',{title:`Leave room ${c}?`,yes:'Leave'}))return;
     try{await fetch('/api/mp/leave',{method:'POST',body:JSON.stringify({code:c,token:deviceToken()})})}catch(e){return}
     forgetRoom(c);setList(l=>l.filter(r=>r.code!==c));const i=held.indexOf(c);if(i>=0)held.splice(i,1)};
   if(!shown.length)return null;
@@ -262,16 +261,16 @@ function HostBar({s,send}){
   return <div className="mp-host"><b>Host</b>
     <button type="button" onClick={()=>send({t:s.paused?'resume':'pause'})}>{s.paused?'▶ Resume':'⏸ Pause'}</button>
     {s.phase==='auction'&&<><button type="button" onClick={()=>send({t:'skip'})}>Settle this player</button>
-      <button type="button" onClick={()=>confirm('Skip this set for everyone? Computer teams will buy it and no person gets any of these players.')&&send({t:'skipset'})}>Skip set</button>
+      <button type="button" onClick={async()=>await ask('Computer teams will buy it and no person gets any of these players.',{title:'Skip this set for everyone?',yes:'Skip set'})&&send({t:'skipset'})}>Skip set</button>
       <label>Timer <select value={s.timer} onChange={e=>send({t:'timer',s:+e.target.value})}>{[10,15,20,30].map(n=><option key={n} value={n}>{n}s</option>)}</select></label></>}
-    <button type="button" onClick={()=>confirm('Finish the whole auction now with computer bids?')&&send({t:'auto'})}>Auto-finish</button>
+    <button type="button" onClick={async()=>await ask('The computer bids for every remaining player.',{title:'Finish the whole auction now?',yes:'Finish it'})&&send({t:'auto'})}>Auto-finish</button>
   </div>;
 }
 
 function People({s,T,send,host}){
   return <section><h2 className="sec">In the room ({s.players.length}/8)</h2>
     <ul className="mp-people">{s.players.map(p=><li key={p.pid} style={{'--c':p.team!=null?T[p.team][1]:'#64748b'}}><i className={p.online?'on':''}/><span>{p.name}{p.pid===s.host&&' ★'}{p.pid===s.you.pid&&' (you)'}<small>{p.team!=null?T[p.team][0]:'Watching'}{!p.online&&' · away'}{s.phase==='retain'&&p.ready&&' · ready'}</small></span>
-      {host&&p.pid!==s.you.pid&&<><button type="button" onClick={()=>send({t:'mute',pid:p.pid})}>{p.muted?'Unmute':'Mute'}</button><button type="button" onClick={()=>confirm(`Remove ${p.name} from the room?`)&&send({t:'kick',pid:p.pid})}>Remove</button></>}</li>)}</ul></section>;
+      {host&&p.pid!==s.you.pid&&<><button type="button" onClick={()=>send({t:'mute',pid:p.pid})}>{p.muted?'Unmute':'Mute'}</button><button type="button" onClick={async()=>await ask('They cannot join this room again.',{title:`Remove ${p.name} from the room?`,yes:'Remove'})&&send({t:'kick',pid:p.pid})}>Remove</button></>}</li>)}</ul></section>;
 }
 
 function Chat({s,T,send}){

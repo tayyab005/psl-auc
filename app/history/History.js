@@ -2,6 +2,7 @@
 import {useState,useEffect} from 'react';
 import {crest} from '../../components/cards';
 import {results,rooms,forgetRoom,importCode,moveLink,readMove,applyMove} from '../../lib/history';
+import ask from '../../public/js/ask.js';
 const MODE={full:'Full',quick:'Quick',daily:'Daily',multi:'Multiplayer'};
 const BADGES=[
   ['First hammer','Finish an auction',l=>l.length>=1],
@@ -18,8 +19,8 @@ export default function History({teams}){
   const refresh=()=>{setList(results());
     (async()=>{const keep=[];for(const r of rooms()){try{const x=await fetch(`/api/mp/room/${r.code}`);if(x.status===404){forgetRoom(r.code);continue}}catch(e){}keep.push(r)}setOpen(keep)})()};
   // moving here: ask first, because the link replaces who this device is
-  const move=link=>{const d=readMove(link);if(!d){setNote('That link or code is not valid.');return false}
-    if(!confirm('Move your PSL Fan Zone rooms and history to this device? Only continue if you made this link yourself.'))return true;
+  const move=async link=>{const d=readMove(link);if(!d){setNote('That link or code is not valid.');return false}
+    if(!await ask('Only continue if you made this link yourself.',{title:'Move your rooms and history here?',yes:'Move them'}))return true;
     const got=applyMove(d);if(!got){setNote('This browser could not save it. Turn off private browsing and try again.');return true}
     setNote(`Done. ${got.rooms} room${got.rooms===1?'':'s'} and ${got.results} result${got.results===1?'':'s'} moved here.`);refresh();return true};
   useEffect(()=>{const link=location.hash.startsWith('#move=')?location.href:'';

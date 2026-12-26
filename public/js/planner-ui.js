@@ -43,14 +43,17 @@ function html(ctx){
        <ul data-found>${found(ctx,u,taken)}</ul></div>`);
   // how many of each the user wants, local and overseas apart, against what is already there
   const have=(r,o)=>ctx.squad.filter(p=>p.r===r&&!!p.o===o).length,key=(r,o)=>r+(o?'-o':'-l');
+  // targets not yet bought count as planned, unless they have gone to someone else
+  const planned=(r,o)=>plan.targets.filter(t=>{const p=by(t.n);return p&&p.r===r&&!!p.o===o&&!mine.has(t.n)&&ctx.status(t.n).state!=='gone'}).length;
   const total=o=>ROLES.reduce((a,r)=>a+(plan.want[key(r,o)]||0),0),wanted=total(false)+total(true);
   const cell=(r,o)=>{const w=plan.want[key(r,o)]||0,h=have(r,o),label=`${o?'overseas':'local'} ${M.NAME[r]}`;
-    return `<td class="${w&&h>=w?'met':''}"><span><button type="button" data-less-want="${key(r,o)}" aria-label="Want one fewer ${label}" ${w?'':'disabled'}>−</button><b>${w}</b><button type="button" data-more-want="${key(r,o)}" aria-label="Want one more ${label}">+</button></span><small>${w?`have ${h} of ${w}`:`have ${h}`}</small></td>`};
-  const short=ROLES.flatMap(r=>[false,true].map(o=>{const n=(plan.want[key(r,o)]||0)-have(r,o);return n>0?`${n} ${o?'overseas':'local'} ${M.NAME[r]}${n>1?'s':''}`:''})).filter(Boolean);
-  const mix=step('mix','How many of each do I want?',wanted?(short.length?`${short.length} still short`:'all filled ✓'):'set your numbers',
+    const pl=planned(r,o);
+    return `<td class="${w&&h+pl>=w?'met':''}"><span><button type="button" data-less-want="${key(r,o)}" aria-label="Want one fewer ${label}" ${w?'':'disabled'}>−</button><b>${w}</b><button type="button" data-more-want="${key(r,o)}" aria-label="Want one more ${label}">+</button></span><small>have ${h}</small>${pl?`<small class="pl-planned">planned ${pl}</small>`:''}</td>`};
+  const short=ROLES.flatMap(r=>[false,true].map(o=>{const n=(plan.want[key(r,o)]||0)-have(r,o)-planned(r,o);return n>0?`${n} ${o?'overseas':'local'} ${M.NAME[r]}${n>1?'s':''}`:''})).filter(Boolean);
+  const mix=step('mix','How many of each do I want?',wanted?(short.length?`${short.length} still short`:'all covered ✓'):'set your numbers',
     `<table class="pl-mix"><thead><tr><th></th><th scope="col">Local</th><th scope="col">Overseas ✈</th></tr></thead><tbody>${ROLES.map(r=>`<tr><th scope="row">${img(r)}<span>${M.NAME[r]}</span></th>${cell(r,false)}${cell(r,true)}</tr>`).join('')}</tbody>
       <tfoot><tr><th scope="row">Total</th><td>${total(false)}</td><td>${total(true)}</td></tr></tfoot></table>
-     ${wanted?`<p class="pl-tip">You want <b>${wanted}</b> players${short.length?`. Still to buy: ${short.join(', ')}.`:', and you have them all.'}</p>`:'<p class="pl-tip">Tap + to set how many local and overseas players you want in each role.</p>'}
+     ${wanted?`<p class="pl-tip">You want <b>${wanted}</b> player${wanted>1?'s':''}. ${short.length?`Still to find: ${short.join(', ')}.`:'All are bought or planned.'}</p>`:'<p class="pl-tip">Tap + to set how many local and overseas players you want in each role.</p>'}
      ${total(true)>7?'<p class="pl-warn">A squad can have 7 overseas players at most.</p>':''}${wanted>20?'<p class="pl-warn">A squad can have 20 players at most.</p>':''}`);
   const tips=step('track','Am I still on track?',mood[1],`<ul class="pl-tips">${M.tips(ctx.squad,ctx.purse,ctx.spent).map(t=>`<li>${t}</li>`).join('')}</ul>${over?`<p class="pl-warn">Your targets cost ${$(-sum.free)} more than your purse. Lower a top price or drop a target.</p>`:''}`);
   return `<header class="pl-head"><h3>Squad planner</h3><em class="${mood[0]}">${mood[1]}</em></header>

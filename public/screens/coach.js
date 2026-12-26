@@ -24,12 +24,16 @@ function paint(){
   if(btn.textContent!==label)btn.textContent=label;
   btn.className='co-btn'+(s.risk?' risk':a&&(!a.max||past)?' stop':a?' go':'');
   // during bidding it sits in the bidding bar, so it covers nothing
-  const row=document.querySelector('#pro-dock .gd-now');
-  const home=row&&row.getBoundingClientRect().height?row:document.body;
-  if(btn.parentNode!==home)home===row?row.querySelector('span').after(btn):home.append(btn);
+  // on the retention step it sits with "Choose for me", so it never lies over the list
+  const bar=document.querySelector('#pro-dock:not(.min) .gd-now'),card=document.querySelector('body.s4 .gd-keep');
+  const row=[bar,card].find(n=>n&&n.getBoundingClientRect().height);
+  // with the bid buttons closed it takes its place in the row with My XI and Bid
+  const closed=document.querySelector('#pro-dock.min:not([hidden])');
+  const home=row||closed||document.body;
+  if(btn.parentNode!==home){if(row&&row===bar)row.querySelector('span').after(btn);else if(!row&&closed)closed.prepend(btn);else home.append(btn)}
   // otherwise sit just above whatever bar is fixed at the bottom of the screen
   let h=0;for(const n of document.querySelectorAll('#pro-dock,.s4-dock,#ad-sticky')){const r=n.getBoundingClientRect();if(r.height&&r.top<innerHeight&&r.bottom>innerHeight-90)h=Math.max(h,innerHeight-r.top)}
-  btn.style.bottom=panel.style.bottom='';if(h){if(home!==row)btn.style.bottom=Math.round(h)+8+'px';panel.style.bottom=Math.round(h)+58+'px'}
+  btn.style.bottom=panel.style.bottom='';if(h){if(home===document.body)btn.style.bottom=Math.round(h)+8+'px';panel.style.bottom=Math.round(h)+58+'px'}
   if(panel.hidden)return;
   const tips=off?[]:M.tips(s.c.squad,s.c.purse,s.c.spent),sug=!s.live&&s.c.keep?M.retention(s.c.keep.options,s.c.keep.direct,s.c.keep.top):null;
   const html=`<header><b>🧢 Your manager</b><button type="button" data-x aria-label="Close">✕</button></header>
@@ -44,5 +48,6 @@ btn.addEventListener('click',()=>{panel.hidden=!panel.hidden;btn.setAttribute('a
 panel.addEventListener('click',e=>{if(e.target.closest('[data-x]')){panel.hidden=true;btn.setAttribute('aria-expanded','false')}
   else if(e.target.closest('[data-off]')){off=!off;try{localStorage.setItem(KEY,off?'off':'')}catch(x){}paint()}});
 new MutationObserver(()=>queueMicrotask(paint)).observe(app,{childList:true});
+addEventListener('click',()=>setTimeout(paint)); // closing or reopening the bid buttons moves it at once
 addEventListener('resize',paint);setInterval(paint,1000);paint();
 })();

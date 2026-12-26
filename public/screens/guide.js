@@ -26,7 +26,7 @@ function pick(){
 /* step 2: keeping players */
 function keep(){
   const step=app.querySelector('#s4-retain');if(!step||rc||app.querySelector('.gd-keep')||view!==me)return;
-  const card=el('<div class="gd-step gd-keep"><b>Step 2 of 3 · Keep some of last season’s players</b><p>Tick up to 4 to keep them, or none. The rest go into the auction. The − and + buttons change the price you pay to keep a player. Then press the green button at the bottom.</p></div>');
+  const card=el('<div class="gd-step gd-keep"><b>Step 2 of 3 · Keep some of last season’s players</b><ol><li>Tick up to 4 players to keep (or none).</li><li>Use − and + to change what you pay.</li><li>Press the green button below.</li></ol></div>');
   const use=el('<button type="button" class="gd-do">Choose for me</button>');
   use.addEventListener('click',()=>{const k=window.psl12Context?.().keep;if(!k)return;ret=M.retention(k.options,k.direct,k.top).names;rc=0;draw()});
   card.append(use,ask('What do these words mean?'));step.prepend(card);

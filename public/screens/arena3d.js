@@ -205,23 +205,21 @@ function seatTables(s){me=s.me;const order=[s.me,...s.teams.map((_,i)=>i).filter
 
 /* ---------- auctioneer, trophy, broadcast cameras ---------- */
 const rostrum=new T3.Group();rostrum.position.set(0,.9,-9.7);scene.add(rostrum);
-const lectern=new T3.CylinderGeometry(1.02,.8,1.2,4,1);lectern.rotateY(Math.PI/4);const lm=solid(add(lectern,wood,0,.6,0,rostrum));lm.scale.z=.55;
-box(1.66,.09,.9,black,0,1.25,0,rostrum);box(1.68,.03,.92,gold,0,1.31,0,rostrum);
+const lectern=new T3.CylinderGeometry(1.02,.8,1.2,4,1);lectern.rotateY(Math.PI/4);const lm=solid(add(lectern,wood,0,.6,0,rostrum));lm.scale.set(1.42,1,.55);
+box(2.34,.09,.9,black,0,1.25,0,rostrum);box(2.36,.03,.92,gold,0,1.31,0,rostrum);
 const plate=canvasTex(512,256,(g,W,H)=>{g.fillStyle='#04130c';g.fillRect(0,0,W,H);g.strokeStyle='#d6aa5a';g.lineWidth=12;g.strokeRect(9,9,W-18,H-18);g.textAlign='center';g.fillStyle='#fff';g.font=font(100,900);g.fillText('PSL 12',W/2,128);g.fillStyle='#22E584';g.font=font(40);g.fillText('AUCTIONEER',W/2,196)});
 add(new T3.PlaneGeometry(1,.5),show(plate),0,.72,.43,rostrum).rotation.x=.09;
-const gavel=new T3.Group();gavel.position.set(.42,1.5,.05);rostrum.add(gavel);
+const gavel=new T3.Group();gavel.position.set(-.02,1.5,.05);rostrum.add(gavel);
 cyl(.022,.022,.34,wood,0,0,-.1,gavel,10).rotation.x=Math.PI/2;solid(cyl(.085,.085,.26,wood,0,0,.08,gavel,20));
 [-.09,.09].forEach(y=>add(new T3.TorusGeometry(.088,.012,8,24),gold,0,y,.08,gavel).rotation.x=Math.PI/2);
 let auctioneer=null,second=null,talking={who:'',until:0};
 addEventListener('psl12-caller',e=>{talking={who:e.detail,until:performance.now()+1800};dirty=true});
-/* the second auctioneer has her own small lectern beside the first */
-const stand=new T3.Group();stand.position.set(-1.55,0,.12);rostrum.add(stand);
-box(.66,1.14,.42,wood,0,.57,0,stand);box(.76,.07,.52,black,0,1.18,0,stand);box(.78,.026,.54,gold,0,1.225,0,stand);
-limb(stand,[.2,1.23,.06],[.06,1.78,-.1],.012,silver);ball(.04,black,.05,1.82,-.11,stand,10);
-cast.ready(()=>{const who=figure('woman',stand,0,-.46,'stand',{height:1.95});second=twoPoses(who,'R','stand','gavel');second.set(0);dirty=true});
-cast.ready(()=>{const who=figure('suit-b',rostrum,0,-.5,'stand',{height:2.05});who.arms('L','gavel');auctioneer=twoPoses(who,'R','gavel','raise');auctioneer.set(0);dirty=true});
-cyl(.14,.16,.08,wood,.42,1.37,.02,rostrum,20);
-limb(rostrum,[-.5,1.34,.1],[-.2,1.86,-.06],.014,silver);ball(.045,black,-.19,1.9,-.06,rostrum,10);
+/* the second auctioneer stands to his right, at the same dais */
+cast.ready(()=>{const who=figure('woman',rostrum,.55,-.5,'stand',{height:1.95});second=twoPoses(who,'R','stand','gavel');second.set(0);dirty=true});
+cast.ready(()=>{const who=figure('suit-b',rostrum,-.5,-.5,'stand',{height:2.05});who.arms('L','gavel');auctioneer=twoPoses(who,'R','gavel','raise');auctioneer.set(0);dirty=true});
+cyl(.14,.16,.08,wood,-.02,1.37,.02,rostrum,20);
+limb(rostrum,[-.92,1.34,.1],[-.66,1.86,-.06],.014,silver);ball(.045,black,-.65,1.9,-.06,rostrum,10);
+limb(rostrum,[.94,1.34,.1],[.68,1.82,-.06],.014,silver);ball(.045,black,.67,1.86,-.06,rostrum,10); // her microphone
 const trophy=new T3.Group();trophy.position.set(-4.7,.9,-10);scene.add(trophy);
 solid(cyl(.55,.62,1.1,black,0,.55,0,trophy));cyl(.6,.6,.06,gold,0,1.12,0,trophy);
 const lathe=pts=>solid(add(new T3.LatheGeometry(pts.map(([x,y])=>new T3.Vector2(x,y)),48),silver,0,1.16,0,trophy));

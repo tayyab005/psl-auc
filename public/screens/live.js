@@ -196,7 +196,7 @@ let clockKey='',remain=BID_TIME,tickAt=Date.now();
 let held=typeof stage!=='undefined'&&stage==='auction'&&!!lot;
 function setPause(on){held=on;tickClock()}
 function reading(){
-  if(document.getElementById('tour'))return true;
+  if(document.getElementById('tour')||document.querySelector('.ask-back'))return true; // nothing moves while you decide
   if(panel||(typeof ask!=='undefined'&&ask))return true;
   if(stageEl?.querySelector('.s5-menu')?.hidden===false)return true; // nothing moves while you change a setting
   const xi=document.getElementById('pro-sheet');if(xi&&!xi.hidden)return true;
