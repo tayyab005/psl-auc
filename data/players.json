@@ -69,6 +69,10 @@
     {
      "name": "Jake Fraser-McGurk",
      "price": 550
+    },
+    {
+     "name": "Steve Smith",
+     "price": 1960
     }
    ]
   },
@@ -133,6 +137,10 @@
     {
      "name": "Riley Meredith",
      "price": 420
+    },
+    {
+     "name": "David Warner",
+     "price": 1120
     }
    ]
   }
@@ -181,17 +189,6 @@
    "LastPSLPrice": 700,
    "Team2026": "Islamabad United",
    "Overseas": "Yes"
-  },
-  {
-   "Player": "Mohammad Wasim Jr",
-   "Country": "",
-   "Role": "Fast bowler",
-   "BasePrice": 220,
-   "Category": "Diamond",
-   "Status": "Auction",
-   "LastPSLPrice": 410,
-   "Team2026": "Multan Sultans",
-   "Overseas": "No"
   },
   {
    "Player": "Andries Gous",
@@ -324,6 +321,17 @@
    "LastPSLPrice": 60,
    "Team2026": "Islamabad United",
    "Overseas": "Yes"
+  },
+  {
+   "Player": "Salman Mirza",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 392,
+   "Team2026": "Islamabad United",
+   "Overseas": "No"
   },
   {
    "Player": "Hassan Ali",
@@ -733,39 +741,6 @@
    "Overseas": "No"
   },
   {
-   "Player": "Salman Mirza",
-   "Country": "",
-   "Role": "Fast bowler",
-   "BasePrice": 220,
-   "Category": "Diamond",
-   "Status": "Auction",
-   "LastPSLPrice": 392,
-   "Team2026": "Islamabad United",
-   "Overseas": "No"
-  },
-  {
-   "Player": "Ahmed Daniyal",
-   "Country": "",
-   "Role": "Fast bowler",
-   "BasePrice": 220,
-   "Category": "Diamond",
-   "Status": "Auction",
-   "LastPSLPrice": 224,
-   "Team2026": "Quetta Gladiators",
-   "Overseas": "No"
-  },
-  {
-   "Player": "Saad Masood",
-   "Country": "",
-   "Role": "All-rounder",
-   "BasePrice": 60,
-   "Category": "Silver",
-   "Status": "Auction",
-   "LastPSLPrice": 84,
-   "Team2026": "Rawalpindiz",
-   "Overseas": "No"
-  },
-  {
    "Player": "Steve Smith",
    "Country": "",
    "Role": "Batter",
@@ -883,6 +858,39 @@
    "Category": "Silver",
    "Status": "Auction",
    "LastPSLPrice": 60,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Mohammad Wasim Jr",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 410,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Faisal Akram",
+   "Country": "",
+   "Role": "Spinner",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 125,
+   "Team2026": "Multan Sultans",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Arafat Minhas",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 110,
+   "Category": "Gold",
+   "Status": "Auction",
+   "LastPSLPrice": 110,
    "Team2026": "Multan Sultans",
    "Overseas": "No"
   },
@@ -1151,28 +1159,6 @@
    "Overseas": "No"
   },
   {
-   "Player": "Faisal Akram",
-   "Country": "",
-   "Role": "Spinner",
-   "BasePrice": 110,
-   "Category": "Gold",
-   "Status": "Auction",
-   "LastPSLPrice": 125,
-   "Team2026": "Multan Sultans",
-   "Overseas": "No"
-  },
-  {
-   "Player": "Arafat Minhas",
-   "Country": "",
-   "Role": "All-rounder",
-   "BasePrice": 110,
-   "Category": "Gold",
-   "Status": "Auction",
-   "LastPSLPrice": 110,
-   "Team2026": "Multan Sultans",
-   "Overseas": "No"
-  },
-  {
    "Player": "Tom Curran",
    "Country": "",
    "Role": "All-rounder",
@@ -1281,6 +1267,17 @@
    "LastPSLPrice": 60,
    "Team2026": "Quetta Gladiators",
    "Overseas": "Yes"
+  },
+  {
+   "Player": "Ahmed Daniyal",
+   "Country": "",
+   "Role": "Fast bowler",
+   "BasePrice": 220,
+   "Category": "Diamond",
+   "Status": "Auction",
+   "LastPSLPrice": 224,
+   "Team2026": "Quetta Gladiators",
+   "Overseas": "No"
   },
   {
    "Player": "Saim Ayub",
@@ -1664,6 +1661,17 @@
    "Category": "Silver",
    "Status": "Auction",
    "LastPSLPrice": 60,
+   "Team2026": "Rawalpindiz",
+   "Overseas": "No"
+  },
+  {
+   "Player": "Saad Masood",
+   "Country": "",
+   "Role": "All-rounder",
+   "BasePrice": 60,
+   "Category": "Silver",
+   "Status": "Auction",
+   "LastPSLPrice": 84,
    "Team2026": "Rawalpindiz",
    "Overseas": "No"
   }

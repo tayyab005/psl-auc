@@ -21,7 +21,7 @@ function results(){
   const recap=get(RECAP,[]),foot=box.querySelector('.s10-foot');
   if(recap.length)foot.before(el(`<div class="x-recap"><h3>Biggest bidding battles</h3><ol>${recap.map(r=>`<li style="--team:${T[r.who][1]}"><span><b>${r.n}</b><small>${r.bids} bids · ${r.teams.length} teams · won by ${T[r.who][0]}</small></span><em>${$(r.price)}</em></li>`).join('')}</ol></div>`));
   const sig=me+':'+teams[me].sq.map(p=>p.n+p.p).join(),past=get(HIST,[]);
-  if(!past.some(p=>p.sig===sig)){window.track?.('auction_complete',{team:T[me][0]});past.unshift({sig,team:me,rating:rating(xiOf(teams[me].sq).x),grade:box.querySelector('.s10-report .grade b')?.textContent||'',at:new Date().toISOString().slice(0,10)});set(HIST,past.slice(0,20))}
+  if(!past.some(p=>p.sig===sig)){window.track?.('auction_complete',{team:T[me][0]});past.unshift({sig,team:me,rating:rating(xiOf(teams[me].sq).x,teams[me].sq),place:+box.dataset.place||0,lost:box.dataset.lost==='1',mode:window.psl12Mode||'full',xi:xiOf(teams[me].sq).x.map(p=>p.n),grade:box.querySelector('.s10-report .grade b')?.textContent||'',at:new Date().toISOString().slice(0,10)});set(HIST,past.slice(0,40))}
   const list=get(HIST,[]),best=Math.max(...list.map(p=>p.rating));
   const h=el(`<div class="x-hist"><h3>Your past auctions</h3><ol>${list.slice(0,8).map(p=>`<li class="${p.rating===best?'best':''}" style="--team:${T[p.team][1]}"><span><b>${T[p.team][0]}</b><small>${p.at}${p.rating===best?' · your best':''}</small></span><em>${p.grade} · ${p.rating}/100</em></li>`).join('')}</ol><button type="button">Clear history</button></div>`);
   h.querySelector('button').addEventListener('click',()=>{set(HIST,[]);h.remove()});foot.before(h);
@@ -33,9 +33,9 @@ function welcome(){
   hero.after(el(`<p class="x-best">Your best so far: <b>${top.rating}/100</b> with ${T[top.team][0]} · ${list.length} auction${list.length>1?'s':''} played</p>`));
 }
 
-const STEPS=[['Bid or pass','Press Bid to raise, or Pass to leave this player. On a computer, use B and P.'],
+const STEPS=[['Bid or pass','Press Bid to offer more, or Skip to leave this player. The line above the buttons tells you what is happening. On a computer, use B and P.'],
   ['Watch the timer','When it ends, the next team bids or the player is sold. Press the pause button for a break.'],
-  ['Plan your squad','My planner shows local and foreign buys. The line under the screen says what you still need.'],
+  ['Plan your squad','My planner holds your targets and top prices. The 🧢 button says what to pay for each player.'],
   ['Look around','Player pool, All squads and Find player are one tap away. Change the timer or 3D in the ⋯ menu.']];
 function tour(){
   document.getElementById('tour')?.remove();let i=0;

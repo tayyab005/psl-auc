@@ -55,6 +55,8 @@ function makeStage(){
     else if(b.classList.contains('s5-pause'))setPause(!held)
     else if(b.classList.contains('s5-findbtn'))open('find')
     else if(b.dataset.time){BID_TIME=+b.dataset.time;remain=BID_TIME;try{localStorage.setItem('psl12-bidtime',BID_TIME)}catch(x){}paintSettings()}
+    else if(b.dataset.pace){PACE=b.dataset.pace;try{localStorage.setItem('psl12-pace',PACE)}catch(x){}paintSettings()}
+    else if('buzz' in b.dataset){window.psl12Device.buzzOn=!window.psl12Device.buzzOn;paintSettings()}
     else if('sound' in b.dataset){document.getElementById('pro-mute')?.click();paintSettings()}
     else if('tourbtn' in b.dataset){s.querySelector('.s5-menu').hidden=true;window.s5Tour?.()}
     else if(b.classList.contains('full')){const on=document.body.classList.toggle('s5-full');b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Leave full screen':'Full screen')}
@@ -64,6 +66,8 @@ function makeStage(){
   return s;
 }
 function paintSettings(){
+  stageEl?.querySelectorAll('[data-pace]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pace===PACE));
+  const z=stageEl?.querySelector('[data-buzz]');if(z)z.textContent=`Buzz when outbid: ${window.psl12Device.buzzOn?'on':'off'}`;
   stageEl?.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.time===BID_TIME));
   const snd=stageEl?.querySelector('[data-sound]');if(snd)snd.textContent=window.proSound?.on===false?'Turn sound on':'Turn sound off';
 }
@@ -89,7 +93,7 @@ function statsBox(){
   return el(`<section class="s5-stats">
     <h3>Your auction</h3>
     <div class="s5-tiles">
-      ${tile('Purse left',$(mine.purse),mine.cap>4500?$(mine.cap)+' cap, 5.5 cr held for signings':'of '+$(mine.cap))}
+      ${tile('Purse left',$(mine.purse),mine.cap>4500?$(mine.cap)+' cap, first signing paid':'of '+$(mine.cap))}
       ${tile('Max next bid',max>0?$(max):'-','keeps room for 16',max<=0?'bad':'')}
       ${tile('Squad',n+' / 20',n<16?(16-n)+' more to reach 16':'minimum met')}
       ${tile('Local',n-os,'Pakistani players')}
@@ -111,8 +115,9 @@ const popBody=pop.querySelector('.s5-popbody');
 let planner=null;
 function open(name){panel=name===panel?'':name;show();popBody.scrollTop=0}
 tiles.append(el('<button type="button" data-fold=".s8"><span>Player pool</span><b></b></button>'),el('<button type="button" data-fold=".s9"><span>All squads</span><b></b></button>'),el('<button type="button" class="s5-hide"></button>'));
-let tucked=false;try{tucked=localStorage.getItem('psl12-btns')==='off'}catch(e){}
-const paintTuck=()=>{tiles.classList.toggle('tucked',tucked);const b=tiles.querySelector('.s5-hide');b.textContent=tucked?'☰ Show':'✕ Hide';b.setAttribute('aria-expanded',!tucked)};
+// a first auction starts with the extra tools folded away, so the screen is easy to read
+let tucked=false;try{const v=localStorage.getItem('psl12-btns');tucked=v==='off'||(v===null&&!localStorage.getItem('psl12-history'))}catch(e){}
+const paintTuck=()=>{tiles.classList.toggle('tucked',tucked);const b=tiles.querySelector('.s5-hide');b.textContent=tucked?'☰ More tools':'✕ Hide';b.setAttribute('aria-expanded',!tucked)};
 paintTuck();
 tiles.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.panel)open(b.dataset.panel);else if(b.dataset.fold)goFold(b.dataset.fold);
@@ -147,15 +152,12 @@ function show(){
 }
 // wide screens: purse and planner on the left, sold, stats and purse race on the right
 function miniPlan(){
-  const sq=teams[me].sq,bought=p=>p.how!=='Direct'&&p.how!=='Retained';
-  const sum={l:[0,0],o:[0,0]};
-  const rows=PR.map(([r,n])=>{const b=plan['$'+r]||0,cell=side=>{const got=sq.filter(p=>(p.role||X[p.n])===r&&bought(p)&&!!p.o===(side==='o')).length,want=(plan[r+'_'+side]||{}).q||0;sum[side][0]+=got;sum[side][1]+=want;return `<td class="${want&&got>want?'over':want&&got===want?'met':''}">${got}/${want}</td>`};
-    return `<tr><th>${n}</th>${cell('l')}${cell('o')}<td>${b?$(b):'-'}</td></tr>`}).join('');
-  const t=teams[me],os=sq.filter(p=>p.o).length;
-  let max=t.purse-Math.max(0,15-sq.length)*60;if(max<0||!can(me,Math.min(max,price())))max=can(me,price())?max:0;
-  const budget=PR.reduce((a,[r])=>a+(plan['$'+r]||0),0),spent=PR.reduce((a,[r])=>a+sq.filter(p=>(p.role||X[p.n])===r&&bought(p)).reduce((x,p)=>x+p.p,0),0),free=t.purse-Math.max(0,budget-spent);
+  if(!window.psl12Context)return'';
+  const c=psl12Context(),x=PSLPlanner.summary(c),t=teams[me],n=t.sq.length,os=t.sq.filter(p=>p.o).length;
+  let max=t.purse-Math.max(0,15-n)*60;if(max<0||!can(me,Math.min(max,price())))max=can(me,price())?max:0;
   const tile=(l,v,bad)=>`<div class="${bad?'bad':''}"><small>${l}</small><b>${v}</b></div>`;
-  return `<h4>My planner · bought / planned</h4><div class="s5-mytiles">${tile('Purse left',$(t.purse))}${tile('Max next bid',max>0?$(max):'-',max<=0)}${tile('Budgeted',$(budget))}${tile('Free after plan',free<0?'-'+$(-free):$(free),free<0)}${tile('Squad',sq.length+' / 20')}${tile('Local · Foreign',(sq.length-os)+' · '+os+'/7')}</div><table class="s5-mini"><thead><tr><th></th><th>Local</th><th>Foreign</th><th>Budget</th></tr></thead><tbody>${rows}<tr class="sum"><th>Total</th><td>${sum.l[0]}/${sum.l[1]}</td><td>${sum.o[0]}/${sum.o[1]}</td><td></td></tr></tbody></table><button type="button" class="s5-open">Open planner</button>`;
+  return `<h4>My planner</h4><div class="s5-mytiles">${tile('Purse left',$(t.purse))}${tile('Max next bid',max>0?$(max):'-',max<=0)}${tile('Targets',x.open+' to get')}${tile('Spare after plan',x.free<0?'-'+$(-x.free):$(x.free),x.free<0)}${tile('Squad',n+' / 20')}${tile('Local · Foreign',(n-os)+' · '+os+'/7')}</div>
+    <button type="button" class="s5-open">Open my planner</button>`;
 }
 // each side column keeps its place when the game redraws; phones never build them
 const wide=matchMedia('(min-width:1000px)'),sideAt={left:0,right:0};
@@ -169,7 +171,7 @@ function sides(){
 }
 function paintTiles(){
   const t=teams[me],n=Object.entries(plan).reduce((a,[k,v])=>a+(/_[lo]$/.test(k)?v.q||0:0),0),last=sold[sold.length-1];
-  const text={find:['Search','any player'],purse:[$(t.purse),'all 8 teams'],plan:[n+' slot'+(n===1?'':'s'),'planned'],feed:[last?(last[1]==null?'Unsold':$(last[2])):queue.length+' left',last?last[0]:'no sale yet'],stats:[t.sq.length+'/20',t.sq.filter(p=>p.o).length+' overseas']};
+  const text={find:['Search','any player'],purse:[$(t.purse),'all 8 teams'],plan:(x=>[x+' target'+(x===1?'':'s'),'to get'])(window.psl12Context?PSLPlanner.summary(psl12Context()).open:0),feed:[last?(last[1]==null?'Unsold':$(last[2])):queue.length+' left',last?last[0]:'no sale yet'],stats:[t.sq.length+'/20',t.sq.filter(p=>p.o).length+' overseas']};
   tiles.querySelectorAll('[data-fold=".s8"] b').forEach(b=>b.textContent=queue.length+' left');tiles.querySelectorAll('[data-fold=".s9"] b').forEach(b=>b.textContent='8 teams');
   tiles.querySelectorAll('[data-panel]').forEach(b=>{const[v,note]=text[b.dataset.panel];b.querySelector('b').textContent=v;b.querySelector('small').textContent=note});
 }
@@ -194,22 +196,36 @@ let clockKey='',remain=BID_TIME,tickAt=Date.now();
 let held=typeof stage!=='undefined'&&stage==='auction'&&!!lot;
 function setPause(on){held=on;tickClock()}
 function reading(){
-  if(document.getElementById('tour'))return true;
+  if(document.getElementById('tour')||document.querySelector('.ask-back'))return true; // nothing moves while you decide
   if(panel||(typeof ask!=='undefined'&&ask))return true;
+  if(stageEl?.querySelector('.s5-menu')?.hidden===false)return true; // nothing moves while you change a setting
   const xi=document.getElementById('pro-sheet');if(xi&&!xi.hidden)return true;
   return document.body.classList.contains('s5-scrolled')&&[...app.querySelectorAll('.s8,.s9')].some(b=>!b.hidden);
 }
+// no random numbers here: the daily challenge depends on the game drawing the same ones for everyone
+let PACE='fast';try{if(localStorage.getItem('psl12-pace')==='relaxed')PACE='relaxed'}catch(e){}
+const thinks=()=>(1100+(lot.n.length*313+lot.hist.length*797)%1500)*(PACE==='relaxed'?2.4:1);
+const wanted=()=>{const a=price();return teams.some((_,i)=>i!==me&&i!==lot.who&&lot.val[i]>=a&&can(i,a))};
+let bidsSeen='';
+// a computer bid redraws the buttons, so none is made while you are pressing one
+let pressed=0;
+addEventListener('pointerdown',()=>{pressed=Date.now()+4000},true);
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{pressed=Date.now()+350},true));
 function tickClock(){
   const now=Date.now(),step=Math.min(500,now-tickAt);tickAt=now;
-  if(!stageEl?.isConnected||!document.body.classList.contains('s5'))return;
+  if(!stageEl?.isConnected||!document.body.classList.contains('s5')){window.psl12Device?.awake(false);return}
   const paused=held||reading()||document.hidden,selling=!!document.getElementById('s6');
+  window.psl12Device?.awake(stage==='auction'&&!held);
+  const key=lot?lot.n+'|'+lot.hist.length:'';if(key!==bidsSeen){bidsSeen=key;const h=lot?.hist;if(h?.length>1&&h.at(-1)[0]!==me&&h.at(-2)[0]===me)window.psl12Device?.outbid()}
   if(!paused&&!selling)remain=Math.max(0,remain-step);
   window.s5Left=remain;window.s5Total=BID_TIME;
   const c=stageEl.querySelector('.s5-clock'),b=stageEl.querySelector('.s5-pause');
   c.querySelector('i').style.width=remain/BID_TIME*100+'%';c.querySelector('small').textContent=paused?'Paused':'Bid time';
   c.querySelector('b').textContent=paused?'❚❚':Math.ceil(remain/1000)+'s';c.classList.toggle('hot',!paused&&remain<=5000);c.classList.toggle('held',paused);
   b.textContent=held?'▶':'❚❚';b.setAttribute('aria-label',held?'Resume the bid timer':'Pause the bid timer');b.setAttribute('aria-pressed',held);
-  if(!paused&&!selling&&remain<=0&&lot){remain=BID_TIME;if(rival())log='';else sell();draw()}
+  // a computer team that wants the player answers after a short think, not at the last second;
+  // if none wants him, the clock runs down as before. Who bids is still the game's own rival().
+  if(!paused&&!selling&&lot&&Date.now()>pressed&&(remain<=0||BID_TIME-remain>=thinks()&&wanted())){remain=BID_TIME;if(rival())log='';else sell();draw()}
 }
 setInterval(tickClock,100);
 // keyboard: B bids, P passes, space pauses
@@ -248,7 +264,7 @@ function paintTv(s,lead){
 function paint(){
   const s=snapshot(),lead=lot.who!=null?T[lot.who]:null;
   stageEl.style.setProperty('--team',lead?lead[1]:'#22E584');
-  stageEl.querySelector('.s5-top .left').textContent=`${queue.length} lots to follow${round===2?' · unsold round':''}`;
+  stageEl.querySelector('.s5-top .left').textContent=window.psl12Mode==='quick'&&sold.length<40?`Quick: player ${sold.length+1} of 40`:`${SETS[rank(lot)]} set · ${setLeft()} left${round===2?' · unsold':''}`;
   const who=stageEl.querySelector('.s5-who');
   who.querySelector('b').textContent=s.name;
   who.querySelector('small').textContent=`${s.category} · ${s.role} · Base ${s.base}`;
@@ -281,11 +297,12 @@ function build(){
   // the watchlist star and the reset button keep their own handlers
   const star=box.querySelector('.pcard button.st');
   stageEl.querySelector('.s5-star').replaceChildren(...(star?[star]:[]));
-  const menu=stageEl.querySelector('.s5-menu');menu.replaceChildren();menu.hidden=true;
+  const menu=stageEl.querySelector('.s5-menu'),open=!menu.hidden;menu.replaceChildren();menu.hidden=!open; // a redraw must not close it
   const over=app.querySelector('button[onclick="ask=1;draw()"]');
   if(over){over.textContent='Start over';menu.append(over)}
   menu.append(el(`<button type="button" data-flat>${flat?'Turn 3D on':'Turn 3D off'}</button>`),el('<button type="button" data-sound></button>'),
-    el(`<div class="s5-times" role="group" aria-label="Bid timer"><small>Bid timer</small>${TIMES.map(v=>`<button type="button" data-time="${v}">${v/1000}s</button>`).join('')}</div>`),el('<button type="button" data-tourbtn>Show the guide</button>'));
+    el(`<div class="s5-times" role="group" aria-label="Bid timer"><small>Bid timer</small>${TIMES.map(v=>`<button type="button" data-time="${v}">${v/1000}s</button>`).join('')}</div>`),el(`<div class="s5-times" role="group" aria-label="Computer bidding speed"><small>Computer bids</small><button type="button" data-pace="fast">Fast</button><button type="button" data-pace="relaxed">Relaxed</button></div>`),
+    ...(window.psl12Device?.canBuzz?[el('<button type="button" data-buzz></button>')]:[]),el('<button type="button" data-tourbtn>Show the guide</button>'));
   paintSettings();
   paint();
   planner=app.querySelector('#sp');planner?.remove();

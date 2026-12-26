@@ -111,7 +111,9 @@ const heads=[];
 const CAST=['kameez','jacket','casual','suit-a','suit-b','woman'],models={};
 const script=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.append(e)});
 const picture=src=>new Promise(ok=>new T3.TextureLoader().load(src,t=>{t.encoding=T3.sRGBEncoding;t.anisotropy=4;ok(t)},undefined,()=>ok(null)));
+const idle=()=>new Promise(ok=>{const go=()=>window.requestIdleCallback?requestIdleCallback(()=>ok(),{timeout:2500}):setTimeout(ok,900);document.readyState==='complete'?go():addEventListener('load',go,{once:true})});
 const loading=(async()=>{
+ await idle(); // the bidding controls come first
  await script('/vendor/GLTFLoader.js');await script('/vendor/SkeletonUtils.js');
  const loader=new T3.GLTFLoader();
  await Promise.all(CAST.map(async n=>{const[g,head,body,hair]=await Promise.all([new Promise((ok,no)=>loader.load(`/models/${n}/body.glb`,ok,undefined,no)),picture(`/models/${n}/head.jpg`),picture(`/models/${n}/body.jpg`),['casual','woman','suit-b'].includes(n)?picture(`/models/${n}/hair.png`):null]);models[n]={scene:g.scene,head,body,hair}}));
@@ -203,17 +205,21 @@ function seatTables(s){me=s.me;const order=[s.me,...s.teams.map((_,i)=>i).filter
 
 /* ---------- auctioneer, trophy, broadcast cameras ---------- */
 const rostrum=new T3.Group();rostrum.position.set(0,.9,-9.7);scene.add(rostrum);
-const lectern=new T3.CylinderGeometry(1.02,.8,1.2,4,1);lectern.rotateY(Math.PI/4);const lm=solid(add(lectern,wood,0,.6,0,rostrum));lm.scale.z=.55;
-box(1.66,.09,.9,black,0,1.25,0,rostrum);box(1.68,.03,.92,gold,0,1.31,0,rostrum);
+const lectern=new T3.CylinderGeometry(1.02,.8,1.2,4,1);lectern.rotateY(Math.PI/4);const lm=solid(add(lectern,wood,0,.6,0,rostrum));lm.scale.set(1.42,1,.55);
+box(2.34,.09,.9,black,0,1.25,0,rostrum);box(2.36,.03,.92,gold,0,1.31,0,rostrum);
 const plate=canvasTex(512,256,(g,W,H)=>{g.fillStyle='#04130c';g.fillRect(0,0,W,H);g.strokeStyle='#d6aa5a';g.lineWidth=12;g.strokeRect(9,9,W-18,H-18);g.textAlign='center';g.fillStyle='#fff';g.font=font(100,900);g.fillText('PSL 12',W/2,128);g.fillStyle='#22E584';g.font=font(40);g.fillText('AUCTIONEER',W/2,196)});
 add(new T3.PlaneGeometry(1,.5),show(plate),0,.72,.43,rostrum).rotation.x=.09;
-const gavel=new T3.Group();gavel.position.set(.42,1.5,.05);rostrum.add(gavel);
+const gavel=new T3.Group();gavel.position.set(-.02,1.5,.05);rostrum.add(gavel);
 cyl(.022,.022,.34,wood,0,0,-.1,gavel,10).rotation.x=Math.PI/2;solid(cyl(.085,.085,.26,wood,0,0,.08,gavel,20));
 [-.09,.09].forEach(y=>add(new T3.TorusGeometry(.088,.012,8,24),gold,0,y,.08,gavel).rotation.x=Math.PI/2);
-let auctioneer=null;
-cast.ready(()=>{const who=figure('suit-b',rostrum,0,-.5,'stand',{height:2.05});who.arms('L','gavel');auctioneer=twoPoses(who,'R','gavel','raise');auctioneer.set(0);dirty=true});
-cyl(.14,.16,.08,wood,.42,1.37,.02,rostrum,20);
-limb(rostrum,[-.5,1.34,.1],[-.2,1.86,-.06],.014,silver);ball(.045,black,-.19,1.9,-.06,rostrum,10);
+let auctioneer=null,second=null,talking={who:'',until:0};
+addEventListener('psl12-caller',e=>{talking={who:e.detail,until:performance.now()+1800};dirty=true});
+/* the second auctioneer stands to his right, at the same dais */
+cast.ready(()=>{const who=figure('woman',rostrum,.55,-.5,'stand',{height:1.95});second=twoPoses(who,'R','stand','gavel');second.set(0);dirty=true});
+cast.ready(()=>{const who=figure('suit-b',rostrum,-.5,-.5,'stand',{height:2.05});who.arms('L','gavel');auctioneer=twoPoses(who,'R','gavel','raise');auctioneer.set(0);dirty=true});
+cyl(.14,.16,.08,wood,-.02,1.37,.02,rostrum,20);
+limb(rostrum,[-.92,1.34,.1],[-.66,1.86,-.06],.014,silver);ball(.045,black,-.65,1.9,-.06,rostrum,10);
+limb(rostrum,[.94,1.34,.1],[.68,1.82,-.06],.014,silver);ball(.045,black,.67,1.86,-.06,rostrum,10); // her microphone
 const trophy=new T3.Group();trophy.position.set(-4.7,.9,-10);scene.add(trophy);
 solid(cyl(.55,.62,1.1,black,0,.55,0,trophy));cyl(.6,.6,.06,gold,0,1.12,0,trophy);
 const lathe=pts=>solid(add(new T3.LatheGeometry(pts.map(([x,y])=>new T3.Vector2(x,y)),48),silver,0,1.16,0,trophy));
@@ -339,7 +345,8 @@ function step(t){
  tables.forEach((tb,i)=>{tb.lift+=(tb.target-tb.lift)*.11;const k=tb.lift,h=tb.slot.holder;if(h){h.arm.set(Math.max(0,(k-.25)/.75));h.paddle.visible=k>.45}
   tb.halo.material.opacity=Math.max(0,k-.3)*(.7+Math.sin(t*.005)*.25)});
  if(leader!=null&&tables[leader]){const p=tables[leader].g.position;spot.target.position.lerp(p,.12);spot.color.copy(C(current.teams[leader].color));spot.intensity=3.2}else spot.intensity=0;
- if(strike>0){const k=strike>.5?(1-strike)*2:strike*2;gavel.position.y=1.5+Math.sin(Math.min(1,k)*Math.PI*.5)*.34;gavel.rotation.x=-k*.9;auctioneer?.set(k*.5);strike=Math.max(0,strike-.035)}else{gavel.position.y=1.42;gavel.rotation.x=0;auctioneer?.set(0)}
+ if(strike>0){const k=strike>.5?(1-strike)*2:strike*2;gavel.position.y=1.5+Math.sin(Math.min(1,k)*Math.PI*.5)*.34;gavel.rotation.x=-k*.9;auctioneer?.set(k*.5);strike=Math.max(0,strike-.035)}else{gavel.position.y=1.42;gavel.rotation.x=0;const live=talking.until>performance.now(),beat=calm?1:.75+Math.sin(performance.now()*.008)*.25;auctioneer?.set(live&&talking.who==='m'?.22*beat:0)}
+  second?.set(talking.until>performance.now()&&talking.who==='f'?.7*(calm?1:.75+Math.sin(performance.now()*.008)*.25):0);
  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.v.y-=.0042;b.m.position.add(b.v);b.m.rotation.x+=.2;b.m.rotation.z+=.14;if(--b.life<0||b.m.position.y<0){scene.remove(b.m);b.m.material.dispose();bits.splice(i,1)}}
  if(!calm)heads.forEach(({head,base,axis,phase})=>{if(head.parent)head.quaternion.setFromAxisAngle(axis,Math.sin(t*.00045+phase)*.2).multiply(base)});
  r.render(scene,cam);

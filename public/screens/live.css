@@ -9,7 +9,7 @@ body.s5.pro-auction .pro-lot>.row{justify-content:center}
 .s5-stage{position:relative;margin:0 -12px;height:calc(100vh - var(--navh,60px) - var(--dockh,210px) - 8px);height:calc(100svh - var(--navh,60px) - var(--dockh,210px) - 8px);min-height:400px;max-height:760px;overflow:hidden;background:#020806}
 .s5-view{position:absolute;inset:0}
 .s5-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}.s5-canvas:active{cursor:grabbing}
-.s5-stage.flat{background:linear-gradient(rgba(0,0,0,.5),rgba(3,18,12,.8)),#000 url(/home/stadium.jpg) center 60%/cover}
+.s5-stage.flat{background:linear-gradient(rgba(0,0,0,.5),rgba(3,18,12,.8)),#000 url(/home/stadium.webp) center 60%/cover}
 .s5-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(rgba(0,0,0,.75),transparent);font:600 12px var(--body);color:#e2e8f0}
 .s5-top .live{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(239,68,68,.3);border:1px solid rgba(239,68,68,.8);font:700 11px var(--head);letter-spacing:.14em;color:#fff}
 .s5-top .live::before{content:'';width:7px;height:7px;border-radius:50%;background:#ef4444;animation:blink 1s infinite}
@@ -355,3 +355,4 @@ html body.s5.pro-auction .s5-top .s5-voice[aria-pressed=true]{filter:none;opacit
   html body.pro-auction .pro-nav a{padding:0 4px;font-size:11.5px}html body.pro-auction .pro-nav a[data-icon]::before,html body.pro-auction .pro-nav #ft-btn::before{display:none}
   html body.pro-auction .pro-nav #ft-btn{padding:0 4px;font-size:11.5px}
 }
+.s5-caller{position:absolute;left:10px;top:52px;z-index:6;padding:4px 10px;border-radius:99px;font:800 11.5px var(--head);color:#03120C;background:#22E584;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none}.s5-caller[data-who=f]{background:#ffb3d1}.s5-caller.on{opacity:1;transform:none}.mp-live .s5-caller{left:auto;right:10px;top:104px}@media(prefers-reduced-motion:reduce){.s5-caller{transition:none}}

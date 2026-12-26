@@ -1,6 +1,6 @@
 /* Screen 2, auction welcome */
 body.s2 .pro-crumbs{position:relative;z-index:2}
-body.s2.pro-auction .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 14px 0;background:#000 url(/home/stadium.jpg) center bottom/cover no-repeat;transform:none}
+body.s2.pro-auction .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 14px 0;background:#000 url(/home/stadium.webp) center bottom/cover no-repeat;transform:none}
 body.s2 .hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.86),rgba(0,0,0,.45) 45%,rgba(3,18,12,.92) 80%)}
 body.s2 .hero .eyebrow{letter-spacing:.2em;font-size:11px;color:#94A3B8}
 html body.s2.pro-auction .hero h1{margin:8px 0 4px;font-size:clamp(2.8rem,15vw,5.4rem);line-height:.92;text-shadow:0 2px 0 #9fb6ab,0 4px 0 #4f6b5e,0 6px 0 #1c3529,0 16px 26px rgba(0,0,0,.6)}

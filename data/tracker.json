@@ -1,5 +1,5 @@
 {
- "updated": "23 December 2026",
+ "updated": "25 December 2026",
  "retained": {
   "multan-sultans": [
    {
@@ -13,14 +13,17 @@
    {
     "name": "Arafat Minhas",
     "source": "br_ms"
-   },
+   }
+  ],
+  "karachi-kings": [
    {
-    "name": "Steve Smith",
-    "source": "arab"
+    "name": "Hassan Ali",
+    "source": "dawn"
    }
   ]
  },
  "signingSource": {
+  "David Warner": "ci",
   "Daryl Mitchell": "br_ds",
   "Wanindu Hasaranga": "br_ds",
   "Will Sutherland": "br_ds",
@@ -31,12 +34,13 @@
   "Lockie Ferguson": "ary",
   "Kamindu Mendis": "ary",
   "Matthew Short": "ary",
-  "Aaron Hardie": "nat"
+  "Aaron Hardie": "nat",
+  "Steve Smith": "br_smith"
  },
  "sources": {
-  "arab": {
-   "name": "Arab News",
-   "url": "https://www.arabnews.pk/pakistan/australias-smith-retained-by-psl-franchise-multan-sultans-3010896"
+  "ci": {
+   "name": "Cricinfo",
+   "url": "https://www.cricinfo.com/story/psl-2027-david-warner-joins-rawalpindiz-in-one-year-deal-worth-usd-400-000-1568216"
   },
   "br_ms": {
    "name": "Business Recorder",
@@ -53,6 +57,14 @@
   "nat": {
    "name": "The Nation",
    "url": "https://www.nation.com.pk/09-Dec-2026/pcb-approves-direct-signings-opens-trade-window-psl-12"
+  },
+  "dawn": {
+   "name": "Dawn",
+   "url": "https://www.dawn.com/news/2053483/warner-joins-rawalpindiz-as-third-direct-overseas-signing-kings-retain-hasan-ali"
+  },
+  "br_smith": {
+   "name": "Business Recorder",
+   "url": "https://www.brecorder.com/news/40454830/steve-smith-agrees-to-three-year-45mn-multan-sultans-deal-report"
   }
  }
 }

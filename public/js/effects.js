@@ -18,7 +18,9 @@ function board(){
   const price=br.previousSibling.textContent.trim().match(/^(.*?)(?: \((was .*)\))?$/),info=br.nextSibling.textContent.trim(),role=(info.match(ROLE)||[,'Role not listed'])[1],rest=info.startsWith(role)?info.slice(role.length+2):info;
   const n=el('<span class="r-name"></span>'),p=el('<span class="r-price"></span>'),i=el('<span class="r-info"></span>');
   n.textContent=name;p.textContent=price[1];if(price[2]){const w=document.createElement('em');w.textContent=price[2];p.append(w)}
-  i.append(ico(ICON[role],role));if(rest)i.append(rest);l.replaceChildren(cb,n,p,i)});
+  // the icon, and the same in words with local or overseas
+  const who=cb.getAttribute('onchange')?.match(/^toggle\('(.*)'\)$/)?.[1],t=el('<b class="r-role"></b>');t.textContent=role+(who&&typeof find==='function'&&find(who)?` · ${find(who).o?'Overseas':'Local'}`:'');
+  i.append(ico(ICON[role],role),t);if(rest){const x=el('<span class="r-stat"></span>');x.textContent=rest;i.append(x)}l.replaceChildren(cb,n,p,i)});
  const list=app.querySelector('.list');
  if(list&&!app.querySelector('.r-legend')){const g=el('<div class="r-legend"></div>');['Batter','Wicketkeeper','All-rounder','Fast bowler','Spinner'].forEach(r=>{const s=document.createElement('span');s.append(ico(ICON[r]),r);g.append(s)});list.before(g)}}
 function icons(root){
@@ -43,6 +45,7 @@ const openSheet=v=>{if(v)fillSheet();sheet.hidden=!v;xi.setAttribute('aria-expan
 function swipe(node,dir,fn){let y=null;node.addEventListener('touchstart',e=>y=e.touches[0].clientY,{passive:true});node.addEventListener('touchend',e=>{if(y!=null&&(e.changedTouches[0].clientY-y)*dir>40)fn();y=null},{passive:true})}
 xi.addEventListener('click',()=>openSheet(sheet.hidden));
 const setMin=v=>{dock.classList.toggle('min',v);try{localStorage.setItem('psl12-dock',v?'min':'')}catch(e){}};
+dock.addEventListener('click',e=>{if(e.target.closest('.k-pass'))snd('tap')});
 dock.querySelector('.pro-min').addEventListener('click',()=>setMin(true));dock.querySelector('.pro-reopen').addEventListener('click',()=>setMin(false));
 try{if(localStorage.getItem('psl12-dock')==='min')dock.classList.add('min')}catch(e){}
 sheet.querySelector('.pro-shade').addEventListener('click',()=>openSheet(false));
@@ -63,7 +66,7 @@ function stageLot(){
  const box=app.querySelector('.box[aria-live]');if(!box||box.dataset.pro)return;box.dataset.pro=1;box.classList.add('pro-lot');
  const log=box.querySelector(':scope>small'),name=box.querySelector(':scope>.big'),price=box.querySelector(':scope>h2'),list=box.querySelector(':scope>.bids'),row=box.querySelector(':scope>.row');
  if(!name||!price||!row)return;
- const fresh=clockKey()!==lotKey;if(fresh){lotKey=clockKey();shown=0;bids=0;lastLead=null;clockAt=Date.now()}
+ const fresh=clockKey()!==lotKey;if(fresh){snd(lotKey?'reveal':'start',lotKey?.9:0);lotKey=clockKey();shown=0;bids=0;lastLead=null;clockAt=Date.now()}
  const more=lot.hist.length>bids;
  if(more){clockAt=Date.now();snd('bid');if(lot.who!==me&&lot.hist.slice(bids).some(h=>h[0]===me))snd('outbid',.12);else if(lot.who!==me&&lastLead===me)snd('outbid',.12)}
  bids=lot.hist.length;lastLead=lot.who;
@@ -99,7 +102,8 @@ function countUp(node,from,to){cancelAnimationFrame(raf);if(from===to||calm)retu
 function tick(){const c=app.querySelector('.pro-score .clock');if(!c||!live())return;
  const total=window.s5Total||10000,left=window.s5Left??Math.max(0,total-(Date.now()-clockAt)),s=Math.ceil(left/1000);
  c.querySelector('.fg').style.strokeDashoffset=(1-left/total)*119.4;c.querySelector('b').textContent=s;c.classList.toggle('hot',s<=5);
- const id=clockAt+s;if(s>0&&s<=5&&id!==lastTick){lastTick=id;snd('tick')}}
+ // tick, tock, then faster beeps; the gavel is raised at three and at one when someone holds the bid
+ const id=clockAt+s;if(s>0&&s<=5&&id!==lastTick){lastTick=id;snd(s<=3?'urgent':s%2?'tick':'tock');if(lot.who!=null&&(s===3||s===1))snd('hammer',.3)}}
 setInterval(tick,250);
 
 /* ---- SOLD / UNSOLD ---- */
@@ -110,7 +114,7 @@ function result(){
  const n=sold.length,prev=soldCount;soldCount=n;if(prev===null||n<=prev)return;
  if(n>prev+1){snd('sold');return} // auto-finish: one gavel for the batch
  const[player,who,price]=sold[n-1],none=who==null,mine=who===me,col=none?'#94A3B8':T[who][1];
- snd(none?'unsold':'sold');if(mine)snd('chime',.45);
+ snd(none?'unsold':'sold');if(mine)snd('chime',.45);if(price>=1000)snd('cheer',.35);
  document.getElementById('pro-sold')?.remove();clearTimeout(ovT);
  const bits=none||calm?'':Array.from({length:lite?24:70},(_,i)=>`<i style="left:${(rnd(i+n)*100).toFixed(1)}%;background:${[col,'#fff','#8dffc4','#22E584'][i%4]};animation-delay:${(rnd(i+300)*.4).toFixed(2)}s;animation-duration:${(1+rnd(i+500)*.8).toFixed(2)}s"></i>`).join('');
  const o=el(`<div id="pro-sold" role="status" class="${none?'none':''}" style="--team:${col}">${bits}<div class="wrap">${none?'':GAVEL}<div class="stamp">${none?'UNSOLD':mine?'YOURS!':'SOLD'}</div><div class="who">${player}</div>${none?'':`<div class="amt">${$(price)}</div><div class="to">to ${T[who][0]}</div>`}</div></div>`);
@@ -159,16 +163,18 @@ document.addEventListener('pointerout',e=>{const c=e.target.closest?.(TILT);if(c
 /* ---- confirm before anything that clears saved state ---- */
 document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b)return;const a=b.getAttribute('onclick')||'';
  const stop=()=>{e.preventDefault();e.stopPropagation()};
- if(a==='ask=1;draw()'){stop();if(confirm('Reset everything and go back to the start? Your auction will be cleared.'))startOver()}
- else if(a==='startOver()'){if(!confirm('Clear this auction and start again?'))stop()}
- else if(a.startsWith('me=null;')){if(!confirm('Change team? Your retentions and signings will be cleared.'))stop()}
+ if(b.dataset.sure){delete b.dataset.sure;return} // already answered yes
+ const sure=(q,title,yes,then)=>{stop();psl12Ask(q,{title,yes}).then(y=>y&&then())},again=()=>{b.dataset.sure=1;b.click()};
+ if(a==='ask=1;draw()')sure('Your auction will be cleared.','Start again from the beginning?','Start again',()=>startOver());
+ else if(a==='startOver()')sure('This clears the finished auction.','Start a new auction?','Start again',again);
+ else if(a.startsWith('me=null;'))sure('Your retentions and signings will be cleared.','Change team?','Change team',again);
 },true);
 
 /* ---- My Team ---- */
 function myTeam(){if(location.hash!=='#myteam')return;
  if(live()){openSheet(true);return}
  const built=app.querySelector('.s7-open');if(built){built.click();return}
- const t=app.querySelector('.col.me');if(t)t.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});else alert('Pick a team and start the auction to see your squad.')}
+ const t=app.querySelector('.col.me');if(t)t.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});else psl12Ask('Pick a team and start the auction to see your squad.',{title:'No squad yet',yes:'OK',only:true})}
 addEventListener('hashchange',myTeam);
 document.querySelector('a[data-myteam]')?.addEventListener('click',()=>{if(location.hash==='#myteam')myTeam()});
 if(location.hash==='#myteam')document.readyState==='complete'?setTimeout(myTeam,50):addEventListener('load',()=>setTimeout(myTeam,50));

@@ -8,9 +8,34 @@
     "/auction-room"
    ],
    [
-    "Squad planner",
-    "Plan buys and prices",
+    "Quick auction",
+    "Bid on the top 40 players",
     "/auction-room"
+   ],
+   [
+    "Multiplayer",
+    "Bid live against friends",
+    "/multiplayer"
+   ],
+   [
+    "Daily challenge",
+    "Same auction for everyone",
+    "/auction-room#daily"
+   ],
+   [
+    "My XI",
+    "Pick, rate and share eleven",
+    "/my-xi"
+   ],
+   [
+    "Auction planner",
+    "Retentions, targets and purse",
+    "/planner"
+   ],
+   [
+    "Assistant manager",
+    "Advice while you bid",
+    "/how-it-works/assistant-manager"
    ],
    [
     "My Team",
@@ -21,6 +46,16 @@
     "Report card",
     "Grade and share your squad",
     "/auction-room"
+   ],
+   [
+    "My history",
+    "Scores and badges, no sign up",
+    "/history"
+   ],
+   [
+    "Switch device",
+    "Move seats and history, no sign up",
+    "/history#device"
    ]
   ]
  },

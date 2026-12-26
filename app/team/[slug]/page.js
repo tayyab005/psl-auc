@@ -7,7 +7,7 @@ import stats from '../../../data/stats.json';
 import {siteUrl} from '../../../lib/site';
 export const dynamicParams=false;
 export const generateStaticParams=()=>teams.map(t=>({slug:t.slug}));
-export const generateMetadata=async({params})=>{const {slug}=await params,t=teams.find(x=>x.slug==slug);return{title:`${t.name} Retentions, Signings and Squad (PSL 12) | PSL Fan Zone`,description:`For ${t.name} fans: PSL 12 retained players, direct signings and the 2026 squad with roles and prices.`,alternates:{canonical:`/team/${t.slug}`}}};
+export const generateMetadata=async({params})=>{const {slug}=await params,t=teams.find(x=>x.slug==slug);return{title:`${t.name}: PSL 12 Retentions and Squad | PSL Fan Zone`,description:`For ${t.name} fans: PSL 12 retained players, direct signings and the 2026 squad with roles and prices.`,alternates:{canonical:`/team/${t.slug}`}}};
 export default async function P({params}){
   const {slug}=await params,t=teams.find(x=>x.slug==slug),all=(await getPlayers()).filter(p=>p.Team2026==t.name).sort((a,b)=>b.LastPSLPrice-a.LastPSLPrice);
   const spend=t.direct.reduce((n,d)=>n+d.price,0),other=all.filter(p=>!ROLES.some(([r])=>r===p.Role));
@@ -35,7 +35,7 @@ export default async function P({params}){
     {[...ROLES.map(([r,ic,l])=>[l,ic,all.filter(p=>p.Role===r)]),['Role not listed','unknown',other]].filter(g=>g[2].length).map(([l,ic,list])=>
       <section key={l}><h3 className="grp"><img src={`/icons/${ic}.svg`} alt=""/>{l}<i>{list.length}</i></h3><div className="pc-grid">{list.map(p=><PlayerCard key={p.Player} p={p} color={t.color}/>)}</div></section>)}
     {news.length>0&&<><h2 className="sec">{t.name} news</h2><ul className="rt-news">{news.map(a=><li key={a.slug}><a href={`/news/${a.slug}`}>{a.title}</a> <small>{niceDate(a.date)}</small></li>)}</ul></>}
-    <p className="muted"><a href={`/retention-tracker#${t.slug}`}>{t.name} on the retention tracker</a> · <a href="/psl-12">PSL 12 guide</a> · <a href="/auction-room">Play the mock auction</a></p>
+    <p className="muted"><a href={`/retention-tracker#${t.slug}`}>{t.name} on the retention tracker</a> · <a href="/psl-12">PSL 12 guide</a> · <a href="/auction-room">Play the mock auction</a> · <a href={`/planner#t=${t.slug}`}>Plan their auction</a> · <a href="/my-xi">Pick your XI</a></p>
     <a className="btn" href="#">Buy Jersey</a>
   </div>;
 }

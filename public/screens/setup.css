@@ -146,3 +146,7 @@ html body.s4.pro-auction .b3d small{color:#06291a;opacity:1;font-weight:700}
 html body.s4.pro-auction .b3d:disabled small{color:#8fb3a2}
 html body.s4.pro-auction .b3d>span,html body.s4.pro-auction .b3d>small,html body.s4.pro-auction .b3d>i,html body.s4.pro-auction .b3d>em{position:relative;z-index:1}
 html body.s4.pro-auction .s4-dock .b3d:not(:disabled)::after,html body.s4.pro-auction .s4-auto .b3d:not(:disabled)::after{z-index:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.rk .r-role{font:700 11.5px var(--head);color:#9fd4bb}.rk .r-stat{flex-basis:100%;padding-left:34px}
+body.pro-auction .rk:has(input:checked) .r-name::after{content:'✓ Kept';margin-left:8px;padding:1px 8px;border-radius:99px;font:800 10.5px var(--head);color:#03120C;background:#22E584;white-space:nowrap;vertical-align:2px}
+html body.s4 .gd-keep ol{max-width:300px;margin:6px auto 10px;padding-left:20px;text-align:left;font-size:13px;line-height:1.7}
+html body.s4 .gd-keep .co-btn{position:static;display:inline-block;min-height:38px;margin:6px 3px 0;padding:0 14px;vertical-align:middle;font-size:12.5px;box-shadow:none}

@@ -1,0 +1,56 @@
+{
+ "Babar Azam": {
+  "file": "/news-img/babar-azam.jpg",
+  "w": 607,
+  "h": 486,
+  "artist": "BBC Urdu",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Babar_Azam_in_2020.png"
+ },
+ "Shaheen Afridi": {
+  "file": "/news-img/shaheen-afridi.jpg",
+  "w": 345,
+  "h": 326,
+  "artist": "Pakistan Cricket",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shaheen_Shah_Afridi.png"
+ },
+ "Fakhar Zaman": {
+  "file": "/news-img/fakhar-zaman.jpg",
+  "w": 419,
+  "h": 455,
+  "artist": "Pakistan Cricket Board",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fakhar_Zaman,_Pakistan_vs_Sri_Lanka,_1st_ODI,_2017.jpg"
+ },
+ "Mohammad Rizwan": {
+  "file": "/news-img/mohammad-rizwan.jpg",
+  "w": 658,
+  "h": 542,
+  "artist": "Smile to Jannah",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mohammad_Rizwan.png"
+ },
+ "Shadab Khan": {
+  "file": "/news-img/shadab-khan.jpg",
+  "w": 416,
+  "h": 309,
+  "artist": "Pakistan Cricket",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shadab_Khan.png"
+ },
+ "Haris Rauf": {
+  "file": "/news-img/haris-rauf.jpg",
+  "w": 583,
+  "h": 474,
+  "artist": "BBC Urdu",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Haris-Rauf.png"
+ }
+}

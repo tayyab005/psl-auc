@@ -18,7 +18,7 @@ for (const f of found) {
     run('git', ['commit', '-q', '-m', title]);
     run('git', ['push', '-q', '-f', 'origin', branch]);
     run('gh', ['pr', 'create', '--head', branch, '--base', 'main', '--title', title, '--body',
-      `${f.note ? `> **${safe(f.note)}**\n\n` : ''}## ${safe(a.title)}\n\n_${safe(a.summary)}_\n\n${a.body.map(safe).join('\n\n')}\n\n---\n**Merge** to publish, **close** to reject. Check names and figures first.\n\nReference: [${safe(a.sources[0].name)}](${a.sources[0].url}) · ${a.date}\nHeadline: ${safe(f.headline)}`]);
+      `${f.note ? `> **${safe(f.note)}**\n\n` : ''}## ${safe(a.title)}\n\n_${safe(a.summary)}_\n\n${a.body.map(safe).join('\n\n')}\n\n---\n**Merge** to publish, **close** to reject. Check names and figures first.${f.photo ? `\n\nPhoto: ${f.photo.name}, ${safe(f.photo.artist)} (${f.photo.license}), [source](${f.photo.page}). Set "image" to false to publish without it.` : ''}\n\nReference: [${safe(a.sources[0].name)}](${a.sources[0].url}) · ${a.date}\nHeadline: ${safe(f.headline)}`]);
     console.log('opened', title);
   } catch (e) { failed++; console.log('could not open', title, e.message.split('\n')[0]); }
   run('git', ['checkout', '-q', '--detach', base]);
