@@ -55,6 +55,8 @@ function changes(){
   if(!C())return;
   if(was.stage!=='auction'){if(now.stage==='auction'&&lot){lastSet='';say(intro())}return}
   const lines=[],ended=now.sold-was.sold;
+  // a skipped set: stop what is being said, and name none of its players
+  if(window.psl12Skipped){hush();lines.push(...C().skipped(),...(lot&&stage==='auction'?intro():C().done()));say(lines);return}
   if(ended===1){const[name,team,price]=sold[sold.length-1];
     lines.push(...(team==null?C().unsold(now.sold-1,name):C().sold(now.sold-1,name,team,price,P.find(p=>p.n===name)?.p,team===me)))}
   if(now.stage==='done'){lines.push(...C().done());say(lines);return}

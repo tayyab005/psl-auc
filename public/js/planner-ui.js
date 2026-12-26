@@ -41,20 +41,28 @@ function html(ctx){
      <div class="pl-find"><input type="search" data-q placeholder="Add any player by name" aria-label="Add a player to your targets" value="${esc(u.q)}">
        <div class="pl-roles">${['K','B','A','F','S'].map(r=>`<button type="button" data-role="${r}" aria-pressed="${u.role===r}">${M.NAME[r]}</button>`).join('')}</div>
        <ul data-found>${found(ctx,u,taken)}</ul></div>`);
-  // how many of each the user wants, local and overseas apart, against what is already there
-  const have=(r,o)=>ctx.squad.filter(p=>p.r===r&&!!p.o===o).length,key=(r,o)=>r+(o?'-o':'-l');
+  // the squad the user is aiming for, by role, local and overseas apart. It starts on the manager's
+  // balanced numbers; what is signed, kept and bought counts towards it as you go.
+  const own=Object.values(plan.want).some(v=>v>0),want=own?plan.want:M.suggest(ctx.squad);
+  const key=(r,o)=>r+(o?'-o':'-l'),of=(r,o)=>ctx.squad.filter(p=>p.r===r&&!!p.o===o);
   // targets not yet bought count as planned, unless they have gone to someone else
   const planned=(r,o)=>plan.targets.filter(t=>{const p=by(t.n);return p&&p.r===r&&!!p.o===o&&!mine.has(t.n)&&ctx.status(t.n).state!=='gone'}).length;
-  const total=o=>ROLES.reduce((a,r)=>a+(plan.want[key(r,o)]||0),0),wanted=total(false)+total(true);
-  const cell=(r,o)=>{const w=plan.want[key(r,o)]||0,h=have(r,o),label=`${o?'overseas':'local'} ${M.NAME[r]}`;
-    const pl=planned(r,o);
-    return `<td class="${w&&h+pl>=w?'met':''}"><span><button type="button" data-less-want="${key(r,o)}" aria-label="Want one fewer ${label}" ${w?'':'disabled'}>−</button><b>${w}</b><button type="button" data-more-want="${key(r,o)}" aria-label="Want one more ${label}">+</button></span><small>have ${h}</small>${pl?`<small class="pl-planned">planned ${pl}</small>`:''}</td>`};
-  const short=ROLES.flatMap(r=>[false,true].map(o=>{const n=(plan.want[key(r,o)]||0)-have(r,o)-planned(r,o);return n>0?`${n} ${o?'overseas':'local'} ${M.NAME[r]}${n>1?'s':''}`:''})).filter(Boolean);
-  const mix=step('mix','How many of each do I want?',wanted?(short.length?`${short.length} still short`:'all covered ✓'):'set your numbers',
-    `<table class="pl-mix"><thead><tr><th></th><th scope="col">Local</th><th scope="col">Overseas ✈</th></tr></thead><tbody>${ROLES.map(r=>`<tr><th scope="row">${img(r)}<span>${M.NAME[r]}</span></th>${cell(r,false)}${cell(r,true)}</tr>`).join('')}</tbody>
-      <tfoot><tr><th scope="row">Total</th><td>${total(false)}</td><td>${total(true)}</td></tr></tfoot></table>
-     ${wanted?`<p class="pl-tip">You want <b>${wanted}</b> player${wanted>1?'s':''}. ${short.length?`Still to find: ${short.join(', ')}.`:'All are bought or planned.'}</p>`:'<p class="pl-tip">Tap + to set how many local and overseas players you want in each role.</p>'}
-     ${total(true)>7?'<p class="pl-warn">A squad can have 7 overseas players at most.</p>':''}${wanted>20?'<p class="pl-warn">A squad can have 20 players at most.</p>':''}`);
+  const how=h=>ctx.squad.filter(p=>p.how===h).length,signed=how('Direct'),kept=how('Retained'),bought=ctx.squad.length-signed-kept;
+  const total=o=>ROLES.reduce((a,r)=>a+(want[key(r,o)]||0),0),wanted=total(false)+total(true);
+  const toBuy=ROLES.reduce((a,r)=>a+[false,true].reduce((b,o)=>b+Math.max(0,(want[key(r,o)]||0)-of(r,o).length),0),0);
+  const cell=(r,o)=>{const w=want[key(r,o)]||0,list=of(r,o),h=list.length,pl=planned(r,o),label=`${o?'overseas':'local'} ${M.NAME[r]}`;
+    const n=x=>list.filter(p=>p.how===x).length,parts=[[n('Direct'),'signed'],[n('Retained'),'kept'],[h-n('Direct')-n('Retained'),'bought']].filter(x=>x[0]).map(x=>`${x[0]} ${x[1]}`).join(', ');
+    return `<div class="pl-cell ${h>=w&&w?'met':''}"><small class="pl-origin">${o?'Overseas ✈':'Local'}</small>
+      <span class="pl-step-n"><button type="button" data-less-want="${key(r,o)}" aria-label="Want one fewer ${label}" ${w?'':'disabled'}>−</button><b>${w}</b><button type="button" data-more-want="${key(r,o)}" aria-label="Want one more ${label}">+</button></span>
+      <small class="pl-have">${parts||'none yet'}</small>
+      <small class="pl-need-n">${h>=w?(w?'✓ done':'not needed'):`${w-h} to buy${pl?` · ${pl} targeted`:''}`}</small></div>`};
+  const mix=step('mix','My squad by role',toBuy?`${toBuy} to buy`:'complete ✓',
+    `<p class="pl-tip">${own?'These are your own numbers.':'🧢 I have set a balanced squad of '+wanted+', with backups for every job. Change any number with − and +.'}</p>
+     <div class="pl-tally"><span><b>${signed}</b>signed</span><span><b>${kept}</b>kept</span><span><b>${bought}</b>bought</span><span><b>${toBuy}</b>to buy</span></div>
+     ${ROLES.map(r=>`<div class="pl-role">${img(r)}<b>${M.NAME[r]}</b><em>${of(r,false).length+of(r,true).length} of ${(want[key(r,false)]||0)+(want[key(r,true)]||0)}</em>${cell(r,false)}${cell(r,true)}</div>`).join('')}
+     <p class="pl-sum">Aiming for <b>${wanted}</b> players: ${total(false)} local, ${total(true)} overseas.</p>
+     ${own?'<button type="button" class="pl-reset" data-act="suggest">Use the manager’s numbers again</button>':''}
+     ${total(true)>7?'<p class="pl-warn">A squad can have 7 overseas players at most.</p>':''}${total(true)<5?'<p class="pl-warn">You need at least 5 overseas players.</p>':''}${wanted>20?'<p class="pl-warn">A squad can have 20 players at most.</p>':''}${wanted<16?'<p class="pl-warn">You need at least 16 players.</p>':''}`);
   const tips=step('track','Am I still on track?',mood[1],`<ul class="pl-tips">${M.tips(ctx.squad,ctx.purse,ctx.spent).map(t=>`<li>${t}</li>`).join('')}</ul>${over?`<p class="pl-warn">Your targets cost ${$(-sum.free)} more than your purse. Lower a top price or drop a target.</p>`:''}`);
   return `<header class="pl-head"><h3>Squad planner</h3><em class="${mood[0]}">${mood[1]}</em></header>
     <div class="pl-money"><span><small>Purse</small><b>${$(ctx.purse)}</b></span><span><small>Targets</small><b>${$(sum.planned)}</b></span><span class="${over?'bad':''}"><small>Spare</small><b>${over?'−'+$(-sum.free):$(sum.free)}</b></span><span><small>Squad</small><b>${ctx.squad.length}/20</b></span></div>
@@ -78,7 +86,8 @@ function mount(node,get,changed){
       else if(d.add){if(!plan.targets.some(t=>t.n===d.add))plan.targets.push({n:d.add,max:+d.max});u.q='';save()}
       else if(d.drop){plan.targets=plan.targets.filter(t=>t.n!==d.drop);save()}
       else if(d.more||d.less){const t=plan.targets.find(x=>x.n===(d.more||d.less)),p=ctx.everyone.find(x=>x.n===t.n);t.max=Math.max(p.base||M.base(p.p),t.max+(d.more?25:-25));save()}
-      else if(d.moreWant||d.lessWant){const k=d.moreWant||d.lessWant;plan.want[k]=Math.max(0,Math.min(20,(plan.want[k]||0)+(d.moreWant?1:-1)));save()}
+      else if(d.moreWant||d.lessWant){const k=d.moreWant||d.lessWant;if(!Object.values(plan.want).some(v=>v>0))plan.want=M.suggest(ctx.squad);plan.want[k]=Math.max(0,Math.min(20,(plan.want[k]||0)+(d.moreWant?1:-1)));save()}
+      else if(d.act==='suggest'){plan.want={};save()}
       else if(d.role)u.role=u.role===d.role?'':d.role;
       else if(d.keep)ctx.keep.toggle(d.keep);
       else if(d.act==='keepsug'){const want=M.retention(ctx.keep.options,ctx.keep.direct,ctx.keep.top).names;[...ctx.keep.picked].filter(n=>!want.includes(n)).forEach(n=>ctx.keep.toggle(n));want.filter(n=>!get().keep.picked.includes(n)).forEach(n=>get().keep.toggle(n))}

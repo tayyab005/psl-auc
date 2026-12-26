@@ -127,7 +127,7 @@ function pass(){while(rival());sell();draw()}
 // skip the set on the block: the computer teams bid for it among themselves and you get nobody from it
 function finishSet(){if(!lot)return;const k=setOf(lot),name=setName(lot);
  if(lot.who===me){lot.who=null;lot.bid=0;lot.hist=[]}
- while(lot&&setOf(lot)===k){while(rival());sell()}log=name+' set skipped.';draw()}
+ while(lot&&setOf(lot)===k){while(rival());sell()}log=name+' set skipped.';window.psl12Skipped=true;draw();window.psl12Skipped=false}
 // auto-finish buys for you too, so it keeps your team inside the minimums: while you are short of the
 // spend or of overseas players, your team bids harder. Ordinary bidding and the other teams are unchanged.
 function cover(){const t=teams[me],n=t.sq.length,need=3650-(t.cap-t.purse);

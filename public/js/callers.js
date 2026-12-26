@@ -40,6 +40,7 @@ const api={NAMES,TEAM,
   unsold(turn,name){const w=host(turn),[id,say]=pick(NOSALE,name);return[line(w,`${say} ${name} goes unsold.`,id,`name-${slug(name)}`,'unsold')]},
   going(turn,step,seed){const[id,say]=pick(step==='once'?ONCE:TWICE,seed);return[line(host(turn),say,id)]},
   done(){return[line('m','And that completes the auction.','done')]},
+  skipped(){return[line('m','Set skipped.','skip')]},
   on(turn,name){return[line('m','Commentary on.','on'),...(name?[line('f',`${name} is up for auction.`,`name-${slug(name)}`,'up')]:[])]},
   /* shows who is speaking, on the screen and to the 3D room */
   speaking(who){
