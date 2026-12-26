@@ -128,7 +128,12 @@ function pass(){while(rival());sell();draw()}
 function finishSet(){if(!lot)return;const k=setOf(lot),name=setName(lot);
  if(lot.who===me){lot.who=null;lot.bid=0;lot.hist=[]}
  while(lot&&setOf(lot)===k){while(rival());sell()}log=name+' set skipped.';draw()}
-function finish(){let f=1;while(lot&&(f||!wl.includes(lot.n))){f=0;while(rival(true));sell()}if(lot&&wl.includes(lot.n))log='Auto-finish paused at your watchlist player.';draw()}
+// auto-finish buys for you too, so it keeps your team inside the minimums: while you are short of the
+// spend or of overseas players, your team bids harder. Ordinary bidding and the other teams are unchanged.
+function cover(){const t=teams[me],n=t.sq.length,need=3650-(t.cap-t.purse);
+ if(need>0&&n<20)lot.val[me]=Math.max(lot.val[me],Math.min(lot.p*1.6,Math.max(need/Math.max(1,18-n)*1.5,lot.p*1.15)));
+ if(ovs(t)<5&&lot.o)lot.val[me]=Math.max(lot.val[me],lot.p*1.4,lot.base)}
+function finish(){let f=1;while(lot&&(f||!wl.includes(lot.n))){f=0;cover();while(rival(true));sell()}if(lot&&wl.includes(lot.n))log='Auto-finish paused at your watchlist player.';draw()}
 function draw(){
  let h=stage=='pick'&&me==null&&!landed?hero():`<h1 class="ttl" style="border-left:10px solid ${me!=null?T[me][1]:'var(--go)'}">PSL 12 Auction Room</h1>`;
  if(!(stage=='pick'&&me==null&&!landed))h=soBar()+h;

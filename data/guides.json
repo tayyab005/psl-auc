@@ -629,7 +629,7 @@
    {
     "h": "Auto-finish",
     "p": [
-     "\"Skip set\" leaves the whole set on the block to the computer teams, and you get none of it. \"Auto-finish auction\" runs to the end, with the computer bidding for every team, including yours. Both ask you first."
+     "\"Skip set\" leaves the whole set on the block to the computer teams, and you get none of it. \"Auto-finish auction\" runs to the end, with the computer bidding for every team, including yours. It keeps your team within the squad, overseas and spend minimums. Both ask you first."
     ],
     "list": [
      "Star your targets first.",
