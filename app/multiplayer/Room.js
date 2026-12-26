@@ -60,6 +60,7 @@ export default function Room({teams,players}){
     const fresh=next.events.filter(e=>e.id>seen.current);if(next.events.length)seen.current=Math.max(seen.current,next.events.at(-1).id);
     const lines=[];
     effects(fresh,next);
+    if(fresh.some(e=>e.type==='skipped'))voice.current.stop(); // drop whatever was still being said
     for(const e of fresh){if(e.type==='lot')bidders.current=new Set();const l=lineFor(e,bidders.current,next.lots,memo.current);if(e.type==='bid')bidders.current.add(e.team);lines.push(...l)}
     // after a burst, say only the latest few lines
     if(soundRef.current&&lines.length)voice.current.say(lines.slice(-3));

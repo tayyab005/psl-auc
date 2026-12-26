@@ -46,6 +46,21 @@ function advise(player,sq,purse,spent){
   if(max<floor){if(n<S.MIN.players&&!why.some(x=>x.startsWith('you have enough')))return{max:floor,level:'maybe',reason:'Only at base price, to fill a place.'};return no(why[0]?`Let him go: ${why[0]}.`:'Let him go: the price starts above his value to you.')}
   return{max,level:role||q>=78?'go':'maybe',reason:(why.slice(0,2).join(', ')||'fair value at this price').replace(/^./,c=>c.toUpperCase())+'.'};
 }
+/* a balanced squad of 18 with backups: an eleven, then cover for every job. [local, overseas] */
+const SQUAD={B:[3,2],K:[1,1],A:[3,1],F:[3,1],S:[2,1]};
+/* those numbers, bent round the players already in the squad: never below what you have,
+   and still 18 players with no more than 7 overseas where that can be done */
+function suggest(sq){
+  const have={},want={};
+  for(const r in SQUAD)[0,1].forEach(o=>{const k=r+(o?'-o':'-l');have[k]=count(sq,p=>p.r===r&&!!p.o===!!o);want[k]=Math.max(SQUAD[r][o],have[k])});
+  const keys=Object.keys(want),sum=f=>keys.filter(f).reduce((a,k)=>a+want[k],0);
+  const trim=(f,limit)=>{for(let g=0;g<40&&sum(f)>limit;g++){const k=keys.filter(k=>f(k)&&want[k]>have[k]&&!(k[0]==='K'&&want['K-l']+want['K-o']<=2)).sort((a,b)=>(want[b]-have[b])-(want[a]-have[a])||want[b]-want[a])[0];if(!k)return;want[k]--}};
+  trim(k=>k.endsWith('-o'),6); // one overseas place stays free for a bargain
+  trim(()=>true,Math.max(18,Math.min(20,sq.length)));
+  // trimming overseas cover can leave fewer than 18: fill up with local backups
+  for(let i=0;sum(()=>true)<18;i++)want[['B-l','F-l','A-l','S-l'][i%4]]++;
+  return want;
+}
 /* who to keep: the best value, with different jobs, without using too much purse */
 function retention(options,direct,top=[]){
   const room=Math.min(4,7-direct.length),kept=[];let spend=0;
@@ -105,6 +120,6 @@ function tips(sq,purse,spent,strategy){
   if(!out.length)out.push('You are on track. Bid up to your maximum and no further.');
   return out.slice(0,3);
 }
-const api={WANT,NAME,STRATEGIES,money,base,needs,danger,advise,retention,plan,backup,tips,maxBuy};
+const api={SQUAD,suggest,WANT,NAME,STRATEGIES,money,base,needs,danger,advise,retention,plan,backup,tips,maxBuy};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else window.PSLManager=api;
 })();

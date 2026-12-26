@@ -49,7 +49,7 @@ for i,t in enumerate(TEAM):
 clip('sold2','sold',"And that's the hammer!"); clip('sold3','sold','Done deal!'); clip('sold4','sold','Gone!')
 clip('nosale2','unsold','No hands up.'); clip('nosale3','unsold','Silence in the room.')
 clip('buy2','sold','What a signing!'); clip('buy3','sold','That is big money!'); clip('bargain','sold','That is a bargain!')
-clip('once2','call','Last chance, going once...'); clip('twice2','call','Any more? Going twice...')
+clip('skip','call','Set skipped.'); clip('once2','call','Last chance, going once...'); clip('twice2','call','Any more? Going twice...')
 clip('war1','war','What a battle this is!'); clip('war2','war','Nobody wants to back down!'); clip('war3','war','This one is heating up!')
 for b,tier in ((420,'Platinum'),(220,'Diamond'),(110,'Gold'),(60,'Silver')):
     for r,kind in enumerate(['batters','wicketkeepers','all-rounders','fast bowlers','spinners','other players']): clip(f'set-{b}-{r}','call',f'Now, the {tier} {kind}.')

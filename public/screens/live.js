@@ -276,7 +276,7 @@ function paint(){
   const key=`${lot.n}|${round}|${lot.hist.length}`;if(key!==clockKey){clockKey=key;remain=BID_TIME;tickAt=Date.now()}
   paintTv(s,lead);
   stageEl.querySelector('.s5-hist').innerHTML=[...lot.hist].reverse().slice(0,7).map(([t,v])=>`<li class="${t===me?'me':''}" style="--team:${T[t][1]}"><span>${code(T[t][0])}</span><b>${$(v)}</b></li>`).join('');
-  if(soldCount!==null&&sold.length===soldCount+1){
+  if(!window.psl12Skipped&&soldCount!==null&&sold.length===soldCount+1){
     const [name,team,amount]=sold[sold.length-1],none=team==null;
     arena?.result({team,soldTitle:none?'UNSOLD':team===me?'YOURS!':'SOLD!',soldText:none?name:`${name} · ${$(amount)}`,soldSub:none?'':T[team][0],soldColor:none?'#475569':T[team][1],soldSubColor:'#fff'});
   }
